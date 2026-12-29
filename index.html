@@ -55,10 +55,20 @@ footer{text-align:center;padding:30px 0 26px}
 footer img{width:64px;margin:0 auto 10px}
 footer p{font:italic 17px Georgia,serif;color:#79566b}
 .copyright{margin-top:6px;font-size:12px;color:#806675}
+.game-card{padding:26px 16px 22px;background:linear-gradient(145deg,#fffaf3,#f8e6dc);border:1px solid #e2bba8;border-radius:24px;text-align:center;box-shadow:0 8px 22px rgba(130,75,78,.08)}
+.game-card h2{font-size:27px;line-height:1.2}
+.game-card .subtitle{margin:8px 0 14px;font-size:14px;color:#765464}
+.game-seal{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 2px 3px rgba(107,55,65,.2))}
+.flavor-dots{display:flex;justify-content:center;gap:8px;margin:0 0 16px}
+.flavor-dots i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(90,50,60,.16)}
+.game-link{width:100%;min-height:64px;border:1px solid #8e4c51;border-radius:999px;padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#954f5c,#743b55 65%,#64334d);color:#fffaf2;font:700 18px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 7px 16px rgba(111,52,72,.23),inset 0 1px 0 rgba(255,255,255,.3);touch-action:manipulation}
+.game-link img{width:28px;height:28px;object-fit:contain}
+.game-link:active{transform:scale(.985)}
 a{color:inherit}
-@media(min-width:600px){main{margin-top:32px;margin-bottom:32px;padding:34px 40px 0}.hero-seal{width:260px}.audio-card{padding:30px 28px 24px}}
-@media(max-width:350px){main{padding-left:12px;padding-right:12px}.play{font-size:16px;padding:15px 12px;gap:8px}.hero-seal{width:180px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play:active{transform:none}}
+@media(min-width:600px){main{margin-top:32px;margin-bottom:32px;padding:34px 40px 0}.hero-seal{width:260px}.audio-card,.game-card{padding:30px 28px 24px}}
+@media(max-width:430px){.game-link{font-size:16px;padding:14px 12px}}
+@media(max-width:350px){main{padding-left:12px;padding-right:12px}.play,.game-link{font-size:16px;padding:15px 12px;gap:8px}.hero-seal{width:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play:active,.game-link:active{transform:none}}
 </style>
 </head>
 <body>
@@ -104,6 +114,21 @@ a{color:inherit}
 <section class="transcript" aria-labelledby="transcript-title">
 <h2 id="transcript-title">Alexa's story</h2>
 <blockquote id="transcript-text"><p>Hi! I'm Alexa! My daddy made this little balm just for me because he wanted my lips to stay super soft and never get chappy! It's called Princess Pout by Alexa, and it's made with really good stuff like murumuru butter, shea butter, and jojoba oil—so it's safe for kids, teens, and grown-ups too! You can put it on your lips, your hair, your scalp, or any dry spots, and it lasts way longer than the little store ones. It's $10 each for a shiny 1-ounce tin, or 2 for $20—so you can keep one and share one! Thank you for supporting me and my daddy!</p></blockquote>
+</section>
+
+<section class="game-card" aria-labelledby="game-title">
+<img class="game-seal" src="./wax-seal.png" width="512" height="512" alt="">
+<h2 id="game-title">A little game</h2>
+<p class="subtitle">Letters, numbers, and Princess Pout flavors for little learners</p>
+<div class="flavor-dots" aria-hidden="true">
+<i style="background:#f4b8c8" title="Strawberry Sweetheart"></i>
+<i style="background:#efd59a" title="Vanilla Cupcake"></i>
+<i style="background:#f3b894" title="Peach Paradise"></i>
+<i style="background:#ef8d96" title="Watermelon Kiss"></i>
+<i style="background:#8ea4dc" title="Blueberry Bliss"></i>
+<i style="background:#e6d3b0" title="Gentle"></i>
+</div>
+<a class="game-link" href="./game.html"><img src="./wax-seal.png" width="512" height="512" alt="">Play Alexa's ABC &amp; 123 Game</a>
 </section>
 
 <footer>

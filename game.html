@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8df">
+<meta name="description" content="Play Alexa's ABC and 123 learning game from Princess Pout by Alexa.">
+<meta property="og:title" content="Alexa's ABC &amp; 123 Game">
+<meta property="og:description" content="A joyful letter and number game for little learners.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="./wax-seal.png">
+<link rel="apple-touch-icon" href="./wax-seal.png">
+<title>Alexa's ABC &amp; 123 Game</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:#572e45;background:radial-gradient(ellipse at top,#fffaf0 0,#f8e6dc 45%,#f1d4d3 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased;transition:background .35s ease}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png");background-size:105px 105px;opacity:.08;z-index:0}
+.wrap{position:relative;z-index:1;width:calc(100% - 20px);max-width:480px;margin:10px auto 18px;padding:14px 14px 18px;background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(255,247,239,.97));border:1px solid #d9b296;border-radius:28px;box-shadow:0 18px 50px rgba(123,67,77,.14),inset 0 0 0 5px #fffaf3,inset 0 0 0 6px #ecd6bd}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back,.sound,.mode,.choice,.next,.flavor{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.back,.sound{min-height:64px;min-width:64px;border:1px solid #e2bba8;border-radius:999px;background:#fffaf2;color:#6d2d59;font:700 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:10px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.back{flex:1;justify-content:flex-start;text-decoration:none}
+.sound{min-width:108px}
+.seal-mini{width:22px;height:22px;object-fit:contain;flex:none}
+.brand{text-align:center;padding:6px 0 8px}
+.brand-lockup{position:relative;width:min(210px,70vw);margin:0 auto 4px}
+.brand-badge{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(107,55,65,.18))}
+.brand-seal{position:absolute;left:50%;bottom:-18px;width:78px;height:78px;margin-left:-39px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(107,55,65,.28));transform:rotate(-8deg)}
+.wrap.playing .brand-badge{display:none}
+.wrap.playing .brand-lockup{width:72px}
+.wrap.playing .brand-seal{position:static;width:72px;height:72px;margin:0 auto;bottom:auto;left:auto;transform:none}
+h1{margin:22px 0 0;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;font-weight:600;font-size:clamp(24px,7vw,32px);line-height:1.15;color:#6d2d59}
+.wrap.playing h1{margin-top:6px;font-size:22px}
+.tag{margin:6px 0 0;font-size:14px;color:#765464}
+.wrap.playing .tag,.wrap.playing .dots{display:none}
+.wrap.playing .flavor{margin:6px 0}
+.wrap.playing .score{margin-bottom:8px}
+.wrap.playing .modes{margin-bottom:8px}
+.wrap.playing .mode{min-height:64px;padding:8px}
+.wrap.playing .stage{min-height:0;padding:8px 8px 6px}
+.wrap.playing .letter-pair{margin:0}
+.wrap.playing .letter-pair .up{font-size:clamp(46px,14vw,60px)}
+.wrap.playing .letter-pair .lo{font-size:clamp(34px,11vw,46px)}
+.wrap.playing .icon{font-size:40px;margin:0}
+.wrap.playing .word{margin:0 0 2px;font-size:20px}
+.wrap.playing .prompt{margin:4px 6px 4px;font-size:18px}
+.wrap.playing .choices{margin-top:8px}
+.wrap.playing .choice{min-height:68px}
+.flavor{width:100%;min-height:64px;margin:10px 0 8px;border:1px solid #d9b296;border-radius:999px;background:linear-gradient(120deg,var(--flavor-wash,#f8e6dc),#fffaf2);color:var(--flavor-ink,#6d2d59);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;font:700 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.flavor img{width:34px;height:34px;object-fit:contain}
+.flavor .swatch{width:18px;height:18px;border-radius:50%;border:2px solid #fffaf2;box-shadow:0 0 0 1px rgba(90,50,60,.18);background:var(--flavor-btn,#f4b8c8)}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 10px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid rgba(90,50,60,.16)}
+.score{display:flex;justify-content:center;gap:10px;margin:0 0 12px}
+.pill{min-height:36px;padding:6px 12px;border-radius:999px;background:linear-gradient(120deg,#f4dfc5,#f8e9dc,#efd3cc);border:1px solid #d8b08f;font-weight:700;color:#6d2d59;font-size:15px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mode{position:relative;min-height:76px;border:1px solid #e2bba8;border-radius:20px;background:#fffaf2;color:#6d2d59;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 18px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 4px 12px rgba(130,75,78,.06);overflow:hidden}
+.mode .emo{font-size:26px;line-height:1}
+.mode .stamp{position:absolute;right:6px;bottom:6px;width:22px;height:22px;object-fit:contain;opacity:.55}
+.mode[aria-pressed="true"]{background:linear-gradient(135deg,var(--flavor-deep,#954f5c),#743b55 70%,#64334d);color:#fffaf2;border-color:#8e4c51;box-shadow:0 7px 16px rgba(111,52,72,.23),inset 0 1px 0 rgba(255,255,255,.3)}
+.mode[aria-pressed="true"] .stamp{opacity:.9}
+.stage{position:relative;min-height:250px;padding:16px 10px 10px;border:1px solid var(--flavor-line,#e8d3bf);border-radius:22px;background:linear-gradient(180deg,var(--flavor-card,#fffdf7),#fffdf7);text-align:center;overflow:hidden}
+.stage:before{content:"";position:absolute;right:-8px;top:-8px;width:64px;height:64px;background:url("./wax-seal.png") center/contain no-repeat;opacity:.16;pointer-events:none}
+.ribbon{display:inline-flex;align-items:center;gap:6px;margin:0 auto 8px;padding:5px 12px;border-radius:999px;background:var(--flavor-wash,#f8e6dc);color:var(--flavor-ink,#6d2d59);font-size:13px;font-weight:700}
+.hint{margin:18px 8px;font-size:18px;color:#765464}
+.letter-pair{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:4px 0 2px}
+.letter-pair .up,.letter-pair .lo{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--flavor-ink,#6d2d59);line-height:1}
+.letter-pair .up{font-size:clamp(64px,20vw,88px)}
+.letter-pair .lo{font-size:clamp(48px,15vw,68px);color:var(--flavor-deep,#954f5c)}
+.icon{font-size:clamp(52px,16vw,72px);line-height:1.1;margin:4px 0}
+.word{margin:0 0 8px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(20px,5.6vw,26px);color:var(--flavor-ink,#6d2d59)}
+.prompt{margin:8px 6px 12px;font-size:clamp(18px,5vw,22px);font-weight:700;color:#572e45}
+.count-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:280px;margin:6px auto 8px}
+.count-grid span{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.choices[hidden]{display:none}
+.choice{position:relative;min-height:76px;border:2px solid var(--choice-line,#d9b296);border-radius:20px;background:linear-gradient(180deg,#fffaf3,var(--choice-wash,#f8e6dc));color:var(--choice-ink,#6d2d59);font:700 clamp(32px,10vw,42px)/1 Georgia,serif;box-shadow:0 5px 12px rgba(123,67,77,.08);overflow:hidden}
+.choice .stamp{position:absolute;right:7px;bottom:6px;width:20px;height:20px;object-fit:contain;opacity:.42;pointer-events:none}
+.choice:active{transform:scale(.97)}
+.choice.good{background:linear-gradient(135deg,var(--choice-deep,#954f5c),#743b55);color:#fffaf2;border-color:#8e4c51}
+.choice.good .stamp{opacity:.95}
+.choice.bad{animation:wiggle .35s ease}
+.feedback{min-height:28px;margin:10px 0 0;font-weight:700;font-size:18px;color:#6d2d59}
+.feedback.try{color:#954f5c}
+.next{display:none;width:100%;min-height:64px;margin-top:10px;border:1px solid #8e4c51;border-radius:999px;background:linear-gradient(135deg,var(--flavor-deep,#954f5c),#743b55 65%,#64334d);color:#fffaf2;font:700 18px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;align-items:center;justify-content:center;gap:8px}
+.next.show{display:flex;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(452px,calc(100% - 36px));z-index:7;box-shadow:0 10px 24px rgba(87,46,69,.28)}
+.wrap.playing{padding-bottom:86px}
+.next img{width:28px;height:28px;object-fit:contain}
+.burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5}
+.spark{position:absolute;width:14px;height:14px;border-radius:50%;animation:floatup 1.1s ease-out forwards}
+.spark.seal{width:28px;height:28px;border-radius:0;background:url("./wax-seal.png") center/contain no-repeat}
+.party{display:none;align-items:center;justify-content:center;background:rgba(87,46,69,.28);z-index:6}
+.party.show{display:flex}
+.party-card{width:min(320px,86vw);padding:22px 16px 18px;border-radius:28px;background:linear-gradient(180deg,#fffdf7,#f8e6dc);border:1px solid #d9b296;text-align:center;box-shadow:0 18px 40px rgba(87,46,69,.22)}
+.party-card img{width:112px;height:112px;object-fit:contain;margin:0 auto 8px;display:block;animation:stamp .55s ease}
+.party-card strong{display:block;font-family:Georgia,serif;font-size:28px;color:#6d2d59}
+.party-card span{display:block;margin-top:6px;color:#765464;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3px}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes floatup{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-120px) scale(1.2)}}
+@keyframes stamp{0%{transform:scale(.4) rotate(-18deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+@media(max-width:350px){.wrap{padding-left:10px;padding-right:10px}.choice{min-height:68px}.count-grid span{width:38px;height:38px;font-size:28px}.brand-lockup{width:min(180px,68vw)}}
+@media(prefers-reduced-motion:reduce){.choice:active,.choice.bad,.spark,.party-card img{animation:none;transform:none}body{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <a class="back" href="./index.html"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">Back to Princess Pout</a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt=""><span id="sound-label">Sound</span></button>
+  </div>
+  <header class="brand">
+    <div class="brand-lockup">
+      <img class="brand-badge" src="./castle-badge.png" width="600" height="786" alt="Princess Pout by Alexa castle badge">
+      <img class="brand-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
+    </div>
+    <h1>Alexa's ABC &amp; 123</h1>
+    <p class="tag">A little learning game for little stars</p>
+  </header>
+  <button class="flavor" id="flavor" type="button" aria-label="Cycle Princess Pout flavor">
+    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <span class="swatch" aria-hidden="true"></span>
+    <span id="flavor-name">Strawberry Sweetheart</span>
+  </button>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="score" aria-live="polite">
+    <div class="pill" id="stars">⭐ 0</div>
+    <div class="pill" id="streak">✨ 0</div>
+  </div>
+  <div class="modes" role="group" aria-label="Choose a game">
+    <button class="mode" id="mode-abc" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🍎</span>ABC<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
+    <button class="mode" id="mode-123" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">👑</span>123<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
+  </div>
+  <section class="stage" id="stage" aria-live="polite">
+    <p class="hint">Tap ABC or 123 to play!</p>
+  </section>
+  <div class="choices" id="choices" hidden></div>
+  <p class="feedback" id="feedback" role="status"></p>
+  <button class="next" id="next" type="button"><img src="./wax-seal.png" width="512" height="512" alt="">Next ✨</button>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="party" id="party" aria-hidden="true">
+  <div class="party-card">
+    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <strong id="party-title">Yay!</strong>
+    <span id="party-copy">A Princess Pout star!</span>
+  </div>
+</div>
+<script>
+(function(){
+  var FLAVORS=[
+    {id:"strawberry",name:"Strawberry Sweetheart",wash:"#f8d5de",card:"#fff4f7",btn:"#f4b8c8",deep:"#b83d66",ink:"#6d2d59",line:"#e3a8b8",page:"#f8e0e6"},
+    {id:"vanilla",name:"Vanilla Cupcake",wash:"#f6e7c4",card:"#fffaf0",btn:"#efd59a",deep:"#a97828",ink:"#5c4324",line:"#e0c48a",page:"#f7edd4"},
+    {id:"peach",name:"Peach Paradise",wash:"#f8d8c4",card:"#fff6f0",btn:"#f3b894",deep:"#c45d3a",ink:"#6e3428",line:"#e4b193",page:"#f8e4d6"},
+    {id:"watermelon",name:"Watermelon Kiss",wash:"#f6c5c8",card:"#fff5f5",btn:"#ef8d96",deep:"#b82d45",ink:"#6e1f2d",line:"#e39aa2",page:"#f8d6d8"},
+    {id:"blueberry",name:"Blueberry Bliss",wash:"#cfd8f2",card:"#f4f7ff",btn:"#8ea4dc",deep:"#2c4a9a",ink:"#1c2d66",line:"#9aadd8",page:"#dce4f6"},
+    {id:"gentle",name:"Gentle",wash:"#f3ead8",card:"#fffaf2",btn:"#e6d3b0",deep:"#8d6b3e",ink:"#5a4334",line:"#d8c19a",page:"#f4ecdc"}
+  ];
+  var ABC=[
+    ["A","Apple","🍎"],["B","Butterfly","🦋"],["C","Crown","👑"],["D","Duck","🦆"],
+    ["E","Elephant","🐘"],["F","Flower","🌸"],["G","Grapes","🍇"],["H","Heart","💗"],
+    ["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lollipop","🍭"],
+    ["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Princess","👸"],
+    ["Q","Queen","👑"],["R","Rainbow","🌈"],["S","Star","⭐"],["T","Turtle","🐢"],
+    ["U","Umbrella","☂️"],["V","Violin","🎻"],["W","Watermelon","🍉"],["X","Xylophone","🎹"],
+    ["Y","Yarn","🧶"],["Z","Zebra","🦓"]
+  ];
+  var ICONS=[
+    {one:"heart",many:"hearts",icon:"💗"},
+    {one:"star",many:"stars",icon:"⭐"},
+    {one:"crown",many:"crowns",icon:"👑"},
+    {one:"butterfly",many:"butterflies",icon:"🦋"},
+    {one:"flower",many:"flowers",icon:"🌸"},
+    {one:"balm",many:"lip balms",icon:"💋"}
+  ];
+  var wrap=document.getElementById("wrap");
+  var stage=document.getElementById("stage");
+  var choicesEl=document.getElementById("choices");
+  var feedback=document.getElementById("feedback");
+  var nextBtn=document.getElementById("next");
+  var starsEl=document.getElementById("stars");
+  var streakEl=document.getElementById("streak");
+  var soundBtn=document.getElementById("sound");
+  var burst=document.getElementById("burst");
+  var party=document.getElementById("party");
+  var partyTitle=document.getElementById("party-title");
+  var partyCopy=document.getElementById("party-copy");
+  var flavorBtn=document.getElementById("flavor");
+  var flavorName=document.getElementById("flavor-name");
+  var dots=document.getElementById("dots");
+  var modeAbc=document.getElementById("mode-abc");
+  var mode123=document.getElementById("mode-123");
+  var state={mode:null,abc:0,num:1,stars:0,streak:0,answer:null,locked:false,round:0,flavor:0,picked:false};
+  var soundOn=localStorage.getItem("pp-sound")!=="off";
+  var audioCtx=null;
+
+  FLAVORS.forEach(function(flavor){
+    var dot=document.createElement("i");
+    dot.style.background=flavor.btn;
+    dots.appendChild(dot);
+  });
+
+  function flavor(){return FLAVORS[state.flavor];}
+  function applyFlavor(){
+    var f=flavor();
+    wrap.style.setProperty("--flavor-wash",f.wash);
+    wrap.style.setProperty("--flavor-card",f.card);
+    wrap.style.setProperty("--flavor-btn",f.btn);
+    wrap.style.setProperty("--flavor-deep",f.deep);
+    wrap.style.setProperty("--flavor-ink",f.ink);
+    wrap.style.setProperty("--flavor-line",f.line);
+    document.body.style.background="radial-gradient(ellipse at top,#fffaf0 0,"+f.page+" 48%,#f1d4d3 100%)";
+    flavorName.textContent=f.name;
+    flavorBtn.setAttribute("aria-label","Flavor "+f.name+". Tap to try another Princess Pout flavor.");
+  }
+  function setSoundUi(){
+    soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
+    soundBtn.setAttribute("aria-label",soundOn?"Sound on":"Sound off");
+    document.getElementById("sound-label").textContent=soundOn?"Sound":"Muted";
+  }
+  function unlockAudio(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }catch(e){}
+  }
+  function tone(freq,start,dur,type,gain){
+    if(!soundOn||!audioCtx)return;
+    var o=audioCtx.createOscillator();
+    var g=audioCtx.createGain();
+    o.type=type||"sine";
+    o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+start);
+    g.gain.exponentialRampToValueAtTime(gain||0.08,audioCtx.currentTime+start+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+start+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+start);
+    o.stop(audioCtx.currentTime+start+dur+0.02);
+  }
+  function chime(){unlockAudio();tone(523,0,.18);tone(659,.12,.2);tone(784,.24,.28);tone(1046,.38,.32,"triangle",.05);}
+  function boing(){unlockAudio();tone(220,0,.18,"sine",.06);tone(165,.1,.22,"sine",.05);}
+  function speak(text){
+    if(!soundOn||!window.speechSynthesis)return;
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);
+      u.rate=0.92;u.pitch=1.12;u.volume=1;
+      var voices=window.speechSynthesis.getVoices()||[];
+      var pick=voices.filter(function(v){return /en(-|_)US|en(-|_)GB|^en/i.test(v.lang);})[0];
+      if(pick)u.voice=pick;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function shuffle(list){
+    var a=list.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function uniqueChoices(correct,pool,count){
+    var set=[correct];
+    shuffle(pool).forEach(function(item){if(set.length<count&&set.indexOf(item)===-1)set.push(item);});
+    return shuffle(set);
+  }
+  function updateScore(){
+    starsEl.textContent="⭐ "+state.stars;
+    streakEl.textContent="✨ "+state.streak;
+  }
+  function showParty(title,copy){
+    partyTitle.textContent=title;
+    partyCopy.textContent=copy;
+    party.classList.add("show");
+    setTimeout(function(){party.classList.remove("show");},1100);
+  }
+  function celebrate(){
+    burst.innerHTML="";
+    for(var i=0;i<16;i++){
+      var s=document.createElement("span");
+      var f=FLAVORS[i%FLAVORS.length];
+      s.className=i%5===0?"spark seal":"spark";
+      if(i%5!==0)s.style.background=f.btn;
+      s.style.left=(8+Math.random()*84)+"%";
+      s.style.top=(42+Math.random()*28)+"%";
+      s.style.animationDelay=(Math.random()*0.18)+"s";
+      burst.appendChild(s);
+    }
+    setTimeout(function(){burst.innerHTML="";},1300);
+  }
+  function paintChoice(btn,index){
+    var f=FLAVORS[(state.flavor+index)%FLAVORS.length];
+    btn.style.setProperty("--choice-wash",f.wash);
+    btn.style.setProperty("--choice-ink",f.ink);
+    btn.style.setProperty("--choice-deep",f.deep);
+    btn.style.setProperty("--choice-line",f.line);
+  }
+  function renderChoices(values){
+    choicesEl.hidden=false;
+    choicesEl.innerHTML="";
+    values.forEach(function(value,index){
+      var b=document.createElement("button");
+      b.className="choice";
+      b.type="button";
+      b.appendChild(document.createTextNode(value));
+      var stamp=document.createElement("img");
+      stamp.className="stamp";
+      stamp.src="./wax-seal.png";
+      stamp.alt="";
+      stamp.width=512;stamp.height=512;
+      b.appendChild(stamp);
+      b.setAttribute("aria-label",String(value));
+      paintChoice(b,index);
+      b.addEventListener("click",function(){onChoice(value,b);});
+      choicesEl.appendChild(b);
+    });
+  }
+  function ribbonHtml(){
+    return '<div class="ribbon"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">'+flavor().name+"</div>";
+  }
+  function rotateFlavor(){
+    if(!state.picked)state.flavor=state.round%FLAVORS.length;
+    applyFlavor();
+  }
+  function startAbc(){
+    state.mode="abc";state.locked=false;state.round++;
+    wrap.classList.add("playing");
+    rotateFlavor();
+    modeAbc.setAttribute("aria-pressed","true");
+    mode123.setAttribute("aria-pressed","false");
+    var item=ABC[state.abc];
+    var letter=item[0],word=item[1],icon=item[2];
+    var match=state.round%2===0;
+    var shown=match?letter.toLowerCase():letter;
+    var prompt=match?"Find the matching letter!":"Tap the letter "+letter+"!";
+    state.answer=letter;
+    stage.innerHTML=ribbonHtml()+'<div class="letter-pair"><span class="up">'+letter+'</span><span class="lo">'+letter.toLowerCase()+'</span></div>'+
+      '<div class="icon" aria-hidden="true">'+icon+'</div>'+
+      '<p class="word">'+letter+' is for '+word+'</p>'+
+      '<p class="prompt">'+prompt+(match?' <span aria-hidden="true">'+shown+'</span>':'')+'</p>';
+    var pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(ch){return ch!==letter;});
+    renderChoices(uniqueChoices(letter,pool,4));
+    feedback.textContent="";
+    feedback.className="feedback";
+    nextBtn.classList.remove("show");
+    choicesEl.hidden=false;
+    speak(match?"Find the matching letter! "+letter+" is for "+word+"!":"Tap the letter "+letter+"! "+letter+" is for "+word+"!");
+  }
+  function start123(){
+    state.mode="123";state.locked=false;state.round++;
+    wrap.classList.add("playing");
+    rotateFlavor();
+    modeAbc.setAttribute("aria-pressed","false");
+    mode123.setAttribute("aria-pressed","true");
+    var n=state.num;
+    var pack=ICONS[(n-1)%ICONS.length];
+    var label=pack.many;
+    var icons="";
+    for(var i=0;i<n;i++)icons+="<span>"+pack.icon+"</span>";
+    state.answer=String(n);
+    stage.innerHTML=ribbonHtml()+'<p class="prompt">How many '+label+'?</p><div class="count-grid" aria-hidden="true">'+icons+'</div>';
+    var pool=[];
+    for(var k=1;k<=10;k++)if(k!==n)pool.push(String(k));
+    renderChoices(uniqueChoices(String(n),pool,4));
+    feedback.textContent="";
+    feedback.className="feedback";
+    nextBtn.classList.remove("show");
+    choicesEl.hidden=false;
+    var countWords=[];
+    for(var c=1;c<=n;c++)countWords.push(String(c));
+    speak("How many "+label+"? "+countWords.join(", ")+"!");
+  }
+  function onChoice(value,btn){
+    if(state.locked||!state.mode)return;
+    unlockAudio();
+    if(String(value)===String(state.answer)){
+      state.locked=true;
+      btn.classList.add("good");
+      state.stars++;state.streak++;
+      updateScore();
+      chime();celebrate();
+      var praise=state.mode==="abc"
+        ?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!"
+        :"Yay! "+state.num+"!";
+      feedback.textContent=praise;
+      feedback.className="feedback";
+      speak(praise);
+      if(state.stars%6===0)showParty("Flavor star!","You collected every Princess Pout color!");
+      else showParty("Yay!",flavor().name);
+      choicesEl.hidden=true;
+      nextBtn.classList.add("show");
+    }else{
+      btn.classList.add("bad");
+      setTimeout(function(){btn.classList.remove("bad");},360);
+      state.streak=0;updateScore();
+      boing();
+      feedback.textContent="Try again!";
+      feedback.className="feedback try";
+      speak("Try again!");
+    }
+  }
+  function goNext(){
+    if(!state.locked)return;
+    party.classList.remove("show");
+    if(state.mode==="abc"){state.abc=(state.abc+1)%ABC.length;startAbc();}
+    else{state.num=state.num>=10?1:state.num+1;start123();}
+  }
+
+  applyFlavor();
+  setSoundUi();
+  updateScore();
+  soundBtn.addEventListener("click",function(){
+    unlockAudio();
+    soundOn=!soundOn;
+    localStorage.setItem("pp-sound",soundOn?"on":"off");
+    setSoundUi();
+    if(!soundOn&&window.speechSynthesis)window.speechSynthesis.cancel();
+  });
+  flavorBtn.addEventListener("click",function(){
+    unlockAudio();
+    state.picked=true;
+    state.flavor=(state.flavor+1)%FLAVORS.length;
+    applyFlavor();
+    speak(flavor().name);
+  });
+  modeAbc.addEventListener("click",function(){unlockAudio();state.abc=0;startAbc();});
+  mode123.addEventListener("click",function(){unlockAudio();state.num=1;start123();});
+  nextBtn.addEventListener("click",function(){unlockAudio();goNext();});
+  if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){};
+})();
+</script>
+</body>
+</html>
