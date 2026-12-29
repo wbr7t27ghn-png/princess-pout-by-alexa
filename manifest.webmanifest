@@ -1,6 +1,6 @@
 {
-  "name": "Alexa's ABC & 123",
-  "short_name": "Alexa ABC 123",
+  "name": "Alexa's ABC 123 Quest",
+  "short_name": "ABC 123 Quest",
   "start_url": "./game.html",
   "display": "standalone",
   "background_color": "#fffaf0",
