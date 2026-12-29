@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8df">
+<meta name="description" content="Hear Alexa's story and discover Princess Pout by Alexa, a universal lip and body balm for kids, teens, and adults.">
+<meta property="og:title" content="Princess Pout by Alexa">
+<meta property="og:description" content="A little story from Alexa. Discover her universal lip and body balm.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="./wax-seal.png">
+<link rel="apple-touch-icon" href="./wax-seal.png">
+<title>Princess Pout by Alexa</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#572e45;background:radial-gradient(ellipse at top,#fffaf0 0,#f8e6dc 45%,#f1d4d3 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png");background-size:105px 105px;opacity:.07;z-index:0}
+main{position:relative;z-index:1;width:calc(100% - 24px);max-width:640px;margin:12px auto 24px;padding:24px 18px 0;background:linear-gradient(180deg,rgba(255,253,247,.96),rgba(255,247,239,.96));border:1px solid #d9b296;border-radius:32px;box-shadow:0 18px 50px rgba(123,67,77,.14),inset 0 0 0 6px #fffaf3,inset 0 0 0 7px #ecd6bd}
+h1,h2,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;font-weight:600}
+h1,h2,p{margin:0}
+img{display:block;max-width:100%;height:auto}
+.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700;color:#916247}
+.hero{text-align:center;padding:8px 0 24px}
+.logos{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:12px auto 14px}
+.castle{width:56%;max-width:255px;height:auto;flex-shrink:0}
+.hero-seal{width:72px;flex:none;margin-bottom:8px;transform:rotate(10deg);filter:drop-shadow(0 6px 8px rgba(107,55,65,.2))}
+h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.intro{margin-top:10px;font-size:16px;color:#765464}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#b88365;margin:24px auto 22px;font-size:13px}
+.ornament:before,.ornament:after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,#c99c7b)}
+.ornament:after{transform:scaleX(-1)}
+.audio-card{background:linear-gradient(145deg,#f9e4dc,#f1d3cc);border:1px solid #e2bba8;border-radius:24px;padding:26px 16px 20px;text-align:center;box-shadow:0 8px 22px rgba(130,75,78,.08)}
+.audio-card h2,section h2{font-size:27px;line-height:1.2}
+.audio-card>.subtitle{margin:8px 0 20px;font-size:14px;color:#765464}
+.play{width:100%;min-height:64px;border:1px solid #8e4c51;border-radius:999px;padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#954f5c,#743b55 65%,#64334d);color:#fffaf2;font:700 18px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 7px 16px rgba(111,52,72,.23),inset 0 1px 0 rgba(255,255,255,.3);touch-action:manipulation}
+.play:active{transform:scale(.985)}
+.play svg{width:22px;height:22px;flex:none;fill:currentColor}
+button:focus-visible,a:focus-visible,audio:focus-visible{outline:3px solid #9b5d35;outline-offset:4px}
+audio{display:block;width:100%;height:48px;margin-top:18px;border-radius:30px}
+.status{margin-top:8px;font-size:13px;color:#765464}
+.status:empty{display:none}
+section{margin-top:32px}
+.product{text-align:center}
+.product-type{font-family:Georgia,serif;font-size:22px;color:#6d2d59;margin:14px 0 5px}
+.audience{font-size:14px;color:#765464;margin-bottom:18px}
+.ingredients{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ingredients li{padding:13px 10px;border:1px solid #e8d3bf;border-radius:16px;background:#fffaf2;font-size:14px;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:54px}
+.price{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0;padding:20px 8px;background:linear-gradient(120deg,#f4dfc5,#f8e9dc,#efd3cc);border:1px solid #d8b08f;border-radius:22px}
+.price div{text-align:center}
+.price div:nth-child(2) strong{font-size:28px;line-height:41px}
+.price div+div{border-left:1px solid #d5ae9a}
+.price strong{display:block;font:600 36px/1.1 Georgia,serif;color:#6d2d59}
+.price span{display:block;font-size:14px;margin-top:5px;color:#654553}
+.transcript{padding:26px 20px;background:#fffdf7;border:1px solid #e8d3bf;border-radius:24px;text-align:center}
+.transcript blockquote{margin:18px 0 0;padding:0;font:17px/1.8 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#654555}
+footer{text-align:center;padding:30px 0 26px}
+footer img{width:64px;margin:0 auto 10px}
+footer p{font:italic 17px Georgia,serif;color:#79566b}
+.copyright{margin-top:6px;font-size:12px;color:#806675}
+a{color:inherit}
+@media(min-width:600px){main{margin-top:32px;margin-bottom:32px;padding:34px 40px 0}.hero-seal{width:96px}.audio-card{padding:30px 28px 24px}}
+@media(max-width:350px){main{padding-left:12px;padding-right:12px}.play{font-size:16px;padding:15px 12px;gap:8px}.hero-seal{width:58px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="eyebrow">A little royal softness</p>
+<div class="logos">
+<img class="castle" src="./castle-badge.png" width="600" height="786" alt="Princess Pout by Alexa storybook castle badge">
+<img class="hero-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
+</div>
+<h1>Princess Pout by Alexa</h1>
+<p class="intro">Made with love, from a daddy to his daughter.</p>
+</header>
+
+<div class="audio-card" aria-labelledby="listen-title">
+<h2 id="listen-title">Hear it from Alexa</h2>
+<p class="subtitle">A little message about her favorite balm</p>
+<button class="play" id="play" type="button" aria-controls="voice">
+<svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>
+<span id="play-label">Play Alexa's Voice Pitch</span>
+</button>
+<audio id="voice" controls preload="metadata" playsinline src="./alexa-voice-memo.mp3" aria-label="Alexa's voice memo" aria-describedby="transcript-text">Your browser does not support audio. <a href="./alexa-voice-memo.mp3">Open Alexa's voice memo</a>.</audio>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+
+<section class="product" aria-labelledby="product-title">
+<div class="ornament" aria-hidden="true">♥</div>
+<h2 id="product-title">Softness for everyone</h2>
+<p class="product-type">Universal Lip &amp; Body Balm</p>
+<p class="audience">Unisex for Kids, Teens &amp; Adults</p>
+<ul class="ingredients" aria-label="Ingredient highlights">
+<li>USP White Petrolatum</li>
+<li>Ultra-Refined Shea Butter</li>
+<li>Murumuru Butter</li>
+<li>Organic Jojoba</li>
+<li>Organic Castor Oil</li>
+<li>Vitamin E</li>
+</ul>
+<div class="price" aria-label="Pricing">
+<div><strong>$12</strong><span>per tin</span></div>
+<div><strong>2 for $20</strong><span>Keep one, share one</span></div>
+</div>
+
+</section>
+
+<section class="transcript" aria-labelledby="transcript-title">
+<h2 id="transcript-title">Alexa's story</h2>
+<blockquote id="transcript-text"><p>Hi! I'm Alexa! My daddy made this little balm just for me because he wanted my lips to stay super soft and never get chappy! It's called Princess Pout by Alexa, and it's made with really good stuff like murumuru butter, shea butter, and jojoba oil—so it's safe for kids, teens, and grown-ups too! You can put it on your lips, your hands, or any dry spots, and it lasts way longer than the little store ones. It's twelve dollars for a shiny rose-gold tin, or two for twenty—so you can keep one and share one! Thank you for supporting me and my daddy!</p></blockquote>
+</section>
+
+<footer>
+<img src="./wax-seal.png" width="512" height="512" alt="" >
+<p>Keep one and share one!</p>
+<div class="copyright">Princess Pout by Alexa</div>
+</footer>
+</main>
+<script>
+(function(){
+ var audio=document.getElementById("voice");
+ var button=document.getElementById("play");
+ var label=document.getElementById("play-label");
+ var icon=document.getElementById("play-icon");
+ var status=document.getElementById("status");
+ function update(){
+   var playing=!audio.paused&&!audio.ended;
+   label.textContent=playing?"Pause Alexa's Voice Pitch":"Play Alexa's Voice Pitch";
+   icon.firstElementChild.setAttribute("d",playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4.5v15L20 12z");
+ }
+ button.addEventListener("click",function(){
+   status.textContent="";
+   if(!audio.paused&&!audio.ended){audio.pause();return;}
+   if(audio.ended)audio.currentTime=0;
+   try{
+     var result=audio.play();
+     if(result&&typeof result.catch==="function")result.catch(showError);
+   }catch(e){showError();}
+ });
+ function showError(){status.textContent="The audio could not start. Please try the audio player above or try again.";}
+ ["play","playing","pause","ended"].forEach(function(event){audio.addEventListener(event,update);});
+ audio.addEventListener("playing",function(){status.textContent="";});
+ audio.addEventListener("error",function(){status.innerHTML='The audio could not load. <a href="./alexa-voice-memo.mp3">Open Alexa\'s voice memo</a> to try again.';});
+ update();
+})();
+</script>
+</body>
+</html>
