@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8e8df">
 <meta name="description" content="Play Alexa's ABC and 123 learning game from Princess Pout by Alexa.">
-<meta property="og:title" content="Alexa's ABC &amp; 123 Game">
-<meta property="og:description" content="A joyful letter and number game for little learners.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alexa ABC 123">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Alexa's ABC &amp; 123 — Princess Pout by Alexa">
+<meta property="og:description" content="A joyful letter and number game for little learners, with Alexa's voice and Princess Pout flavors.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="./wax-seal.png">
-<link rel="apple-touch-icon" href="./wax-seal.png">
+<meta property="og:image" content="https://princess-pout-game-preview.onrender.com/icons/icon-1024.png">
+<meta property="og:url" content="https://princess-pout-game-preview.onrender.com/game.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alexa's ABC &amp; 123 — Princess Pout by Alexa">
+<meta name="twitter:description" content="A joyful letter and number game for little learners, with Alexa's voice and Princess Pout flavors.">
+<meta name="twitter:image" content="https://princess-pout-game-preview.onrender.com/icons/icon-1024.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png">
 <title>Alexa's ABC &amp; 123 Game</title>
 <style>
 *{box-sizing:border-box}
@@ -195,6 +205,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
   var state={mode:null,abc:0,num:1,stars:0,streak:0,answer:null,locked:false,round:0,flavor:0,picked:false};
   var soundOn=localStorage.getItem("pp-sound")!=="off";
   var audioCtx=null;
+  var voicePlayer=new Audio();
+  var unlockPlayer=new Audio();
+  var voiceQueue=[];
+  var voiceToken=0;
+  var voiceUnlocked=false;
+  var welcomed=false;
+  var HOW_CLIPS={hearts:"how-hearts",stars:"how-stars",crowns:"how-crowns",butterflies:"how-butterflies",flowers:"how-flowers","lip balms":"how-balms"};
+  var SILENT_WAV="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  voicePlayer.preload="auto";
+  voicePlayer.setAttribute("playsinline","true");
+  unlockPlayer.setAttribute("playsinline","true");
 
   FLAVORS.forEach(function(flavor){
     var dot=document.createElement("i");
@@ -225,6 +246,38 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
       if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state==="suspended")audioCtx.resume();
     }catch(e){}
+    if(voiceUnlocked)return;
+    voiceUnlocked=true;
+    try{
+      unlockPlayer.muted=true;
+      unlockPlayer.src=SILENT_WAV;
+      var primed=unlockPlayer.play();
+      if(primed&&typeof primed.catch==="function")primed.catch(function(){});
+    }catch(e){}
+  }
+  function stopVoice(){
+    voiceToken++;
+    voiceQueue=[];
+    try{voicePlayer.pause();voicePlayer.removeAttribute("src");voicePlayer.load();}catch(e){}
+  }
+  function playNextClip(token){
+    if(token!==voiceToken||!soundOn)return;
+    var name=voiceQueue.shift();
+    if(!name)return;
+    voicePlayer.onended=function(){playNextClip(token);};
+    voicePlayer.onerror=function(){playNextClip(token);};
+    voicePlayer.src="./audio/game/"+name+".mp3";
+    var playAttempt=voicePlayer.play();
+    if(playAttempt&&typeof playAttempt.catch==="function"){
+      playAttempt.catch(function(){playNextClip(token);});
+    }
+  }
+  function playClips(names){
+    if(!soundOn||!names||!names.length)return;
+    stopVoice();
+    var token=voiceToken;
+    voiceQueue=names.slice();
+    playNextClip(token);
   }
   function tone(freq,start,dur,type,gain){
     if(!soundOn||!audioCtx)return;
@@ -241,18 +294,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
   }
   function chime(){unlockAudio();tone(523,0,.18);tone(659,.12,.2);tone(784,.24,.28);tone(1046,.38,.32,"triangle",.05);}
   function boing(){unlockAudio();tone(220,0,.18,"sine",.06);tone(165,.1,.22,"sine",.05);}
-  function speak(text){
-    if(!soundOn||!window.speechSynthesis)return;
-    try{
-      window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(text);
-      u.rate=0.92;u.pitch=1.12;u.volume=1;
-      var voices=window.speechSynthesis.getVoices()||[];
-      var pick=voices.filter(function(v){return /en(-|_)US|en(-|_)GB|^en/i.test(v.lang);})[0];
-      if(pick)u.voice=pick;
-      window.speechSynthesis.speak(u);
-    }catch(e){}
-  }
   function shuffle(list){
     var a=list.slice();
     for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
@@ -321,7 +362,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     if(!state.picked)state.flavor=state.round%FLAVORS.length;
     applyFlavor();
   }
-  function startAbc(){
+  function startAbc(intro){
     state.mode="abc";state.locked=false;state.round++;
     wrap.classList.add("playing");
     rotateFlavor();
@@ -343,9 +384,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     feedback.className="feedback";
     nextBtn.classList.remove("show");
     choicesEl.hidden=false;
-    speak(match?"Find the matching letter! "+letter+" is for "+word+"!":"Tap the letter "+letter+"! "+letter+" is for "+word+"!");
+    playClips((intro?[intro]:[]).concat(match?["match"]:["tap-"+letter.toLowerCase()],["isfor-"+letter.toLowerCase()]));
   }
-  function start123(){
+  function start123(intro){
     state.mode="123";state.locked=false;state.round++;
     wrap.classList.add("playing");
     rotateFlavor();
@@ -365,9 +406,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     feedback.className="feedback";
     nextBtn.classList.remove("show");
     choicesEl.hidden=false;
-    var countWords=[];
-    for(var c=1;c<=n;c++)countWords.push(String(c));
-    speak("How many "+label+"? "+countWords.join(", ")+"!");
+    playClips((intro?[intro]:[]).concat([HOW_CLIPS[label]||"how-hearts","count-"+n]));
   }
   function onChoice(value,btn){
     if(state.locked||!state.mode)return;
@@ -383,9 +422,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
         :"Yay! "+state.num+"!";
       feedback.textContent=praise;
       feedback.className="feedback";
-      speak(praise);
-      if(state.stars%6===0)showParty("Flavor star!","You collected every Princess Pout color!");
-      else showParty("Yay!",flavor().name);
+      if(state.stars%6===0){
+        showParty("Flavor star!","You collected every Princess Pout color!");
+        playClips(["flavor-star","little-star"]);
+      }else if(state.mode==="abc"){
+        showParty("Yay!",flavor().name);
+        playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"yay-great-job"]);
+      }else{
+        showParty("Yay!",flavor().name);
+        playClips(["yay-n"+state.num,"yay-great-job"]);
+      }
       choicesEl.hidden=true;
       nextBtn.classList.add("show");
     }else{
@@ -395,7 +441,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
       boing();
       feedback.textContent="Try again!";
       feedback.className="feedback try";
-      speak("Try again!");
+      playClips(["try-again"]);
     }
   }
   function goNext(){
@@ -413,19 +459,33 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     soundOn=!soundOn;
     localStorage.setItem("pp-sound",soundOn?"on":"off");
     setSoundUi();
-    if(!soundOn&&window.speechSynthesis)window.speechSynthesis.cancel();
+    if(!soundOn)stopVoice();
   });
   flavorBtn.addEventListener("click",function(){
     unlockAudio();
+    welcomed=true;
     state.picked=true;
     state.flavor=(state.flavor+1)%FLAVORS.length;
     applyFlavor();
-    speak(flavor().name);
+    playClips(["flavor-"+flavor().id]);
   });
-  modeAbc.addEventListener("click",function(){unlockAudio();state.abc=0;startAbc();});
-  mode123.addEventListener("click",function(){unlockAudio();state.num=1;start123();});
+  modeAbc.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    state.abc=0;
+    startAbc("abc-start");
+  });
+  mode123.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    state.num=1;
+    start123("count-start");
+  });
   nextBtn.addEventListener("click",function(){unlockAudio();goNext();});
-  if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){};
+  document.addEventListener("pointerdown",function(event){
+    unlockAudio();
+    if(!welcomed&&!state.mode&&!(event.target.closest&&event.target.closest("#mode-abc,#mode-123,#flavor,#sound"))){welcomed=true;playClips(["welcome"]);}
+  },{once:true});
 })();
 </script>
 </body>
