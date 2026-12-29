@@ -333,7 +333,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     if(!name)return;
     voicePlayer.onended=function(){playNextClip(token);};
     voicePlayer.onerror=function(){playNextClip(token);};
-    voicePlayer.src="./audio/game/"+name+".mp3";
+    voicePlayer.src="./audio/game/"+name+".mp3?v=2";
     var playAttempt=voicePlayer.play();
     if(playAttempt&&typeof playAttempt.catch==="function"){
       playAttempt.catch(function(){playNextClip(token);});
