@@ -1,0 +1,22 @@
+{
+  "name": "Alexa's ABC 123 Quest",
+  "short_name": "ABC 123 Quest",
+  "start_url": "./game.html",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#f8e8df",
+  "icons": [
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

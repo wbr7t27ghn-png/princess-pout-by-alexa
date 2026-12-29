@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8df">
+<meta name="description" content="Play Alexa's ABC 123 Quest, a letter and number adventure from Princess Pout by Alexa.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ABC 123 Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Alexa's ABC 123 Quest">
+<meta property="og:description" content="A magical letter and number quest for little learners, with Alexa's voice and Princess Pout flavor worlds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://princess-pout-game-preview.onrender.com/icons/icon-1024.png">
+<meta property="og:url" content="https://princess-pout-game-preview.onrender.com/game.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alexa's ABC 123 Quest">
+<meta name="twitter:description" content="A magical letter and number quest for little learners, with Alexa's voice and Princess Pout flavor worlds.">
+<meta name="twitter:image" content="https://princess-pout-game-preview.onrender.com/icons/icon-1024.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png">
+<title>Alexa's ABC 123 Quest — Princess Pout by Alexa</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:#572e45;background:radial-gradient(ellipse at top,var(--sky-top,#fffaf0) 0,var(--sky-mid,#f8e6dc) 46%,var(--sky-bot,#f1d4d3) 100%);font-family:"Trebuchet MS","Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35;-webkit-font-smoothing:antialiased;transition:background .4s ease}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png");background-size:105px 105px;opacity:.07;z-index:0}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i{position:absolute;display:block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe9a8 42%,transparent 70%);opacity:.55;animation:twinkle 3.6s ease-in-out infinite}
+.sky i:nth-child(1){left:8%;top:12%;animation-delay:0s}
+.sky i:nth-child(2){left:22%;top:28%;width:7px;height:7px;animation-delay:.6s}
+.sky i:nth-child(3){left:78%;top:16%;animation-delay:1.1s}
+.sky i:nth-child(4){left:88%;top:38%;width:8px;height:8px;animation-delay:1.7s}
+.sky i:nth-child(5){left:14%;top:62%;animation-delay:.3s}
+.sky i:nth-child(6){left:70%;top:70%;width:12px;height:12px;animation-delay:2.1s}
+.sky i:nth-child(7){left:46%;top:8%;width:6px;height:6px;animation-delay:1.4s}
+.sky i:nth-child(8){left:54%;top:84%;animation-delay:.9s}
+.wrap{position:relative;z-index:1;width:calc(100% - 16px);max-width:480px;margin:8px auto 14px;padding:12px 12px 16px;background:linear-gradient(180deg,rgba(255,253,247,.96),rgba(255,247,239,.94));border:1px solid #e2c39a;border-radius:30px;box-shadow:0 18px 50px rgba(123,67,77,.16),inset 0 0 0 4px #fffaf3,inset 0 0 0 6px #ecd6bd,0 0 0 1px rgba(255,255,255,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back,.sound,.mode,.choice,.next,.flavor,.world{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.back,.sound{min-height:56px;min-width:56px;border:0;border-radius:999px;background:linear-gradient(180deg,#fffdf8,#f6e4d4);color:#6d2d59;font:800 13px/1.15 "Trebuchet MS",sans-serif;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 #d7b08d,0 8px 14px rgba(123,67,77,.12),inset 0 1px 0 #fff}
+.back{flex:1;justify-content:flex-start;text-decoration:none;white-space:nowrap}
+.back:active,.sound:active{transform:translateY(3px);box-shadow:0 1px 0 #d7b08d,0 3px 8px rgba(123,67,77,.12),inset 0 1px 0 #fff}
+.sound{min-width:104px}
+.seal-mini{width:22px;height:22px;object-fit:contain;flex:none}
+.brand{text-align:center;padding:8px 0 4px}
+.hero-slot{position:relative;width:min(214px,62vw);aspect-ratio:1/1;margin:2px auto 0;display:grid;place-items:center;border-radius:32px;background:#1b2a6b;overflow:hidden;box-shadow:0 0 0 4px #fffaf3,0 0 0 7px #e2c39a,0 0 26px rgba(255,168,214,.62),0 0 46px rgba(126,176,255,.42),0 16px 28px rgba(70,40,90,.24)}
+.hero-logo{display:block;width:100%;height:100%;object-fit:cover}
+.brand-lockup{display:none}
+.brand-badge{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(107,55,65,.18))}
+.hero-seal{display:block;width:78px;height:78px;margin:-22px auto 0;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 4px 6px rgba(107,55,65,.28));transform:rotate(-8deg)}
+.eyebrow{margin:6px 0 0;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;font-size:14px;font-weight:700;letter-spacing:.03em;color:#8a4d62}
+h1{margin:2px auto 0;max-width:100%;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;font-weight:700;font-size:clamp(24px,6.8vw,32px);line-height:1.08;color:#6d2d59;text-wrap:balance}
+.tag{margin:4px 0 0;font-size:13px;color:#765464}
+.worlds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px}
+.world{min-height:48px;border:0;border-radius:16px;padding:4px 2px;background:linear-gradient(180deg,#fff,#f4e4d4);box-shadow:0 4px 0 #d7b08d,inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.world .orb{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(90,50,60,.16),inset 0 2px 3px rgba(255,255,255,.55)}
+.world span{font-size:9px;font-weight:800;color:#6d2d59;line-height:1}
+.world[aria-pressed="true"]{background:linear-gradient(180deg,var(--flavor-btn,#f4b8c8),var(--flavor-deep,#954f5c));box-shadow:0 4px 0 var(--flavor-ink,#6d2d59),0 0 0 2px #fff6ea}
+.world[aria-pressed="true"] span{color:#fffaf2}
+.world:active{transform:translateY(3px);box-shadow:0 1px 0 #d7b08d}
+.flavor{width:100%;min-height:44px;margin:4px 0 6px;border:0;border-radius:999px;background:linear-gradient(180deg,#fffaf2,var(--flavor-wash,#f8e6dc));color:var(--flavor-ink,#6d2d59);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;font:800 14px/1.2 "Trebuchet MS",sans-serif;box-shadow:0 4px 0 var(--flavor-line,#d9b296),inset 0 1px 0 #fff}
+.flavor img{width:28px;height:28px;object-fit:contain}
+.quest{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;padding:6px 8px;border-radius:999px;background:linear-gradient(180deg,#fffdf8,var(--flavor-wash,#f8e6dc));box-shadow:inset 0 0 0 1px var(--flavor-line,#e8d3bf)}
+.trail{display:flex;align-items:center;gap:5px}
+.trail b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#fff;box-shadow:inset 0 0 0 2px #e2c39a;color:#c9b09a}
+.trail b.on{background:linear-gradient(180deg,#ffe9a0,#f0c14d);color:#7a4b12;box-shadow:0 0 10px rgba(240,193,77,.7),inset 0 1px 0 #fff6d2}
+.quest-line{width:18px;height:4px;border-radius:99px;background:#e2c39a}
+.crown-goal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,#fff6d2,#f0c14d);box-shadow:0 3px 0 #c4922a,inset 0 1px 0 #fff}
+.crown-goal.won{animation:crownpop .55s ease}
+.score{display:flex;justify-content:center;gap:8px;margin:0 0 8px}
+.pill{min-height:32px;padding:5px 10px;border-radius:999px;background:linear-gradient(180deg,#fff8ea,#f4dfc5);border:0;font-weight:800;color:#6d2d59;font-size:14px;box-shadow:0 3px 0 #d8b08f,inset 0 1px 0 #fff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mode{position:relative;min-height:72px;border:0;border-radius:22px;background:linear-gradient(180deg,#fffdf8,#f6e4d4);color:#6d2d59;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 20px/1.1 "Trebuchet MS",sans-serif;box-shadow:0 6px 0 #d7b08d,0 10px 16px rgba(130,75,78,.1),inset 0 2px 0 #fff;overflow:hidden}
+.mode .emo{font-size:24px;line-height:1}
+.mode .stamp{position:absolute;right:7px;bottom:7px;width:20px;height:20px;object-fit:contain;opacity:.5}
+.mode:active{transform:translateY(4px);box-shadow:0 2px 0 #d7b08d,0 4px 8px rgba(130,75,78,.1),inset 0 2px 0 #fff}
+.mode[aria-pressed="true"]{background:linear-gradient(180deg,var(--flavor-btn,#f4b8c8),var(--flavor-deep,#954f5c));color:#fffaf2;box-shadow:0 6px 0 var(--flavor-ink,#6d2d59),0 10px 16px rgba(111,52,72,.22),inset 0 2px 0 rgba(255,255,255,.35)}
+.stage{position:relative;min-height:168px;padding:12px 10px 8px;border:0;border-radius:24px;background:linear-gradient(180deg,var(--flavor-card,#fffdf7),#fffdf7);text-align:center;overflow:hidden;box-shadow:inset 0 0 0 2px var(--flavor-line,#e8d3bf),0 8px 18px rgba(123,67,77,.08)}
+.stage:before{content:"";position:absolute;right:-8px;top:-8px;width:64px;height:64px;background:url("./wax-seal.png") center/contain no-repeat;opacity:.16;pointer-events:none}
+.ribbon{display:inline-flex;align-items:center;gap:6px;margin:0 auto 6px;padding:4px 10px;border-radius:999px;background:var(--flavor-wash,#f8e6dc);color:var(--flavor-ink,#6d2d59);font-size:12px;font-weight:800}
+.hint{margin:16px 8px;font-size:17px;font-weight:700;color:#765464}
+.letter-pair{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:2px 0}
+.letter-pair .up,.letter-pair .lo{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--flavor-ink,#6d2d59);line-height:1}
+.letter-pair .up{font-size:clamp(52px,16vw,76px)}
+.letter-pair .lo{font-size:clamp(38px,12vw,56px);color:var(--flavor-deep,#954f5c)}
+.icon{font-size:clamp(42px,13vw,60px);line-height:1.05;margin:2px 0}
+.word{margin:0 0 4px;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(18px,5vw,24px);color:var(--flavor-ink,#6d2d59)}
+.prompt{margin:4px 6px 6px;font-size:clamp(17px,4.6vw,21px);font-weight:800;color:#572e45}
+.count-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:280px;margin:4px auto 6px}
+.count-grid span{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choices[hidden]{display:none}
+.choice{position:relative;min-height:72px;border:0;border-radius:22px;background:linear-gradient(180deg,#fff 0%,var(--choice-wash,#f8e6dc) 58%,var(--choice-btn,#f4b8c8) 100%);color:var(--choice-ink,#6d2d59);font:800 clamp(30px,9vw,40px)/1 Georgia,serif;box-shadow:0 7px 0 var(--choice-deep,#954f5c),0 12px 16px rgba(80,40,50,.16),inset 0 2px 0 rgba(255,255,255,.9);overflow:hidden}
+.choice .stamp{position:absolute;right:7px;bottom:6px;width:18px;height:18px;object-fit:contain;opacity:.42;pointer-events:none}
+.choice:active{transform:translateY(5px);box-shadow:0 2px 0 var(--choice-deep,#954f5c),0 4px 8px rgba(80,40,50,.14),inset 0 2px 0 rgba(255,255,255,.75)}
+.choice.good{background:linear-gradient(180deg,var(--choice-btn,#f4b8c8),var(--choice-deep,#954f5c));color:#fffaf2;animation:spring .42s ease}
+.choice.good .stamp{opacity:.95}
+.choice.bad{animation:wiggle .35s ease}
+.feedback{min-height:24px;margin:8px 0 0;font-weight:800;font-size:17px;color:#6d2d59}
+.feedback.try{color:#954f5c}
+.next{display:none;width:100%;min-height:60px;margin-top:8px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--flavor-btn,#f4b8c8),var(--flavor-deep,#954f5c));color:#fffaf2;font:800 20px/1.2 "Trebuchet MS",sans-serif;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 0 var(--flavor-ink,#6d2d59),0 12px 20px rgba(87,46,69,.24),inset 0 2px 0 rgba(255,255,255,.35)}
+.next.show{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(452px,calc(100% - 28px));z-index:7;animation:bouncein .45s ease}
+.next:active{transform:translateX(-50%) translateY(5px);box-shadow:0 2px 0 var(--flavor-ink,#6d2d59),0 6px 10px rgba(87,46,69,.2),inset 0 2px 0 rgba(255,255,255,.3)}
+.next img{width:28px;height:28px;object-fit:contain}
+.wrap.playing{padding-bottom:82px}
+.wrap.playing .hero-slot,.wrap.playing .tag,.wrap.playing .worlds{display:none}
+.wrap.playing .hero-seal{width:52px;height:52px;margin:2px auto 0}
+.wrap.playing .eyebrow{margin-top:2px;font-size:12px}
+.wrap.playing h1{margin-top:1px;font-size:20px}
+.wrap.playing .flavor{min-height:40px;margin:4px 0}
+.wrap.playing .quest{margin:4px 0 6px;padding:4px 6px}
+.wrap.playing .score{margin-bottom:6px}
+.wrap.playing .modes{margin-bottom:6px}
+.wrap.playing .mode{min-height:52px;font-size:16px;box-shadow:0 4px 0 #d7b08d,inset 0 1px 0 #fff}
+.wrap.playing .mode[aria-pressed="true"]{box-shadow:0 4px 0 var(--flavor-ink,#6d2d59),inset 0 1px 0 rgba(255,255,255,.3)}
+.wrap.playing .stage{min-height:0;padding:8px 8px 6px}
+.wrap.playing .letter-pair .up{font-size:clamp(42px,13vw,56px)}
+.wrap.playing .letter-pair .lo{font-size:clamp(30px,10vw,42px)}
+.wrap.playing .icon{font-size:36px}
+.wrap.playing .word{margin:0;font-size:18px}
+.wrap.playing .prompt{margin:2px 6px;font-size:17px}
+.wrap.playing .choice{min-height:66px}
+.burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5}
+.spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:confetti 1.15s ease-out forwards}
+.spark.seal{width:28px;height:28px;border-radius:0;background:url("./wax-seal.png") center/contain no-repeat}
+.spark.crown{width:26px;height:26px;border-radius:0;background:none;font-size:22px;line-height:26px;text-align:center}
+.party{display:none;align-items:center;justify-content:center;background:rgba(87,46,69,.32);z-index:6}
+.party.show{display:flex}
+.party-card{width:min(320px,86vw);padding:20px 16px 16px;border-radius:30px;background:linear-gradient(180deg,#fffdf7,#f8e6dc);border:0;text-align:center;box-shadow:0 18px 40px rgba(87,46,69,.24),inset 0 0 0 4px #fffaf3,inset 0 0 0 6px #e2c39a}
+.party-card img{width:88px;height:88px;object-fit:contain;margin:0 auto 6px;display:block;animation:stamp .55s ease}
+.party-crown{display:none;font-size:42px;line-height:1;margin:0 0 4px;animation:crownpop .55s ease}
+.party.crown .party-crown{display:block}
+.party-brand{margin:0 0 4px;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:.03em;color:#8a4d62}
+.party-card strong{display:block;font-family:Georgia,serif;font-size:28px;color:#6d2d59}
+.party-card span{display:block;margin-top:6px;color:#765464;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3px}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes spring{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.25)}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0) rotate(0) scale(.7)}100%{opacity:0;transform:translateY(-140px) rotate(220deg) scale(1.15)}}
+@keyframes stamp{0%{transform:scale(.4) rotate(-18deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes crownpop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes bouncein{0%{transform:translateX(-50%) translateY(16px) scale(.92)}70%{transform:translateX(-50%) translateY(-4px) scale(1.03)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+@media(max-width:350px){.wrap{padding-left:8px;padding-right:8px}.choice{min-height:62px}.world span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.choice:active,.choice.bad,.choice.good,.spark,.party-card img,.sky i,.next.show,.crown-goal.won,.back:active,.sound:active,.mode:active,.world:active{animation:none;transform:none}body{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <a class="back" href="./index.html" aria-label="Back to Princess Pout by Alexa"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">Princess Pout by Alexa</a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt=""><span id="sound-label">Sound</span></button>
+  </div>
+  <header class="brand">
+    <div class="hero-slot" id="hero-slot">
+      <img class="hero-logo" id="hero-logo" src="./icons/icon-512.png" width="512" height="512" alt="Alexa's ABC 123 Quest emblem">
+    </div>
+    <img class="hero-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
+    <p class="eyebrow">Princess Pout by Alexa</p>
+    <h1>Alexa's ABC 123 Quest</h1>
+    <p class="tag">A magical quest for little stars</p>
+  </header>
+  <div class="worlds" id="worlds" role="group" aria-label="Princess Pout flavor worlds"></div>
+  <button class="flavor" id="flavor" type="button" aria-label="Cycle Princess Pout flavor">
+    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <span id="flavor-name">Strawberry Sweetheart</span>
+  </button>
+  <div class="quest" id="quest" aria-label="Quest progress trail">
+    <div class="trail" id="trail"></div>
+    <span class="quest-line" aria-hidden="true"></span>
+    <div class="crown-goal" id="crown-goal" title="Crown milestone">👑</div>
+  </div>
+  <div class="score" aria-live="polite">
+    <div class="pill" id="stars">⭐ 0</div>
+    <div class="pill" id="streak">✨ 0</div>
+    <div class="pill" id="crowns">👑 0</div>
+  </div>
+  <div class="modes" role="group" aria-label="Choose a game">
+    <button class="mode" id="mode-abc" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🍎</span>ABC<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
+    <button class="mode" id="mode-123" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">👑</span>123<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
+  </div>
+  <section class="stage" id="stage" aria-live="polite">
+    <p class="hint">Tap ABC or 123 to play!</p>
+  </section>
+  <div class="choices" id="choices" hidden></div>
+  <p class="feedback" id="feedback" role="status"></p>
+  <button class="next" id="next" type="button"><img src="./wax-seal.png" width="512" height="512" alt="">Next ✨</button>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="party" id="party" aria-hidden="true">
+  <div class="party-card">
+    <div class="party-crown" aria-hidden="true">👑</div>
+    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <p class="party-brand">Princess Pout by Alexa</p>
+    <strong id="party-title">Alexa says Yay!</strong>
+    <span id="party-copy">You're a little star!</span>
+  </div>
+</div>
+<script>
+(function(){
+  var FLAVORS=[
+    {id:"strawberry",short:"Berry",name:"Strawberry Sweetheart",wash:"#f8d5de",card:"#fff4f7",btn:"#f4b8c8",deep:"#b83d66",ink:"#6d2d59",line:"#e3a8b8",top:"#fff6f8",mid:"#f8d5de",bot:"#f3b7c6"},
+    {id:"vanilla",short:"Vanilla",name:"Vanilla Cupcake",wash:"#f6e7c4",card:"#fffaf0",btn:"#efd59a",deep:"#a97828",ink:"#5c4324",line:"#e0c48a",top:"#fffaf0",mid:"#f6e7c4",bot:"#efd59a"},
+    {id:"peach",short:"Peach",name:"Peach Paradise",wash:"#f8d8c4",card:"#fff6f0",btn:"#f3b894",deep:"#c45d3a",ink:"#6e3428",line:"#e4b193",top:"#fff6f0",mid:"#f8d8c4",bot:"#f3b894"},
+    {id:"watermelon",short:"Melon",name:"Watermelon Kiss",wash:"#f6c5c8",card:"#fff5f5",btn:"#ef8d96",deep:"#b82d45",ink:"#6e1f2d",line:"#e39aa2",top:"#fff5f5",mid:"#f6c5c8",bot:"#ef8d96"},
+    {id:"blueberry",short:"Blue",name:"Blueberry Bliss",wash:"#cfd8f2",card:"#f4f7ff",btn:"#8ea4dc",deep:"#2c4a9a",ink:"#1c2d66",line:"#9aadd8",top:"#f4f7ff",mid:"#cfd8f2",bot:"#8ea4dc"},
+    {id:"gentle",short:"Gentle",name:"Gentle",wash:"#f3ead8",card:"#fffaf2",btn:"#e6d3b0",deep:"#8d6b3e",ink:"#5a4334",line:"#d8c19a",top:"#fffaf2",mid:"#f3ead8",bot:"#e6d3b0"}
+  ];
+  var ABC=[
+    ["A","Apple","🍎"],["B","Butterfly","🦋"],["C","Crown","👑"],["D","Duck","🦆"],
+    ["E","Elephant","🐘"],["F","Flower","🌸"],["G","Grapes","🍇"],["H","Heart","💗"],
+    ["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lollipop","🍭"],
+    ["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Princess","👸"],
+    ["Q","Queen","👑"],["R","Rainbow","🌈"],["S","Star","⭐"],["T","Turtle","🐢"],
+    ["U","Umbrella","☂️"],["V","Violin","🎻"],["W","Watermelon","🍉"],["X","Xylophone","🎹"],
+    ["Y","Yarn","🧶"],["Z","Zebra","🦓"]
+  ];
+  var ICONS=[
+    {one:"heart",many:"hearts",icon:"💗"},
+    {one:"star",many:"stars",icon:"⭐"},
+    {one:"crown",many:"crowns",icon:"👑"},
+    {one:"butterfly",many:"butterflies",icon:"🦋"},
+    {one:"flower",many:"flowers",icon:"🌸"},
+    {one:"balm",many:"lip balms",icon:"💋"}
+  ];
+  var wrap=document.getElementById("wrap");
+  var stage=document.getElementById("stage");
+  var choicesEl=document.getElementById("choices");
+  var feedback=document.getElementById("feedback");
+  var nextBtn=document.getElementById("next");
+  var starsEl=document.getElementById("stars");
+  var streakEl=document.getElementById("streak");
+  var crownsEl=document.getElementById("crowns");
+  var soundBtn=document.getElementById("sound");
+  var burst=document.getElementById("burst");
+  var party=document.getElementById("party");
+  var partyTitle=document.getElementById("party-title");
+  var partyCopy=document.getElementById("party-copy");
+  var flavorBtn=document.getElementById("flavor");
+  var flavorName=document.getElementById("flavor-name");
+  var worlds=document.getElementById("worlds");
+  var trail=document.getElementById("trail");
+  var crownGoal=document.getElementById("crown-goal");
+  var modeAbc=document.getElementById("mode-abc");
+  var mode123=document.getElementById("mode-123");
+  var state={mode:null,abc:0,num:1,stars:0,streak:0,crowns:0,answer:null,locked:false,round:0,flavor:0,picked:false};
+  var soundOn=localStorage.getItem("pp-sound")!=="off";
+  var audioCtx=null;
+  var voicePlayer=new Audio();
+  var unlockPlayer=new Audio();
+  var voiceQueue=[];
+  var voiceToken=0;
+  var voiceUnlocked=false;
+  var welcomed=false;
+  var HOW_CLIPS={hearts:"how-hearts",stars:"how-stars",crowns:"how-crowns",butterflies:"how-butterflies",flowers:"how-flowers","lip balms":"how-balms"};
+  var SILENT_WAV="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  voicePlayer.preload="auto";
+  voicePlayer.setAttribute("playsinline","true");
+  unlockPlayer.setAttribute("playsinline","true");
+
+  FLAVORS.forEach(function(flavor,index){
+    var btn=document.createElement("button");
+    btn.className="world";
+    btn.type="button";
+    btn.setAttribute("aria-label",flavor.name+" flavor world");
+    btn.innerHTML='<i class="orb" style="background:'+flavor.btn+'"></i><span>'+flavor.short+"</span>";
+    btn.addEventListener("click",function(){chooseFlavor(index);});
+    worlds.appendChild(btn);
+  });
+  for(var t=0;t<5;t++){
+    var star=document.createElement("b");
+    star.textContent="★";
+    trail.appendChild(star);
+  }
+
+  function flavor(){return FLAVORS[state.flavor];}
+  function applyFlavor(){
+    var f=flavor();
+    wrap.style.setProperty("--flavor-wash",f.wash);
+    wrap.style.setProperty("--flavor-card",f.card);
+    wrap.style.setProperty("--flavor-btn",f.btn);
+    wrap.style.setProperty("--flavor-deep",f.deep);
+    wrap.style.setProperty("--flavor-ink",f.ink);
+    wrap.style.setProperty("--flavor-line",f.line);
+    document.body.style.setProperty("--sky-top",f.top);
+    document.body.style.setProperty("--sky-mid",f.mid);
+    document.body.style.setProperty("--sky-bot",f.bot);
+    flavorName.textContent=f.name;
+    flavorBtn.setAttribute("aria-label","Flavor world "+f.name+". Tap to try another Princess Pout flavor.");
+    Array.prototype.forEach.call(worlds.children,function(btn,index){
+      btn.setAttribute("aria-pressed",index===state.flavor?"true":"false");
+    });
+  }
+  function chooseFlavor(index){
+    unlockAudio();
+    welcomed=true;
+    state.picked=true;
+    state.flavor=index;
+    applyFlavor();
+    playClips(["flavor-"+flavor().id]);
+  }
+  function setSoundUi(){
+    soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
+    soundBtn.setAttribute("aria-label",soundOn?"Sound on":"Sound off");
+    document.getElementById("sound-label").textContent=soundOn?"Sound":"Muted";
+  }
+  function unlockAudio(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }catch(e){}
+    if(voiceUnlocked)return;
+    voiceUnlocked=true;
+    try{
+      unlockPlayer.muted=true;
+      unlockPlayer.src=SILENT_WAV;
+      var primed=unlockPlayer.play();
+      if(primed&&typeof primed.catch==="function")primed.catch(function(){});
+    }catch(e){}
+  }
+  function stopVoice(){
+    voiceToken++;
+    voiceQueue=[];
+    try{voicePlayer.pause();voicePlayer.removeAttribute("src");voicePlayer.load();}catch(e){}
+  }
+  function playNextClip(token){
+    if(token!==voiceToken||!soundOn)return;
+    var name=voiceQueue.shift();
+    if(!name)return;
+    voicePlayer.onended=function(){playNextClip(token);};
+    voicePlayer.onerror=function(){playNextClip(token);};
+    voicePlayer.src="./audio/game/"+name+".mp3";
+    var playAttempt=voicePlayer.play();
+    if(playAttempt&&typeof playAttempt.catch==="function"){
+      playAttempt.catch(function(){playNextClip(token);});
+    }
+  }
+  function playClips(names){
+    if(!soundOn||!names||!names.length)return;
+    stopVoice();
+    var token=voiceToken;
+    voiceQueue=names.slice();
+    playNextClip(token);
+  }
+  function tone(freq,start,dur,type,gain){
+    if(!soundOn||!audioCtx)return;
+    var o=audioCtx.createOscillator();
+    var g=audioCtx.createGain();
+    o.type=type||"sine";
+    o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+start);
+    g.gain.exponentialRampToValueAtTime(gain||0.08,audioCtx.currentTime+start+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+start+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+start);
+    o.stop(audioCtx.currentTime+start+dur+0.02);
+  }
+  function chime(){unlockAudio();tone(523,0,.18);tone(659,.12,.2);tone(784,.24,.28);tone(1046,.38,.32,"triangle",.05);}
+  function crownChime(){unlockAudio();tone(659,0,.16);tone(784,.1,.18);tone(988,.2,.22);tone(1318,.32,.36,"triangle",.06);}
+  function boing(){unlockAudio();tone(220,0,.18,"sine",.06);tone(165,.1,.22,"sine",.05);}
+  function shuffle(list){
+    var a=list.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function uniqueChoices(correct,pool,count){
+    var set=[correct];
+    shuffle(pool).forEach(function(item){if(set.length<count&&set.indexOf(item)===-1)set.push(item);});
+    return shuffle(set);
+  }
+  function questFill(){
+    if(state.stars===0)return 0;
+    var filled=state.stars%5;
+    return filled===0?5:filled;
+  }
+  function updateScore(){
+    starsEl.textContent="⭐ "+state.stars;
+    streakEl.textContent="✨ "+state.streak;
+    crownsEl.textContent="👑 "+state.crowns;
+    var filled=questFill();
+    Array.prototype.forEach.call(trail.children,function(star,index){
+      star.classList.toggle("on",index<filled);
+    });
+    crownGoal.classList.toggle("won",filled===5);
+  }
+  function showParty(title,copy,crown){
+    partyTitle.textContent=title;
+    partyCopy.textContent=copy;
+    party.classList.toggle("crown",!!crown);
+    party.classList.add("show");
+    setTimeout(function(){party.classList.remove("show");},crown?1400:1100);
+  }
+  function celebrate(crown){
+    burst.innerHTML="";
+    var count=crown?24:16;
+    for(var i=0;i<count;i++){
+      var s=document.createElement("span");
+      var f=FLAVORS[i%FLAVORS.length];
+      if(crown&&i%6===0){s.className="spark crown";s.textContent="👑";}
+      else if(i%5===0){s.className="spark seal";}
+      else{s.className="spark";s.style.background=f.btn;}
+      s.style.left=(6+Math.random()*88)+"%";
+      s.style.top=(38+Math.random()*30)+"%";
+      s.style.animationDelay=(Math.random()*0.18)+"s";
+      burst.appendChild(s);
+    }
+    setTimeout(function(){burst.innerHTML="";},1400);
+  }
+  function paintChoice(btn,index){
+    var f=FLAVORS[(state.flavor+index)%FLAVORS.length];
+    btn.style.setProperty("--choice-wash",f.wash);
+    btn.style.setProperty("--choice-btn",f.btn);
+    btn.style.setProperty("--choice-ink",f.ink);
+    btn.style.setProperty("--choice-deep",f.deep);
+  }
+  function renderChoices(values){
+    choicesEl.hidden=false;
+    choicesEl.innerHTML="";
+    values.forEach(function(value,index){
+      var b=document.createElement("button");
+      b.className="choice";
+      b.type="button";
+      b.appendChild(document.createTextNode(value));
+      var stamp=document.createElement("img");
+      stamp.className="stamp";
+      stamp.src="./wax-seal.png";
+      stamp.alt="";
+      stamp.width=512;stamp.height=512;
+      b.appendChild(stamp);
+      b.setAttribute("aria-label",String(value));
+      paintChoice(b,index);
+      b.addEventListener("click",function(){onChoice(value,b);});
+      choicesEl.appendChild(b);
+    });
+  }
+  function ribbonHtml(){
+    return '<div class="ribbon"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">'+flavor().name+"</div>";
+  }
+  function rotateFlavor(){
+    if(!state.picked)state.flavor=state.round%FLAVORS.length;
+    applyFlavor();
+  }
+  function startAbc(intro){
+    state.mode="abc";state.locked=false;state.round++;
+    wrap.classList.add("playing");
+    rotateFlavor();
+    modeAbc.setAttribute("aria-pressed","true");
+    mode123.setAttribute("aria-pressed","false");
+    var item=ABC[state.abc];
+    var letter=item[0],word=item[1],icon=item[2];
+    var match=state.round%2===0;
+    var shown=match?letter.toLowerCase():letter;
+    var prompt=match?"Find the matching letter!":"Tap the letter "+letter+"!";
+    state.answer=letter;
+    stage.innerHTML=ribbonHtml()+'<div class="letter-pair"><span class="up">'+letter+'</span><span class="lo">'+letter.toLowerCase()+'</span></div>'+
+      '<div class="icon" aria-hidden="true">'+icon+'</div>'+
+      '<p class="word">'+letter+' is for '+word+'</p>'+
+      '<p class="prompt">'+prompt+(match?' <span aria-hidden="true">'+shown+'</span>':'')+'</p>';
+    var pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(ch){return ch!==letter;});
+    renderChoices(uniqueChoices(letter,pool,4));
+    feedback.textContent="";
+    feedback.className="feedback";
+    nextBtn.classList.remove("show");
+    choicesEl.hidden=false;
+    playClips((intro?[intro]:[]).concat(match?["match"]:["tap-"+letter.toLowerCase()],["isfor-"+letter.toLowerCase()]));
+  }
+  function start123(intro){
+    state.mode="123";state.locked=false;state.round++;
+    wrap.classList.add("playing");
+    rotateFlavor();
+    modeAbc.setAttribute("aria-pressed","false");
+    mode123.setAttribute("aria-pressed","true");
+    var n=state.num;
+    var pack=ICONS[(n-1)%ICONS.length];
+    var label=pack.many;
+    var icons="";
+    for(var i=0;i<n;i++)icons+="<span>"+pack.icon+"</span>";
+    state.answer=String(n);
+    stage.innerHTML=ribbonHtml()+'<p class="prompt">How many '+label+'?</p><div class="count-grid" aria-hidden="true">'+icons+'</div>';
+    var pool=[];
+    for(var k=1;k<=10;k++)if(k!==n)pool.push(String(k));
+    renderChoices(uniqueChoices(String(n),pool,4));
+    feedback.textContent="";
+    feedback.className="feedback";
+    nextBtn.classList.remove("show");
+    choicesEl.hidden=false;
+    playClips((intro?[intro]:[]).concat([HOW_CLIPS[label]||"how-hearts","count-"+n]));
+  }
+  function onChoice(value,btn){
+    if(state.locked||!state.mode)return;
+    unlockAudio();
+    if(String(value)===String(state.answer)){
+      state.locked=true;
+      btn.classList.add("good");
+      state.stars++;state.streak++;
+      var crown=state.stars%5===0;
+      if(crown)state.crowns++;
+      updateScore();
+      if(crown)crownChime();else chime();
+      celebrate(crown);
+      var praise=state.mode==="abc"
+        ?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!"
+        :"Yay! "+state.num+"!";
+      feedback.textContent=praise;
+      feedback.className="feedback";
+      if(crown){
+        showParty("Alexa says Yay!","Crown milestone! You earned a royal crown!",true);
+        playClips(["flavor-star","little-star"]);
+      }else if(state.mode==="abc"){
+        showParty("Alexa says Yay!",flavor().name);
+        playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"yay-great-job"]);
+      }else{
+        showParty("Alexa says Yay!",flavor().name);
+        playClips(["yay-n"+state.num,"yay-great-job"]);
+      }
+      choicesEl.hidden=true;
+      nextBtn.classList.add("show");
+    }else{
+      btn.classList.add("bad");
+      setTimeout(function(){btn.classList.remove("bad");},360);
+      state.streak=0;updateScore();
+      boing();
+      feedback.textContent="Try again!";
+      feedback.className="feedback try";
+      playClips(["try-again"]);
+    }
+  }
+  function goNext(){
+    if(!state.locked)return;
+    party.classList.remove("show");
+    if(state.mode==="abc"){state.abc=(state.abc+1)%ABC.length;startAbc();}
+    else{state.num=state.num>=10?1:state.num+1;start123();}
+  }
+  applyFlavor();
+  setSoundUi();
+  updateScore();
+  soundBtn.addEventListener("click",function(){
+    unlockAudio();
+    soundOn=!soundOn;
+    localStorage.setItem("pp-sound",soundOn?"on":"off");
+    setSoundUi();
+    if(!soundOn)stopVoice();
+  });
+  flavorBtn.addEventListener("click",function(){
+    chooseFlavor((state.flavor+1)%FLAVORS.length);
+  });
+  modeAbc.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    state.abc=0;
+    startAbc("abc-start");
+  });
+  mode123.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    state.num=1;
+    start123("count-start");
+  });
+  nextBtn.addEventListener("click",function(){unlockAudio();goNext();});
+  document.addEventListener("pointerdown",function(event){
+    unlockAudio();
+    if(!welcomed&&!state.mode&&!(event.target.closest&&event.target.closest("#mode-abc,#mode-123,#flavor,#sound,.world"))){welcomed=true;playClips(["welcome_quest"]);}
+  },{once:true});
+})();
+</script>
+</body>
+</html>
