@@ -77,6 +77,35 @@ a{color:inherit}
 @media(max-width:430px){.game-link{font-size:16px;padding:14px 12px}}
 @media(max-width:350px){main{padding-left:12px;padding-right:12px}.play,.game-link{font-size:16px;padding:15px 12px;gap:8px}.hero-seal{width:180px}.flavor-card{padding:8px 8px 10px;border-radius:18px}.flavor-card strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play:active,.game-link:active{transform:none}}
+
+/* Scratch-off wax seal stamps */
+.scratch-prompt{margin:10px auto 2px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#6d2d59}
+.scratch-hint{margin:2px 0 14px;font-size:13px;color:#9a6a55;letter-spacing:.01em}
+.scratch-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin:0 0 18px}
+.scratch-count{flex-basis:100%;margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:#7a4a5e}
+.scratch-btn{min-height:40px;padding:9px 18px;border-radius:999px;border:1px solid #c99a72;background:linear-gradient(135deg,#fffaf1,#f6e3cf);color:#6d2d59;font:700 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(123,67,77,.10),inset 0 1px 0 #fff;touch-action:manipulation}
+.scratch-btn.primary{border-color:#8e4c51;background:linear-gradient(135deg,#c98a78,#b06f6a 45%,#8d4f62);color:#fffaf2;box-shadow:0 4px 10px rgba(111,52,72,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.scratch-btn:active{transform:scale(.98)}
+.flavor-media{position:relative;border-radius:16px;overflow:hidden;isolation:isolate}
+.flavor-card img.flavor-photo{border-radius:16px}
+.scratch-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:crosshair;border-radius:16px;opacity:1;transition:opacity .75s ease;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.scratch-canvas.fading{opacity:0;pointer-events:none}
+.scratch-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:16px}
+.flavor-media::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.0) 40%,rgba(255,248,230,.85) 50%,rgba(255,255,255,0) 60%,transparent 70%);background-size:250% 100%;background-position:130% 0;opacity:0}
+.flavor-card.revealed .flavor-media::after{animation:ppShimmer 1.3s ease-out .15s 1}
+@keyframes ppShimmer{0%{opacity:0;background-position:130% 0}20%{opacity:1}100%{opacity:0;background-position:-60% 0}}
+.flavor-caption{display:grid;margin-top:10px}
+.flavor-caption>*{grid-area:1/1;transition:opacity .55s ease,transform .55s ease}
+.flavor-real{opacity:0;transform:translateY(4px);pointer-events:none}
+.flavor-card.revealed .flavor-real{opacity:1;transform:none;pointer-events:auto}
+.flavor-mystery{display:flex;align-items:flex-start;justify-content:center;opacity:1}
+.flavor-card.revealed .flavor-mystery{opacity:0;transform:translateY(-4px)}
+.mystery-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;border:1px dashed #c99a72;background:linear-gradient(135deg,#fbefdf,#f6dfd2);color:#8a5468;font:600 14px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.02em}
+.flavor-card .flavor-real strong{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px}
+.flavor-accent{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent,#e6d3b0);border:1px solid rgba(90,50,60,.22);box-shadow:0 0 0 2px #fffaf3,0 0 0 3px rgba(201,154,114,.55);flex:none}
+.flavor-card.revealed .flavor-real strong{color:var(--name,#6d2d59)}
+@media(max-width:350px){.scratch-prompt{font-size:16px}.scratch-btn{padding:8px 14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.scratch-canvas{transition:none}.flavor-caption>*{transition:none}.flavor-card.revealed .flavor-media::after{animation:none}}
 </style>
 </head>
 <body>
@@ -122,6 +151,13 @@ a{color:inherit}
 <div class="ornament" aria-hidden="true">♥</div>
 <h2 id="flavors-title">Our 6 Signature Flavors</h2>
 <p class="subtitle">Champagne 1 oz tins, from unscented Gentle to the sweetest fruit flavors</p>
+<p class="scratch-prompt">Scratch each seal to reveal the flavor inside ✨</p>
+<p class="scratch-hint">✨ Rub with finger or mouse</p>
+<div class="scratch-toolbar">
+<p class="scratch-count" id="scratch-count" role="status" aria-live="polite">0 / 6 Flavors Revealed</p>
+<button class="scratch-btn primary" id="reveal-all" type="button">Reveal All 6</button>
+<button class="scratch-btn" id="reset-stamps" type="button">Reset Stamps</button>
+</div>
 <ul class="flavor-grid">
 <li class="flavor-card"><img src="./flavors/champagne-single-gentle.jpg" width="840" height="582" alt="Princess Pout Gentle unscented champagne tin, front lid and back base"><strong>Princess Pout Gentle</strong><span>Unscented</span></li>
 <li class="flavor-card"><img src="./flavors/champagne-single-strawberry-sweetheart.jpg" width="840" height="582" alt="Strawberry Sweetheart champagne tin, front lid and back base"><strong>Strawberry Sweetheart</strong></li>
@@ -185,6 +221,503 @@ a{color:inherit}
  audio.addEventListener("playing",function(){status.textContent="";});
  audio.addEventListener("error",function(){status.innerHTML='The audio could not load. <a href="./alexa-voice-memo.mp3">Open Alexa\'s voice memo</a> to try again.';});
  update();
+})();
+</script>
+
+<script>
+(function(){
+ var section=document.querySelector(".flavors");
+ if(!section)return;
+ var cards=[].slice.call(section.querySelectorAll(".flavor-card"));
+ var countEl=document.getElementById("scratch-count");
+ var THRESHOLD=0.42;
+ var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var seal=new Image();
+ var sealReady=false;
+ var states=[];
+
+ function loadSeal(){
+   return new Promise(function(resolve){
+     function done(){ if(seal.naturalWidth){sealReady=true;} resolve(); }
+     if(seal.complete&&seal.naturalWidth){done();return;}
+     seal.addEventListener("load",done,{once:true});
+     seal.addEventListener("error",function(){resolve();},{once:true});
+   });
+ }
+ seal.src="./wax-seal.png";
+
+ function updateCount(){
+   var n=states.filter(function(s){return s.revealed;}).length;
+   if(countEl)countEl.textContent=n+" / "+states.length+" Flavors Revealed";
+ }
+
+ function roundedRect(ctx,x,y,w,h,r){
+   ctx.beginPath();
+   ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+   ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+   ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+   ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+ }
+
+ function drawArcText(ctx,text,cx,cy,radius,centerAngle,font,fill,spacing){
+   ctx.save();
+   ctx.font=font;
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   var chars=text.split("");
+   var widths=chars.map(function(c){return ctx.measureText(c).width+spacing;});
+   var total=widths.reduce(function(a,b){return a+b;},0);
+   var bottom=Math.abs(centerAngle-Math.PI/2)<0.01;
+   var dir=bottom?-1:1;
+   var angle=centerAngle-dir*(total/radius)/2;
+   for(var i=0;i<chars.length;i++){
+     var half=(widths[i]/2)/radius;
+     angle+=dir*half;
+     var x=cx+radius*Math.cos(angle);
+     var y=cy+radius*Math.sin(angle);
+     ctx.save();
+     ctx.translate(x,y);
+     ctx.rotate(angle+(bottom?-Math.PI/2:Math.PI/2));
+     ctx.shadowColor="rgba(255,250,242,.9)";
+     ctx.shadowBlur=1.2;
+     ctx.fillStyle=fill;
+     ctx.fillText(chars[i],0,0);
+     ctx.restore();
+     angle+=dir*half;
+   }
+   ctx.restore();
+ }
+
+ function drawFoil(st){
+   var c=st.foil, ctx=c.getContext("2d");
+   var w=st.w, h=st.h, dpr=st.dpr;
+   ctx.setTransform(1,0,0,1,0,0);
+   ctx.globalCompositeOperation="source-over";
+   ctx.clearRect(0,0,w,h);
+   // metallic rose-gold / champagne base
+   var g=ctx.createLinearGradient(0,0,w,h);
+   g.addColorStop(0,"#f9e3d3");
+   g.addColorStop(0.18,"#e9b6a4");
+   g.addColorStop(0.36,"#f6dcc6");
+   g.addColorStop(0.52,"#d99a8b");
+   g.addColorStop(0.68,"#f3d3bb");
+   g.addColorStop(0.84,"#e3a895");
+   g.addColorStop(1,"#f8e6d2");
+   ctx.fillStyle=g;
+   ctx.fillRect(0,0,w,h);
+   // diagonal foil sheen bands
+   ctx.save();
+   ctx.globalAlpha=.22;
+   for(var i=-h;i<w+h;i+=Math.round(26*dpr)){
+     var band=ctx.createLinearGradient(i,0,i+14*dpr,0);
+     band.addColorStop(0,"rgba(255,255,255,0)");
+     band.addColorStop(0.5,"rgba(255,250,240,.95)");
+     band.addColorStop(1,"rgba(255,255,255,0)");
+     ctx.fillStyle=band;
+     ctx.beginPath();
+     ctx.moveTo(i,0);ctx.lineTo(i+12*dpr,0);ctx.lineTo(i+12*dpr-h,h);ctx.lineTo(i-h,h);ctx.closePath();
+     ctx.fill();
+   }
+   ctx.restore();
+   // fine foil grain
+   ctx.save();
+   var seed=st.index*97+11;
+   function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+   for(var k=0;k<Math.round(w*h/(dpr*dpr)/38);k++){
+     var gx=rnd()*w, gy=rnd()*h, a=rnd();
+     ctx.fillStyle=a>.5?"rgba(255,255,255,.20)":"rgba(140,80,70,.10)";
+     ctx.fillRect(gx,gy,Math.max(1,dpr*.8),Math.max(1,dpr*.8));
+   }
+   ctx.restore();
+   // outer embossed frame
+   var inset=7*dpr;
+   ctx.save();
+   roundedRect(ctx,inset,inset,w-2*inset,h-2*inset,12*dpr);
+   ctx.lineWidth=1.6*dpr;ctx.strokeStyle="rgba(150,92,70,.55)";ctx.stroke();
+   roundedRect(ctx,inset+3*dpr,inset+3*dpr,w-2*inset-6*dpr,h-2*inset-6*dpr,10*dpr);
+   ctx.lineWidth=1*dpr;ctx.strokeStyle="rgba(255,246,232,.75)";ctx.stroke();
+   ctx.restore();
+
+   // geometry: double-gold rim + wax seal in the upper area, full phrase on a clean banner below
+   var cx=w/2;
+   var bannerH=Math.max(20*dpr, h*0.15);
+   var bannerTop=h-bannerH-9*dpr;
+   var topPad=9*dpr;
+   var R=Math.min((bannerTop-topPad)/2, w*0.30); // outer rim radius
+   var cy=topPad+R;
+   var sealSize=R*1.46;
+   // soft glow behind seal
+   var glow=ctx.createRadialGradient(cx,cy,R*0.15,cx,cy,R*0.95);
+   glow.addColorStop(0,"rgba(255,248,236,.45)");
+   glow.addColorStop(1,"rgba(255,248,236,0)");
+   ctx.fillStyle=glow;
+   ctx.beginPath();ctx.arc(cx,cy,R*0.95,0,Math.PI*2);ctx.fill();
+   // double-gold circular rim (embossed)
+   ctx.save();
+   ctx.lineWidth=2.2*dpr;
+   ctx.strokeStyle="rgba(140,88,48,.55)";
+   ctx.beginPath();ctx.arc(cx,cy+0.9*dpr,R,0,Math.PI*2);ctx.stroke();
+   ctx.strokeStyle="#c08d45";
+   ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+   ctx.lineWidth=1*dpr;
+   ctx.strokeStyle="rgba(255,244,214,.95)";
+   ctx.beginPath();ctx.arc(cx,cy-0.7*dpr,R,0,Math.PI*2);ctx.stroke();
+   ctx.lineWidth=1.3*dpr;
+   ctx.strokeStyle="#b8864a";
+   ctx.beginPath();ctx.arc(cx,cy,R-4.5*dpr,0,Math.PI*2);ctx.stroke();
+   ctx.lineWidth=0.8*dpr;
+   ctx.strokeStyle="rgba(255,246,222,.85)";
+   ctx.beginPath();ctx.arc(cx,cy-0.5*dpr,R-4.5*dpr,0,Math.PI*2);ctx.stroke();
+   ctx.restore();
+
+   // Sculpted Rose Wax Seal logo stamp
+   if(sealReady){
+     ctx.save();
+     ctx.shadowColor="rgba(90,45,55,.38)";
+     ctx.shadowBlur=8*dpr;
+     ctx.shadowOffsetY=3*dpr;
+     ctx.drawImage(seal,cx-sealSize/2,cy-sealSize/2,sealSize,sealSize);
+     ctx.restore();
+   }
+
+   // clean banner: "SCRATCH TO REVEAL THE FLAVOR"
+   var phrase="SCRATCH TO REVEAL THE FLAVOR";
+   var bfs=Math.max(9*dpr, Math.min(13.5*dpr, w*0.046));
+   ctx.save();
+   ctx.font="700 "+bfs.toFixed(1)+"px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+   var spacing=bfs*0.11;
+   function phraseWidth(sp){
+     var t=0; for(var i=0;i<phrase.length;i++) t+=ctx.measureText(phrase[i]).width+(i<phrase.length-1?sp:0);
+     return t;
+   }
+   var maxText=w-56*dpr;
+   var pw=phraseWidth(spacing);
+   if(pw>maxText){ spacing=Math.max(0, spacing-(pw-maxText)/(phrase.length-1)); pw=phraseWidth(spacing); }
+   var bw=Math.min(w-26*dpr, pw+34*dpr);
+   var bx=cx-bw/2, by=bannerTop;
+   roundedRect(ctx,bx,by+1*dpr,bw,bannerH,bannerH/2);
+   ctx.fillStyle="rgba(120,70,55,.18)";ctx.fill();
+   roundedRect(ctx,bx,by,bw,bannerH,bannerH/2);
+   var bg=ctx.createLinearGradient(0,by,0,by+bannerH);
+   bg.addColorStop(0,"rgba(255,250,240,.94)");
+   bg.addColorStop(1,"rgba(250,232,214,.92)");
+   ctx.fillStyle=bg;ctx.fill();
+   ctx.lineWidth=1.2*dpr;ctx.strokeStyle="#c08d45";ctx.stroke();
+   roundedRect(ctx,bx+2.2*dpr,by+2.2*dpr,bw-4.4*dpr,bannerH-4.4*dpr,(bannerH-4.4*dpr)/2);
+   ctx.lineWidth=0.7*dpr;ctx.strokeStyle="rgba(184,134,74,.55)";ctx.stroke();
+   ctx.textAlign="left";
+   ctx.textBaseline="middle";
+   ctx.fillStyle="#5a2140";
+   var tx=cx-pw/2;
+   var ty=by+bannerH/2+0.5*dpr;
+   for(var ci=0;ci<phrase.length;ci++){
+     ctx.fillText(phrase[ci],tx,ty);
+     tx+=ctx.measureText(phrase[ci]).width+spacing;
+   }
+   ctx.restore();
+
+   // corner sparkles
+   ctx.save();
+   ctx.fillStyle="rgba(255,250,240,.85)";
+   [[0.12,0.2],[0.88,0.22],[0.14,0.8],[0.86,0.78]].forEach(function(p){
+     var x=p[0]*w,y=p[1]*h,s=4.2*dpr;
+     ctx.beginPath();
+     ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x,y,x+s,y);ctx.quadraticCurveTo(x,y,x,y+s);ctx.quadraticCurveTo(x,y,x-s,y);ctx.quadraticCurveTo(x,y,x,y-s);
+     ctx.fill();
+   });
+   ctx.restore();
+ }
+
+ function compose(st){
+   var ctx=st.canvas.getContext("2d");
+   ctx.setTransform(1,0,0,1,0,0);
+   ctx.globalCompositeOperation="source-over";
+   ctx.clearRect(0,0,st.w,st.h);
+   ctx.drawImage(st.foil,0,0);
+   ctx.globalCompositeOperation="destination-in";
+   ctx.drawImage(st.mask,0,0);
+   ctx.globalCompositeOperation="source-over";
+ }
+
+ function setupSizes(st){
+   var rect=st.media.getBoundingClientRect();
+   var dpr=Math.min(window.devicePixelRatio||1,3);
+   var w=Math.max(1,Math.round(rect.width*dpr));
+   var h=Math.max(1,Math.round(rect.height*dpr));
+   if(st.w===w&&st.h===h&&st.dpr===dpr)return false;
+   var oldMask=st.mask&&st.mask.width?st.mask:null;
+   st.w=w;st.h=h;st.dpr=dpr;
+   [st.canvas,st.fx].forEach(function(c){c.width=w;c.height=h;});
+   st.foil=st.foil||document.createElement("canvas");
+   st.foil.width=w;st.foil.height=h;
+   var m=document.createElement("canvas");
+   m.width=w;m.height=h;
+   var mctx=m.getContext("2d");
+   mctx.fillStyle="#000";
+   mctx.fillRect(0,0,w,h);
+   if(oldMask)mctx.drawImage(oldMask,0,0,oldMask.width,oldMask.height,0,0,w,h);
+   st.mask=m;
+   return true;
+ }
+
+ function paint(st){
+   if(!st.w)return;
+   drawFoil(st);
+   compose(st);
+   st.painted=true;
+ }
+
+ function brushRadius(st){ return 26*st.dpr; }
+
+ function scratchDot(st,x,y){
+   var mctx=st.mask.getContext("2d");
+   var r=brushRadius(st);
+   var g=mctx.createRadialGradient(x,y,r*0.45,x,y,r);
+   g.addColorStop(0,"rgba(0,0,0,1)");
+   g.addColorStop(0.72,"rgba(0,0,0,.92)");
+   g.addColorStop(1,"rgba(0,0,0,0)");
+   mctx.save();
+   mctx.globalCompositeOperation="destination-out";
+   mctx.fillStyle=g;
+   mctx.beginPath();mctx.arc(x,y,r,0,Math.PI*2);mctx.fill();
+   mctx.restore();
+ }
+
+ function scratchLine(st,x0,y0,x1,y1){
+   var d=Math.hypot(x1-x0,y1-y0);
+   var step=Math.max(1.5*st.dpr, brushRadius(st)*0.28);
+   var n=Math.max(1,Math.ceil(d/step));
+   for(var i=1;i<=n;i++){
+     scratchDot(st,x0+(x1-x0)*i/n,y0+(y1-y0)*i/n);
+   }
+ }
+
+ function scratchedFraction(st){
+   var sw=64, sh=Math.max(8,Math.round(64*st.h/st.w));
+   var s=st.sample||(st.sample=document.createElement("canvas"));
+   s.width=sw;s.height=sh;
+   var sctx=s.getContext("2d",{willReadFrequently:true});
+   sctx.clearRect(0,0,sw,sh);
+   sctx.drawImage(st.mask,0,0,sw,sh);
+   var data=sctx.getImageData(0,0,sw,sh).data;
+   var gone=0,total=sw*sh;
+   for(var i=3;i<data.length;i+=4){ if(data[i]<128)gone++; }
+   return gone/total;
+ }
+
+ // foil dust particles
+ function spawnDust(st,x,y){
+   if(reduceMotion)return;
+   var now=performance.now();
+   if(now-(st.lastDust||0)<28)return;
+   st.lastDust=now;
+   var colors=["#f6d38a","#e8b4a0","#fff4dc","#d99a6c","#f3c6b4"];
+   for(var i=0;i<3;i++){
+     st.particles.push({
+       x:x+(Math.random()-.5)*18*st.dpr,
+       y:y+(Math.random()-.5)*18*st.dpr,
+       vx:(Math.random()-.5)*1.6*st.dpr,
+       vy:(0.4+Math.random()*1.4)*st.dpr,
+       life:1,
+       size:(1.2+Math.random()*2.2)*st.dpr,
+       color:colors[(Math.random()*colors.length)|0],
+       star:Math.random()<.35
+     });
+   }
+   if(!st.animating){st.animating=true;requestAnimationFrame(function(){animateDust(st);});}
+ }
+ function animateDust(st){
+   var ctx=st.fx.getContext("2d");
+   ctx.clearRect(0,0,st.w,st.h);
+   var alive=[];
+   st.particles.forEach(function(p){
+     p.life-=0.035;
+     if(p.life<=0)return;
+     p.x+=p.vx;p.y+=p.vy;p.vy+=0.05*st.dpr;
+     ctx.globalAlpha=Math.max(0,p.life);
+     ctx.fillStyle=p.color;
+     if(p.star){
+       var s=p.size*1.6;
+       ctx.beginPath();
+       ctx.moveTo(p.x,p.y-s);ctx.lineTo(p.x+s*.3,p.y-s*.3);ctx.lineTo(p.x+s,p.y);ctx.lineTo(p.x+s*.3,p.y+s*.3);
+       ctx.lineTo(p.x,p.y+s);ctx.lineTo(p.x-s*.3,p.y+s*.3);ctx.lineTo(p.x-s,p.y);ctx.lineTo(p.x-s*.3,p.y-s*.3);
+       ctx.closePath();ctx.fill();
+     }else{
+       ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+     }
+     alive.push(p);
+   });
+   ctx.globalAlpha=1;
+   st.particles=alive;
+   if(alive.length){requestAnimationFrame(function(){animateDust(st);});}
+   else{st.animating=false;}
+ }
+
+ function reveal(st,instant){
+   if(st.revealed)return;
+   st.revealed=true;
+   st.card.classList.add("revealed");
+   st.canvas.classList.add("fading");
+   st.canvas.setAttribute("aria-hidden","true");
+   var real=st.card.querySelector(".flavor-real");
+   var myst=st.card.querySelector(".flavor-mystery");
+   if(real)real.removeAttribute("aria-hidden");
+   if(myst)myst.setAttribute("aria-hidden","true");
+   updateCount();
+   var delay=instant||reduceMotion?0:800;
+   setTimeout(function(){ if(st.revealed){ st.canvas.style.visibility="hidden"; } },delay);
+ }
+
+ function reseal(st){
+   st.revealed=false;
+   st.card.classList.remove("revealed");
+   st.canvas.classList.remove("fading");
+   st.canvas.style.visibility="";
+   st.canvas.removeAttribute("aria-hidden");
+   var real=st.card.querySelector(".flavor-real");
+   var myst=st.card.querySelector(".flavor-mystery");
+   if(real)real.setAttribute("aria-hidden","true");
+   if(myst)myst.removeAttribute("aria-hidden");
+   var mctx=st.mask.getContext("2d");
+   mctx.setTransform(1,0,0,1,0,0);
+   mctx.globalCompositeOperation="source-over";
+   mctx.clearRect(0,0,st.w,st.h);
+   mctx.fillStyle="#000";
+   mctx.fillRect(0,0,st.w,st.h);
+   st.fraction=0;
+   compose(st);
+ }
+
+ function localPoint(st,e){
+   var rect=st.canvas.getBoundingClientRect();
+   return {x:(e.clientX-rect.left)*st.dpr, y:(e.clientY-rect.top)*st.dpr};
+ }
+
+ function checkReveal(st){
+   st.fraction=scratchedFraction(st);
+   if(st.fraction>=THRESHOLD)reveal(st,false);
+ }
+
+ function bind(st){
+   var cv=st.canvas;
+   cv.addEventListener("pointerdown",function(e){
+     if(st.revealed)return;
+     if(e.pointerType==="mouse"&&e.button!==0)return;
+     e.preventDefault();
+     st.scratching=true;
+     st.activePointer=e.pointerId;
+     try{cv.setPointerCapture(e.pointerId);}catch(_){}
+     var p=localPoint(st,e);
+     st.last=p;
+     scratchDot(st,p.x,p.y);
+     compose(st);
+     spawnDust(st,p.x,p.y);
+   });
+   cv.addEventListener("pointermove",function(e){
+     if(!st.scratching||st.revealed||e.pointerId!==st.activePointer)return;
+     e.preventDefault();
+     var events=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+     if(!events.length)events=[e];
+     events.forEach(function(ev){
+       var p=localPoint(st,ev);
+       if(st.last)scratchLine(st,st.last.x,st.last.y,p.x,p.y);else scratchDot(st,p.x,p.y);
+       st.last=p;
+       spawnDust(st,p.x,p.y);
+     });
+     compose(st);
+     var now=performance.now();
+     if(now-(st.lastCheck||0)>90){st.lastCheck=now;checkReveal(st);}
+   });
+   function end(e){
+     if(!st.scratching||(e&&e.pointerId!==undefined&&e.pointerId!==st.activePointer))return;
+     st.scratching=false;
+     st.last=null;
+     if(!st.revealed)checkReveal(st);
+   }
+   cv.addEventListener("pointerup",end);
+   cv.addEventListener("pointercancel",end);
+   cv.addEventListener("lostpointercapture",end);
+   // keyboard access: Enter/Space reveals this stamp
+   cv.addEventListener("keydown",function(e){
+     if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal(st,false);}
+   });
+ }
+
+ var accents=["#e6d3b0","#f4b8c8","#efd59a","#f3b894","#ef8d96","#8ea4dc"];
+ var nameColors=["#6d2d59","#a23d68","#8a6420","#a4572f","#a83a4c","#44559a"];
+
+ cards.forEach(function(card,i){
+   var img=card.querySelector("img");
+   img.classList.add("flavor-photo");
+   var media=document.createElement("div");
+   media.className="flavor-media";
+   img.parentNode.insertBefore(media,img);
+   media.appendChild(img);
+   var cv=document.createElement("canvas");
+   cv.className="scratch-canvas";
+   cv.setAttribute("role","button");
+   cv.setAttribute("tabindex","0");
+   cv.setAttribute("aria-label","Scratch-off rose wax seal for mystery flavor "+(i+1)+". Scratch with finger or mouse, or press Enter to reveal.");
+   var fx=document.createElement("canvas");
+   fx.className="scratch-fx";
+   fx.setAttribute("aria-hidden","true");
+   media.appendChild(cv);
+   media.appendChild(fx);
+
+   var strong=card.querySelector("strong");
+   var span=card.querySelector("span");
+   var cap=document.createElement("div");
+   cap.className="flavor-caption";
+   var real=document.createElement("div");
+   real.className="flavor-real";
+   real.setAttribute("aria-hidden","true");
+   card.appendChild(cap);
+   cap.appendChild(real);
+   real.appendChild(strong);
+   if(span)real.appendChild(span);
+   var dot=document.createElement("i");
+   dot.className="flavor-accent";
+   dot.setAttribute("aria-hidden","true");
+   strong.insertBefore(dot,strong.firstChild);
+   card.style.setProperty("--accent",accents[i]||"#e6d3b0");
+   card.style.setProperty("--name",nameColors[i]||"#6d2d59");
+   var myst=document.createElement("div");
+   myst.className="flavor-mystery";
+   myst.innerHTML='<span class="mystery-badge">\u2728 Mystery Flavor #'+(i+1)+'</span>';
+   cap.appendChild(myst);
+
+   var st={card:card,media:media,canvas:cv,fx:fx,index:i,revealed:false,particles:[],scratching:false,last:null,fraction:0};
+   states.push(st);
+   bind(st);
+ });
+
+ var revealBtn=document.getElementById("reveal-all");
+ var resetBtn=document.getElementById("reset-stamps");
+ if(revealBtn)revealBtn.addEventListener("click",function(){states.forEach(function(s){reveal(s,false);});});
+ if(resetBtn)resetBtn.addEventListener("click",function(){states.forEach(function(s){ if(s.w) reseal(s); });updateCount();});
+ updateCount();
+
+ function layoutAll(){
+   states.forEach(function(st){
+     var changed=setupSizes(st);
+     if(changed||!st.painted)paint(st);
+   });
+ }
+
+ loadSeal().then(function(){
+   layoutAll();
+   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){states.forEach(paint);});}
+ });
+ var resizeTimer=null;
+ window.addEventListener("resize",function(){
+   clearTimeout(resizeTimer);
+   resizeTimer=setTimeout(layoutAll,120);
+ });
+ if(window.ResizeObserver){
+   var ro=new ResizeObserver(function(){layoutAll();});
+   states.forEach(function(st){ro.observe(st.media);});
+ }
+ window.__ppScratch={states:states,fraction:function(i){return scratchedFraction(states[i]);},threshold:THRESHOLD,sealReady:function(){return sealReady;}};
 })();
 </script>
 </body>
