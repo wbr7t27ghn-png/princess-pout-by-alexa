@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8e8df">
-<meta name="description" content="Hear Alexa's story and discover Princess Pout by Alexa, a nourishing lip balm safe for kids, teens, and grown-ups.">
+<meta name="description" content="Hear Alexa &amp; Enzo's story and discover Princess Pout by Alexa, a nourishing lip balm safe for kids, teens, and grown-ups.">
 <meta property="og:title" content="Princess Pout by Alexa">
 <meta property="og:description" content="A little story from Alexa. Discover her nourishing lip balm.">
 <meta property="og:type" content="website">
@@ -58,6 +58,8 @@ section{margin-top:32px}
 .flavor-card span{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:#765464}
 .transcript{padding:26px 20px;background:#fffdf7;border:1px solid #e8d3bf;border-radius:24px;text-align:center}
 .transcript blockquote{margin:18px 0 0;padding:0;font:17px/1.8 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#654555}
+.transcript blockquote p+p{margin-top:10px}
+.transcript blockquote strong{color:#6d2d59}
 footer{text-align:center;padding:30px 0 26px}
 footer img{width:64px;margin:0 auto 10px}
 footer p{font:italic 17px Georgia,serif;color:#79566b}
@@ -113,17 +115,17 @@ a{color:inherit}
 <header class="hero">
 <h1>Princess Pout by Alexa</h1>
 <img class="hero-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal" fetchpriority="high">
-<p class="intro">Made with love, from a daddy to his daughter.</p>
+<p class="intro">Made with love, from a daddy to his kids, Alexa and Enzo.</p>
 </header>
 
 <div class="audio-card" aria-labelledby="listen-title">
-<h2 id="listen-title">Hear it from Alexa</h2>
-<p class="subtitle">A little message about her favorite lip balm</p>
+<h2 id="listen-title">Hear it from Alexa &amp; Enzo</h2>
+<p class="subtitle">A little message about their favorite lip balm</p>
 <button class="play" id="play" type="button" aria-controls="voice">
 <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>
-<span id="play-label">Play Alexa's Voice Pitch</span>
+<span id="play-label">Play Alexa &amp; Enzo's Voice Pitch</span>
 </button>
-<audio id="voice" controls preload="metadata" playsinline src="./alexa-voice-memo.mp3?v=3" aria-label="Alexa's voice memo" aria-describedby="transcript-text">Your browser does not support audio. <a href="./alexa-voice-memo.mp3">Open Alexa's voice memo</a>.</audio>
+<audio id="voice" controls preload="metadata" playsinline src="./alexa-voice-memo.mp3?v=4" aria-label="Alexa's voice memo" aria-describedby="transcript-text">Your browser does not support audio. <a href="./alexa-voice-memo.mp3">Open Alexa's voice memo</a>.</audio>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </div>
 
@@ -169,8 +171,8 @@ a{color:inherit}
 </section>
 
 <section class="transcript" aria-labelledby="transcript-title">
-<h2 id="transcript-title">Alexa's story</h2>
-<blockquote id="transcript-text"><p>Hi! I'm Alexa! My daddy made this little balm just for me because he wanted my lips to stay super soft and never get chappy! It's called Princess Pout by Alexa, and it's made with really good stuff like murumuru butter, shea butter, and jojoba oil—so it's safe for kids, teens, and grown-ups too! You can put it on your lips, your hair, your scalp, or any dry spots, and it lasts way longer than the little store ones. It's $10 each for a shiny 1-ounce tin, or 2 for $20—so you can keep one and share one! Also, check out my new game, Alexa's ABC 123 Quest—tap below! Thank you for supporting me and my daddy!</p></blockquote>
+<h2 id="transcript-title">Alexa &amp; Enzo's story</h2>
+<blockquote id="transcript-text"><p><strong>Alexa:</strong> Hi! I'm Alexa!</p><p><strong>Enzo:</strong> And I'm her brother, Enzo!</p><p><strong>Alexa:</strong> My daddy created this little balm for me and my brother Enzo because we always had chappy lips!</p><p><strong>Enzo:</strong> It's called Princess Pout by Alexa, and it's made with really good stuff like murumuru butter, shea butter, and jojoba oil, so it's safe for kids, teens, and grown-ups too!</p><p><strong>Alexa:</strong> You can put it on your lips, your hair, your scalp, or any dry spots, and it lasts way longer than the little store ones.</p><p><strong>Enzo:</strong> It's $10 each for a shiny 1-ounce tin, or 2 for $20, so you can keep one and share one!</p><p><strong>Alexa:</strong> Also, check out my new game, Alexa's ABC 123 Quest—tap below!</p><p><strong>Both together:</strong> Thank you for supporting us and our daddy!</p></blockquote>
 </section>
 
 <section class="game-card" aria-labelledby="game-title">
@@ -205,7 +207,7 @@ a{color:inherit}
  var status=document.getElementById("status");
  function update(){
    var playing=!audio.paused&&!audio.ended;
-   label.textContent=playing?"Pause Alexa's Voice Pitch":"Play Alexa's Voice Pitch";
+   label.textContent=playing?"Pause Alexa & Enzo's Voice Pitch":"Play Alexa & Enzo's Voice Pitch";
    icon.firstElementChild.setAttribute("d",playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4.5v15L20 12z");
  }
  button.addEventListener("click",function(){
