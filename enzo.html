@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3cb54a">
+<meta name="description" content="Play Enzo's Dino Quest, a friendly dinosaur ABC, 123, and Say It adventure for ages 3 to 4.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dino Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Enzo's Dino Quest">
+<meta property="og:description" content="A friendly dinosaur quest for little learners: ABC, counting, and Say It, with a warm narrator and six dino worlds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://princess-pout-game-preview.onrender.com/icons/enzo/icon-1024.png">
+<meta property="og:url" content="https://princess-pout-game-preview.onrender.com/enzo.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enzo's Dino Quest">
+<meta name="twitter:description" content="A friendly dinosaur quest for little learners: ABC, counting, and Say It, with a warm narrator and six dino worlds.">
+<meta name="twitter:image" content="https://princess-pout-game-preview.onrender.com/icons/enzo/icon-1024.png">
+<link rel="manifest" href="./enzo.webmanifest">
+<link rel="icon" type="image/png" href="./icons/enzo/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/enzo/apple-touch-icon-180.png">
+<title>Enzo's Dino Quest</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:var(--world-ink,#1d4a28);background:radial-gradient(ellipse at top,var(--sky-top,#e8f8d8) 0,var(--sky-mid,#b7e38a) 46%,var(--sky-bot,#7dcc6a) 100%);font-family:"Trebuchet MS","Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35;-webkit-font-smoothing:antialiased;transition:background .4s ease,color .3s ease}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i,.sky b,.sky em{position:absolute;display:block;font-style:normal;opacity:.72;animation:floaty 5.4s ease-in-out infinite}
+.sky i{font-size:18px}
+.sky b{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 46%,transparent 72%);box-shadow:0 0 10px rgba(255,226,122,.7)}
+.sky em{font-size:16px;opacity:.55}
+.sky i:nth-child(1){left:7%;top:11%;animation-delay:0s}
+.sky i:nth-child(2){left:84%;top:18%;animation-delay:.7s}
+.sky i:nth-child(3){left:16%;top:68%;animation-delay:1.2s}
+.sky b:nth-child(4){left:72%;top:9%}
+.sky b:nth-child(5){left:46%;top:6%;width:10px;height:10px;animation-delay:1.5s}
+.sky b:nth-child(6){left:90%;top:42%;animation-delay:.4s}
+.sky em:nth-child(7){left:10%;top:38%;animation-delay:.9s}
+.sky em:nth-child(8){left:78%;top:74%;animation-delay:1.8s}
+.sky em:nth-child(9){left:52%;top:86%;animation-delay:.2s}
+.sky i:nth-child(10){left:62%;top:28%;animation-delay:2.1s}
+.wrap{position:relative;z-index:1;width:calc(100% - 16px);max-width:480px;margin:8px auto 14px;padding:12px 12px 16px;background:linear-gradient(180deg,rgba(255,255,250,.96),rgba(244,255,236,.94));border:1px solid var(--world-line,#8dcc6a);border-radius:30px;box-shadow:0 18px 50px rgba(28,80,40,.18),inset 0 0 0 4px #fffef6,inset 0 0 0 6px var(--world-wash,#c8ef9a),0 0 0 1px rgba(255,255,255,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back,.sound,.mode,.choice,.next,.worldbtn,.world,.mic,.said,.listen-help{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.back,.sound{min-height:56px;min-width:56px;border:0;border-radius:999px;background:linear-gradient(180deg,#fffef8,#e7f6c8);color:var(--world-ink,#1d4a28);font:800 13px/1.15 "Trebuchet MS",sans-serif;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 #8fbf5a,0 8px 14px rgba(28,80,40,.12),inset 0 1px 0 #fff}
+.back{flex:1;justify-content:flex-start;text-decoration:none;white-space:nowrap}
+.back:active,.sound:active{transform:translateY(3px);box-shadow:0 1px 0 #8fbf5a,0 3px 8px rgba(28,80,40,.12),inset 0 1px 0 #fff}
+.sound{min-width:104px}
+.mini{font-size:20px;line-height:1}
+.brand{text-align:center;padding:8px 0 4px}
+.hero-slot{position:relative;width:min(214px,62vw);aspect-ratio:1/1;margin:2px auto 0;display:grid;place-items:center;border-radius:32px;background:#1f7a3a;overflow:hidden;box-shadow:0 0 0 4px #fffef6,0 0 0 7px #f0c14d,0 0 26px rgba(255,196,64,.62),0 0 46px rgba(80,190,90,.42),0 16px 28px rgba(28,70,36,.24)}
+.hero-logo{display:block;width:100%;height:100%;object-fit:cover}
+.eyebrow{margin:8px 0 0;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--world-deep,#2d8a3e)}
+h1{margin:2px auto 0;max-width:100%;font-weight:800;font-size:clamp(24px,6.8vw,32px);line-height:1.08;color:var(--world-ink,#1d4a28);text-wrap:balance}
+.tag{margin:4px 0 0;font-size:13px;color:#3d6a42}
+.worlds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px}
+.world{min-height:52px;border:0;border-radius:16px;padding:4px 2px;background:linear-gradient(180deg,#fff,#e7f6c8);box-shadow:0 4px 0 #8fbf5a,inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.world .orb{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(30,70,40,.16),inset 0 2px 3px rgba(255,255,255,.55)}
+.world span{font-size:9px;font-weight:800;color:var(--world-ink,#1d4a28);line-height:1}
+.world[aria-pressed="true"]{background:linear-gradient(180deg,var(--world-btn,#7dcc6a),var(--world-deep,#2d8a3e));box-shadow:0 4px 0 var(--world-ink,#1d4a28),0 0 0 2px #fff6ea}
+.world[aria-pressed="true"] span{color:#fffaf2}
+.world:active{transform:translateY(3px);box-shadow:0 1px 0 #8fbf5a}
+.worldbtn{width:100%;min-height:48px;margin:4px 0 6px;border:0;border-radius:999px;background:linear-gradient(180deg,#fffef6,var(--world-wash,#d8f5b0));color:var(--world-ink,#1d4a28);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;font:800 15px/1.2 "Trebuchet MS",sans-serif;box-shadow:0 4px 0 var(--world-line,#8dcc6a),inset 0 1px 0 #fff}
+.quest{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 8px;padding:6px 8px;border-radius:999px;background:linear-gradient(180deg,#fffef8,var(--world-wash,#d8f5b0));box-shadow:inset 0 0 0 1px var(--world-line,#8dcc6a)}
+.trail{display:flex;align-items:center;gap:5px}
+.trail b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#fff;box-shadow:inset 0 0 0 2px #c5ddb0;color:#b7c9a4}
+.trail b.on{background:linear-gradient(180deg,#ffe9a0,#f0c14d);color:#7a4b12;box-shadow:0 0 10px rgba(240,193,77,.7),inset 0 1px 0 #fff6d2}
+.quest-line{width:18px;height:4px;border-radius:99px;background:var(--world-line,#8dcc6a)}
+.egg-goal{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,#fff6d2,#f0c14d);box-shadow:0 3px 0 #c4922a,inset 0 1px 0 #fff}
+.egg-goal.won{animation:hatchpop .55s ease}
+.score{display:flex;justify-content:center;gap:8px;margin:0 0 8px}
+.pill{min-height:32px;padding:5px 10px;border-radius:999px;background:linear-gradient(180deg,#fff8ea,#f4dfc5);border:0;font-weight:800;color:var(--world-ink,#1d4a28);font-size:14px;box-shadow:0 3px 0 #d8b08f,inset 0 1px 0 #fff}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.mode{position:relative;min-height:84px;border:0;border-radius:22px;background:linear-gradient(180deg,#fffef8,#e7f6c8);color:var(--world-ink,#1d4a28);padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 16px/1.1 "Trebuchet MS",sans-serif;box-shadow:0 6px 0 #8fbf5a,0 10px 16px rgba(28,80,40,.1),inset 0 2px 0 #fff;overflow:hidden}
+.mode .emo{font-size:26px;line-height:1}
+.mode:active{transform:translateY(4px);box-shadow:0 2px 0 #8fbf5a,0 4px 8px rgba(28,80,40,.1),inset 0 2px 0 #fff}
+.mode[aria-pressed="true"]{background:linear-gradient(180deg,var(--world-btn,#7dcc6a),var(--world-deep,#2d8a3e));color:#fffaf2;box-shadow:0 6px 0 var(--world-ink,#1d4a28),0 10px 16px rgba(28,70,36,.22),inset 0 2px 0 rgba(255,255,255,.35)}
+.stage{position:relative;min-height:168px;padding:12px 10px 8px;border:0;border-radius:24px;background:linear-gradient(180deg,var(--world-card,#f7ffe9),#fffef8);text-align:center;overflow:hidden;box-shadow:inset 0 0 0 2px var(--world-line,#8dcc6a),0 8px 18px rgba(28,80,40,.08)}
+.ribbon{display:inline-flex;align-items:center;gap:6px;margin:0 auto 6px;padding:4px 10px;border-radius:999px;background:var(--world-wash,#d8f5b0);color:var(--world-ink,#1d4a28);font-size:12px;font-weight:800}
+.hint{margin:16px 8px;font-size:18px;font-weight:800;color:#3d6a42}
+.letter-pair{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:2px 0}
+.letter-pair .up,.letter-pair .lo{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--world-ink,#1d4a28);line-height:1}
+.letter-pair .up{font-size:clamp(56px,16vw,80px)}
+.letter-pair .lo{font-size:clamp(40px,12vw,58px);color:var(--world-deep,#2d8a3e)}
+.icon{font-size:clamp(44px,13vw,62px);line-height:1.05;margin:2px 0}
+.word{margin:0 0 4px;font-size:clamp(18px,5vw,24px);font-weight:800;color:var(--world-ink,#1d4a28)}
+.prompt{margin:4px 6px 6px;font-size:clamp(18px,4.8vw,22px);font-weight:800;color:var(--world-ink,#1d4a28)}
+.dino-hero{width:92px;height:78px;margin:2px auto 0;display:block;animation:bob 1.8s ease-in-out infinite}
+.count-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:300px;margin:6px auto 6px;min-height:52px}
+.count-grid span{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;opacity:0;transform:scale(.4)}
+.count-grid span.pop{opacity:1;transform:scale(1);animation:popin .38s ease}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choices.three{grid-template-columns:1fr 1fr 1fr}
+.choices[hidden]{display:none}
+.choice{position:relative;min-height:88px;border:0;border-radius:22px;background:linear-gradient(180deg,#fff 0%,var(--choice-wash,#d8f5b0) 58%,var(--choice-btn,#7dcc6a) 100%);color:var(--choice-ink,#1d4a28);font:800 clamp(32px,9vw,42px)/1 Georgia,serif;box-shadow:0 7px 0 var(--choice-deep,#2d8a3e),0 12px 16px rgba(28,70,36,.16),inset 0 2px 0 rgba(255,255,255,.9);overflow:hidden}
+.choice:active{transform:translateY(5px);box-shadow:0 2px 0 var(--choice-deep,#2d8a3e),0 4px 8px rgba(28,70,36,.14),inset 0 2px 0 rgba(255,255,255,.75)}
+.choice.good{background:linear-gradient(180deg,var(--choice-btn,#7dcc6a),var(--choice-deep,#2d8a3e));color:#fffaf2;animation:spring .42s ease}
+.choice.bad{animation:wiggle .35s ease}
+.say-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+.say-box[hidden]{display:none}
+.mic,.said{width:100%;min-height:96px;border:0;border-radius:28px;font:800 24px/1.15 "Trebuchet MS",sans-serif;box-shadow:0 8px 0 #c45d12,0 14px 20px rgba(120,50,10,.2),inset 0 2px 0 rgba(255,255,255,.45)}
+.mic{background:linear-gradient(180deg,#ffd36a,#ff8a2a);color:#5a2a08}
+.said{background:linear-gradient(180deg,#9be07a,#2d8a3e);color:#fffaf2;box-shadow:0 8px 0 #1d4a28,0 14px 20px rgba(28,70,36,.2),inset 0 2px 0 rgba(255,255,255,.35)}
+.mic:active,.said:active{transform:translateY(5px)}
+.mic.listening{animation:pulse 1s ease-in-out infinite}
+.listen-help{min-height:48px;border:0;background:transparent;color:#3d6a42;font:800 14px/1.2 "Trebuchet MS",sans-serif}
+.feedback{min-height:24px;margin:8px 0 0;font-weight:800;font-size:17px;color:var(--world-ink,#1d4a28)}
+.feedback.try{color:#b4531a}
+.next{display:none;width:100%;min-height:64px;margin-top:8px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--world-btn,#7dcc6a),var(--world-deep,#2d8a3e));color:#fffaf2;font:800 22px/1.2 "Trebuchet MS",sans-serif;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 0 var(--world-ink,#1d4a28),0 12px 20px rgba(28,70,36,.24),inset 0 2px 0 rgba(255,255,255,.35)}
+.next.show{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(452px,calc(100% - 28px));z-index:7;animation:bouncein .45s ease}
+.next:active{transform:translateX(-50%) translateY(5px);box-shadow:0 2px 0 var(--world-ink,#1d4a28),0 6px 10px rgba(28,70,36,.2),inset 0 2px 0 rgba(255,255,255,.3)}
+.wrap.playing{padding-bottom:86px}
+.wrap.playing .hero-slot,.wrap.playing .tag,.wrap.playing .worlds{display:none}
+.wrap.playing .eyebrow{margin-top:2px;font-size:12px}
+.wrap.playing h1{margin-top:1px;font-size:20px}
+.wrap.playing .worldbtn{min-height:44px;margin:4px 0}
+.wrap.playing .quest{margin:4px 0 6px;padding:4px 6px}
+.wrap.playing .score{margin-bottom:6px}
+.wrap.playing .modes{margin-bottom:6px}
+.wrap.playing .mode{min-height:64px;font-size:14px;box-shadow:0 4px 0 #8fbf5a,inset 0 1px 0 #fff}
+.wrap.playing .mode[aria-pressed="true"]{box-shadow:0 4px 0 var(--world-ink,#1d4a28),inset 0 1px 0 rgba(255,255,255,.3)}
+.wrap.playing .stage{min-height:0;padding:8px 8px 6px}
+.wrap.playing .letter-pair .up{font-size:clamp(44px,13vw,58px)}
+.wrap.playing .letter-pair .lo{font-size:clamp(32px,10vw,44px)}
+.wrap.playing .icon{font-size:38px}
+.wrap.playing .word{margin:0;font-size:18px}
+.wrap.playing .prompt{margin:2px 6px;font-size:17px}
+.wrap.playing .choice{min-height:80px}
+.wrap.playing .dino-hero{width:72px;height:62px}
+.burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5}
+.spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:confetti 1.15s ease-out forwards}
+.spark.leaf,.spark.foot,.spark.starbit{width:26px;height:26px;border-radius:0;background:none;font-size:22px;line-height:26px;text-align:center}
+.party{display:none;align-items:center;justify-content:center;background:rgba(20,60,30,.34);z-index:6}
+.party.show{display:flex}
+.party-card{width:min(320px,86vw);padding:20px 16px 16px;border-radius:30px;background:linear-gradient(180deg,#fffef8,#e7f6c8);border:0;text-align:center;box-shadow:0 18px 40px rgba(28,70,36,.24),inset 0 0 0 4px #fffef6,inset 0 0 0 6px #f0c14d}
+.party-card img{width:96px;height:96px;object-fit:cover;border-radius:22px;margin:0 auto 6px;display:block;animation:stamp .55s ease}
+.party-egg{display:none;font-size:46px;line-height:1;margin:0 0 4px;animation:hatchpop .55s ease}
+.party.hatch .party-egg{display:block}
+.party-brand{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.03em;color:#2d8a3e}
+.party-card strong{display:block;font-size:28px;color:#1d4a28}
+.party-card span{display:block;margin-top:6px;color:#3d6a42;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid #c47a12;outline-offset:3px}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes spring{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0) rotate(0) scale(.7)}100%{opacity:0;transform:translateY(-140px) rotate(220deg) scale(1.15)}}
+@keyframes stamp{0%{transform:scale(.4) rotate(-18deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes hatchpop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes bouncein{0%{transform:translateX(-50%) translateY(16px) scale(.92)}70%{transform:translateX(-50%) translateY(-4px) scale(1.03)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes popin{0%{transform:scale(.3)}70%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media(max-width:350px){.wrap{padding-left:8px;padding-right:8px}.choice{min-height:80px}.world span{font-size:8px}.mode{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.choice:active,.choice.bad,.choice.good,.spark,.party-card img,.sky i,.sky b,.sky em,.next.show,.egg-goal.won,.back:active,.sound:active,.mode:active,.world:active,.dino-hero,.count-grid span.pop,.mic.listening{animation:none;transform:none}body{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i>🍃</i><i>🌿</i><i>🍃</i><b></b><b></b><b></b><em>🐾</em><em>🐾</em><em>🐾</em><i>⭐</i></div>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <a class="back" href="./enzo.html" aria-label="Enzo's Dino Quest home"><span class="mini" aria-hidden="true">🦖</span>Dino Quest</a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><span class="mini" aria-hidden="true">🔊</span><span id="sound-label">Sound</span></button>
+  </div>
+  <header class="brand">
+    <div class="hero-slot" id="hero-slot">
+      <img class="hero-logo" id="hero-logo" src="./icons/enzo/icon-512.png" width="512" height="512" alt="Enzo's Dino Quest emblem">
+    </div>
+    <p class="eyebrow">A dinosaur quest for Enzo</p>
+    <h1>Enzo's Dino Quest</h1>
+    <p class="tag">ABC, 123, and Say It with friendly dinos</p>
+  </header>
+  <div class="worlds" id="worlds" role="group" aria-label="Dinosaur worlds"></div>
+  <button class="worldbtn" id="worldbtn" type="button" aria-label="Cycle dinosaur world">
+    <span class="mini" aria-hidden="true">🌴</span>
+    <span id="world-name">Jungle Green</span>
+  </button>
+  <div class="quest" id="quest" aria-label="Quest progress trail">
+    <div class="trail" id="trail"></div>
+    <span class="quest-line" aria-hidden="true"></span>
+    <div class="egg-goal" id="egg-goal" title="Hatching egg milestone">🥚</div>
+  </div>
+  <div class="score" aria-live="polite">
+    <div class="pill" id="stars">⭐ 0</div>
+    <div class="pill" id="streak">✨ 0</div>
+    <div class="pill" id="friends">🦕 0</div>
+  </div>
+  <div class="modes" role="group" aria-label="Choose a game">
+    <button class="mode" id="mode-abc" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🦖</span>ABC</button>
+    <button class="mode" id="mode-123" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🥚</span>123</button>
+    <button class="mode" id="mode-say" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🎤</span>Say It!</button>
+  </div>
+  <section class="stage" id="stage" aria-live="polite">
+    <p class="hint">Tap ABC, 123, or Say It!</p>
+  </section>
+  <div class="choices" id="choices" hidden></div>
+  <div class="say-box" id="say-box" hidden>
+    <button class="mic" id="mic" type="button" aria-label="Tap the microphone and say it">🎤 Tap and say it!</button>
+    <button class="said" id="said" type="button" hidden>🦕 I said it!</button>
+    <button class="listen-help" id="parent-mode" type="button">Grown-up help</button>
+  </div>
+  <p class="feedback" id="feedback" role="status"></p>
+  <button class="next" id="next" type="button">Next 🐾</button>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="party" id="party" aria-hidden="true">
+  <div class="party-card">
+    <div class="party-egg" aria-hidden="true">🦕</div>
+    <img src="./icons/enzo/icon-512.png" width="512" height="512" alt="">
+    <p class="party-brand">Enzo's Dino Quest</p>
+    <strong id="party-title">ROAR! Great job!</strong>
+    <span id="party-copy">You're a dino star!</span>
+  </div>
+</div>
+<script>
+(function(){
+  var WORLDS=[
+    {id:"jungle",short:"Jungle",name:"Jungle Green",wash:"#d8f5b0",card:"#f4ffe4",btn:"#7dcc6a",deep:"#2d8a3e",ink:"#1d4a28",line:"#8dcc6a",top:"#e8f8d8",mid:"#b7e38a",bot:"#7dcc6a"},
+    {id:"volcano",short:"Volcano",name:"Volcano Orange",wash:"#ffd7b0",card:"#fff4e8",btn:"#ff9a4a",deep:"#d45a16",ink:"#6a2e0c",line:"#f0b07a",top:"#fff1dc",mid:"#ffc48a",bot:"#ff9a4a"},
+    {id:"ocean",short:"Ocean",name:"Ocean Blue",wash:"#c5e8fb",card:"#f2fbff",btn:"#5eb8ea",deep:"#1d6fa8",ink:"#123e66",line:"#8ec8ea",top:"#e7f6ff",mid:"#9fd6f5",bot:"#5eb8ea"},
+    {id:"desert",short:"Desert",name:"Desert Sand",wash:"#f3e0b0",card:"#fff8e8",btn:"#e2c06a",deep:"#a67a22",ink:"#5c4314",line:"#e0c888",top:"#fff6de",mid:"#f0d48a",bot:"#e2c06a"},
+    {id:"ice",short:"Ice",name:"Ice Age",wash:"#d7eef8",card:"#f5fcff",btn:"#9fd4ea",deep:"#3d7ea0",ink:"#1d4a62",line:"#b7dcea",top:"#f2fbff",mid:"#d4eef8",bot:"#9fd4ea"},
+    {id:"night",short:"Night",name:"Night Sky",wash:"#c9c8f0",card:"#f4f3ff",btn:"#8b86d8",deep:"#3d3a8a",ink:"#221f55",line:"#aaa6e0",top:"#ecebff",mid:"#b7b4ea",bot:"#8b86d8"}
+  ];
+  var ABC=[
+    ["A","Apple","🍎"],["B","Brachiosaurus","🦕"],["C","Claw","🦴"],["D","Dinosaur","🦖"],
+    ["E","Egg","🥚"],["F","Footprint","🐾"],["G","Grass","🌿"],["H","Horns","🤘"],
+    ["I","Island","🏝️"],["J","Jungle","🌴"],["K","King","👑"],["L","Leaf","🍃"],
+    ["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Pterodactyl","🦅"],
+    ["Q","Quest","🗺️"],["R","Roar","📢"],["S","Stegosaurus","🦕"],["T","T-rex","🦖"],
+    ["U","Umbrella","☂️"],["V","Volcano","🌋"],["W","Water","💧"],["X","X-ray","🩻"],
+    ["Y","Yolk","🍳"],["Z","Zigzag","⚡"]
+  ];
+  var COUNTS=[
+    {many:"eggs",icon:"🥚",clip:"how-eggs"},
+    {many:"footprints",icon:"🐾",clip:"how-footprints"},
+    {many:"dinos",icon:"🦕",clip:"how-dinos"}
+  ];
+  var LETTER_SAY={
+    a:["a","ay","eh","apple"],
+    b:["b","bee","be","brachiosaurus","brachiosaur"],
+    c:["c","see","sea","si","claw"],
+    d:["d","dee","dinosaur"],
+    e:["e","ee","egg"],
+    f:["f","ef","eff","footprint","footprints"],
+    g:["g","gee","grass"],
+    h:["h","aitch","haitch","horns","horn"],
+    i:["i","eye","island"],
+    j:["j","jay","jungle"],
+    k:["k","kay","king"],
+    l:["l","el","ell","leaf"],
+    m:["m","em","moon"],
+    n:["n","en","nest"],
+    o:["o","oh","orange"],
+    p:["p","pee","pea","pterodactyl","pterodactyl","terra","dactyl"],
+    q:["q","cue","queue","quest"],
+    r:["r","are","roar"],
+    s:["s","ess","es","stegosaurus","stego"],
+    t:["t","tee","tea","trex","t rex","t-rex","tyrannosaurus"],
+    u:["u","you","yew","ewe","umbrella"],
+    v:["v","vee","volcano"],
+    w:["w","double you","double u","water"],
+    x:["x","ex","xray","x ray","x-ray"],
+    y:["y","why","wye","yolk"],
+    z:["z","zee","zed","zigzag"]
+  };
+  var NUM_SAY={
+    1:["1","one","won"],
+    2:["2","two","to","too"],
+    3:["3","three","tree"],
+    4:["4","four","for","fore"],
+    5:["5","five"],
+    6:["6","six"],
+    7:["7","seven"],
+    8:["8","eight","ate"],
+    9:["9","nine"],
+    10:["10","ten"]
+  };
+  var DINO_SVG='<svg class="dino-hero" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="58" cy="62" rx="34" ry="24" fill="#4caf50"/><ellipse cx="78" cy="40" rx="22" ry="18" fill="#66bb6a"/><circle cx="86" cy="36" r="5" fill="#fff"/><circle cx="87.5" cy="36.5" r="2.4" fill="#1b3d22"/><path d="M92 46c6 2 10 1 12-2" stroke="#1b3d22" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="78" rx="8" ry="10" fill="#43a047"/><ellipse cx="68" cy="80" rx="8" ry="10" fill="#43a047"/><path d="M28 58c-12 2-20 10-18 16" stroke="#388e3c" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="96" cy="48" r="3" fill="#ff8a80"/></svg>';
+  var wrap=document.getElementById("wrap");
+  var stage=document.getElementById("stage");
+  var choicesEl=document.getElementById("choices");
+  var sayBox=document.getElementById("say-box");
+  var micBtn=document.getElementById("mic");
+  var saidBtn=document.getElementById("said");
+  var parentModeBtn=document.getElementById("parent-mode");
+  var feedback=document.getElementById("feedback");
+  var nextBtn=document.getElementById("next");
+  var starsEl=document.getElementById("stars");
+  var streakEl=document.getElementById("streak");
+  var friendsEl=document.getElementById("friends");
+  var soundBtn=document.getElementById("sound");
+  var burst=document.getElementById("burst");
+  var party=document.getElementById("party");
+  var partyTitle=document.getElementById("party-title");
+  var partyCopy=document.getElementById("party-copy");
+  var worldBtn=document.getElementById("worldbtn");
+  var worldName=document.getElementById("world-name");
+  var worlds=document.getElementById("worlds");
+  var trail=document.getElementById("trail");
+  var eggGoal=document.getElementById("egg-goal");
+  var modeAbc=document.getElementById("mode-abc");
+  var mode123=document.getElementById("mode-123");
+  var modeSay=document.getElementById("mode-say");
+  var state={mode:null,abc:0,num:1,stars:0,streak:0,friends:0,answer:null,locked:false,round:0,world:0,picked:false,sayKind:"letter",sayTries:0,counting:false};
+  var soundOn=localStorage.getItem("enzo-sound")!=="off";
+  var countMax=localStorage.getItem("enzo-count-max")==="10"?10:5;
+  var audioCtx=null;
+  var voicePlayer=new Audio();
+  var unlockPlayer=new Audio();
+  var voiceQueue=[];
+  var voiceToken=0;
+  var voiceUnlocked=false;
+  var welcomed=false;
+  var rec=null;
+  var recReady=false;
+  var parentAssist=false;
+  var SILENT_WAV="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  voicePlayer.preload="auto";
+  voicePlayer.setAttribute("playsinline","true");
+  unlockPlayer.setAttribute("playsinline","true");
+
+  WORLDS.forEach(function(world,index){
+    var btn=document.createElement("button");
+    btn.className="world";
+    btn.type="button";
+    btn.setAttribute("aria-label",world.name+" world");
+    btn.innerHTML='<i class="orb" style="background:'+world.btn+'"></i><span>'+world.short+"</span>";
+    btn.addEventListener("click",function(){chooseWorld(index);});
+    worlds.appendChild(btn);
+  });
+  for(var t=0;t<5;t++){
+    var foot=document.createElement("b");
+    foot.textContent="🐾";
+    trail.appendChild(foot);
+  }
+
+  function world(){return WORLDS[state.world];}
+  function applyWorld(){
+    var w=world();
+    wrap.style.setProperty("--world-wash",w.wash);
+    wrap.style.setProperty("--world-card",w.card);
+    wrap.style.setProperty("--world-btn",w.btn);
+    wrap.style.setProperty("--world-deep",w.deep);
+    wrap.style.setProperty("--world-ink",w.ink);
+    wrap.style.setProperty("--world-line",w.line);
+    document.body.style.setProperty("--sky-top",w.top);
+    document.body.style.setProperty("--sky-mid",w.mid);
+    document.body.style.setProperty("--sky-bot",w.bot);
+    document.body.style.setProperty("--world-ink",w.ink);
+    worldName.textContent=w.name;
+    worldBtn.setAttribute("aria-label","Dinosaur world "+w.name+". Tap to try another world.");
+    Array.prototype.forEach.call(worlds.children,function(btn,index){
+      btn.setAttribute("aria-pressed",index===state.world?"true":"false");
+    });
+  }
+  function chooseWorld(index){
+    unlockAudio();
+    welcomed=true;
+    state.picked=true;
+    state.world=index;
+    applyWorld();
+    playClips(["world-"+world().id]);
+  }
+  function setSoundUi(){
+    soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
+    soundBtn.setAttribute("aria-label",soundOn?"Sound on":"Sound off");
+    document.getElementById("sound-label").textContent=soundOn?"Sound":"Muted";
+    soundBtn.querySelector(".mini").textContent=soundOn?"🔊":"🔇";
+  }
+  function unlockAudio(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }catch(e){}
+    if(voiceUnlocked)return;
+    voiceUnlocked=true;
+    try{
+      unlockPlayer.muted=true;
+      unlockPlayer.src=SILENT_WAV;
+      var primed=unlockPlayer.play();
+      if(primed&&typeof primed.catch==="function")primed.catch(function(){});
+    }catch(e){}
+  }
+  function stopVoice(){
+    voiceToken++;
+    voiceQueue=[];
+    try{voicePlayer.pause();voicePlayer.removeAttribute("src");voicePlayer.load();}catch(e){}
+  }
+  function playNextClip(token,done){
+    if(token!==voiceToken||!soundOn){if(done)done();return;}
+    var name=voiceQueue.shift();
+    if(!name){if(done)done();return;}
+    var advanced=false;
+    function advance(){
+      if(advanced)return;
+      advanced=true;
+      playNextClip(token,done);
+    }
+    voicePlayer.onended=advance;
+    voicePlayer.onerror=advance;
+    voicePlayer.src="./audio/enzo/"+name+".mp3?v=1";
+    var playAttempt=voicePlayer.play();
+    if(playAttempt&&typeof playAttempt.catch==="function"){
+      playAttempt.catch(advance);
+    }
+    setTimeout(function(){if(token===voiceToken)advance();},10000);
+  }
+  function playClips(names,done){
+    if(!names||!names.length){if(done)done();return;}
+    if(!soundOn){if(done)setTimeout(done,400);return;}
+    stopVoice();
+    var token=voiceToken;
+    voiceQueue=names.slice();
+    playNextClip(token,done);
+  }
+  function tone(freq,start,dur,type,gain){
+    if(!soundOn||!audioCtx)return;
+    var o=audioCtx.createOscillator();
+    var g=audioCtx.createGain();
+    o.type=type||"sine";
+    o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+start);
+    g.gain.exponentialRampToValueAtTime(gain||0.07,audioCtx.currentTime+start+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+start+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+start);
+    o.stop(audioCtx.currentTime+start+dur+0.02);
+  }
+  function chime(){unlockAudio();tone(523,0,.16);tone(659,.1,.18);tone(784,.2,.24);tone(1046,.32,.28,"triangle",.045);}
+  function hatchChime(){unlockAudio();tone(659,0,.14);tone(784,.1,.16);tone(988,.2,.2);tone(1318,.32,.3,"triangle",.05);}
+  function roar(){unlockAudio();tone(140,0,.18,"sawtooth",.035);tone(110,.08,.22,"sawtooth",.03);tone(180,.16,.16,"triangle",.03);}
+  function stomp(){unlockAudio();tone(90,0,.12,"sine",.05);tone(70,.1,.14,"sine",.04);}
+  function boing(){unlockAudio();tone(220,0,.16,"sine",.05);tone(165,.1,.2,"sine",.04);}
+  function shuffle(list){
+    var a=list.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function choiceCount(){return state.streak>=3?3:2;}
+  function uniqueChoices(correct,pool,count){
+    var set=[correct];
+    shuffle(pool).forEach(function(item){if(set.length<count&&set.indexOf(item)===-1)set.push(item);});
+    return shuffle(set);
+  }
+  function questFill(){
+    if(state.stars===0)return 0;
+    var filled=state.stars%5;
+    return filled===0?5:filled;
+  }
+  function updateScore(){
+    starsEl.textContent="⭐ "+state.stars;
+    streakEl.textContent="✨ "+state.streak;
+    friendsEl.textContent="🦕 "+state.friends;
+    var filled=questFill();
+    Array.prototype.forEach.call(trail.children,function(mark,index){
+      mark.classList.toggle("on",index<filled);
+    });
+    eggGoal.classList.toggle("won",filled===5);
+    eggGoal.textContent=filled===5?"🦕":"🥚";
+  }
+  function showParty(title,copy,hatch){
+    partyTitle.textContent=title;
+    partyCopy.textContent=copy;
+    party.classList.toggle("hatch",!!hatch);
+    party.classList.add("show");
+    setTimeout(function(){party.classList.remove("show");},hatch?1500:1100);
+  }
+  function celebrate(hatch){
+    burst.innerHTML="";
+    var bits=["🍃","🐾","⭐","🌿"];
+    var count=hatch?24:16;
+    for(var i=0;i<count;i++){
+      var s=document.createElement("span");
+      var w=WORLDS[i%WORLDS.length];
+      if(i%4===0){s.className="spark leaf";s.textContent=bits[i%bits.length];}
+      else{s.className="spark";s.style.background=w.btn;}
+      s.style.left=(6+Math.random()*88)+"%";
+      s.style.top=(38+Math.random()*30)+"%";
+      s.style.animationDelay=(Math.random()*0.18)+"s";
+      burst.appendChild(s);
+    }
+    setTimeout(function(){burst.innerHTML="";},1400);
+  }
+  function paintChoice(btn,index){
+    var w=WORLDS[(state.world+index)%WORLDS.length];
+    btn.style.setProperty("--choice-wash",w.wash);
+    btn.style.setProperty("--choice-btn",w.btn);
+    btn.style.setProperty("--choice-ink",w.ink);
+    btn.style.setProperty("--choice-deep",w.deep);
+  }
+  function hidePlayBits(){
+    choicesEl.hidden=true;
+    sayBox.hidden=true;
+    nextBtn.classList.remove("show");
+    feedback.textContent="";
+    feedback.className="feedback";
+  }
+  function renderChoices(values){
+    sayBox.hidden=true;
+    choicesEl.hidden=false;
+    choicesEl.innerHTML="";
+    choicesEl.classList.toggle("three",values.length===3);
+    values.forEach(function(value,index){
+      var b=document.createElement("button");
+      b.className="choice";
+      b.type="button";
+      b.appendChild(document.createTextNode(value));
+      b.setAttribute("aria-label",String(value));
+      paintChoice(b,index);
+      b.addEventListener("click",function(){onChoice(value,b);});
+      choicesEl.appendChild(b);
+    });
+  }
+  function ribbonHtml(){
+    return '<div class="ribbon">'+world().name+"</div>";
+  }
+  function rotateWorld(){
+    if(!state.picked)state.world=state.round%WORLDS.length;
+    applyWorld();
+  }
+  function setModes(mode){
+    modeAbc.setAttribute("aria-pressed",mode==="abc"?"true":"false");
+    mode123.setAttribute("aria-pressed",mode==="123"?"true":"false");
+    modeSay.setAttribute("aria-pressed",mode==="say"?"true":"false");
+  }
+  function startAbc(intro){
+    state.mode="abc";state.locked=false;state.round++;state.counting=false;
+    wrap.classList.add("playing");
+    rotateWorld();
+    setModes("abc");
+    var item=ABC[state.abc];
+    var letter=item[0],word=item[1],icon=item[2];
+    var match=state.round%2===0;
+    var shown=match?letter.toLowerCase():letter;
+    var prompt=match?"Find the matching letter!":"Tap the letter "+letter+"!";
+    state.answer=letter;
+    stage.innerHTML=ribbonHtml()+DINO_SVG+'<div class="letter-pair"><span class="up">'+letter+'</span><span class="lo">'+letter.toLowerCase()+'</span></div>'+
+      '<div class="icon" aria-hidden="true">'+icon+'</div>'+
+      '<p class="word">'+letter+' is for '+word+'</p>'+
+      '<p class="prompt">'+prompt+(match?' <span aria-hidden="true">'+shown+'</span>':'')+'</p>';
+    var pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(ch){return ch!==letter;});
+    hidePlayBits();
+    renderChoices(uniqueChoices(letter,pool,choiceCount()));
+    playClips((intro?[intro]:[]).concat(match?["match"]:["tap-"+letter.toLowerCase()],["isfor-"+letter.toLowerCase()]));
+  }
+  function maxCount(){return countMax;}
+  function start123(intro){
+    state.mode="123";state.locked=true;state.round++;state.counting=true;
+    wrap.classList.add("playing");
+    rotateWorld();
+    setModes("123");
+    var n=state.num;
+    if(n>maxCount())n=state.num=1;
+    var pack=COUNTS[(n-1)%COUNTS.length];
+    state.answer=String(n);
+    stage.innerHTML=ribbonHtml()+DINO_SVG+'<p class="prompt">Count with me!</p><div class="count-grid" id="count-grid" aria-hidden="true"></div>';
+    hidePlayBits();
+    var grid=document.getElementById("count-grid");
+    var clips=intro?[intro]:[];
+    playClips(clips,function(){countAloud(n,pack,grid);});
+  }
+  function countAloud(n,pack,grid){
+    var i=1;
+    function step(){
+      if(state.mode!=="123")return;
+      if(i>n){
+        state.counting=false;
+        state.locked=false;
+        stage.querySelector(".prompt").textContent="How many "+pack.many+"?";
+        var pool=[];
+        for(var k=1;k<=maxCount();k++)if(k!==n)pool.push(String(k));
+        renderChoices(uniqueChoices(String(n),pool,choiceCount()));
+        playClips([pack.clip]);
+        return;
+      }
+      var span=document.createElement("span");
+      span.textContent=pack.icon;
+      span.className="pop";
+      grid.appendChild(span);
+      stomp();
+      var current=i;
+      i++;
+      playClips(["count-"+current],function(){setTimeout(step,soundOn?80:280);});
+    }
+    step();
+  }
+  function currentSay(){
+    if(state.sayKind==="letter"){
+      var item=ABC[state.abc];
+      return {kind:"letter",label:item[0],low:item[0].toLowerCase(),word:item[1],icon:item[2],clip:"say-"+item[0].toLowerCase(),together:"together-"+item[0].toLowerCase(),yay:"yay-"+item[0].toLowerCase()};
+    }
+    var n=state.num;
+    return {kind:"number",label:String(n),low:String(n),word:String(n),icon:COUNTS[(n-1)%COUNTS.length].icon,clip:"say-n"+n,together:"together-n"+n,yay:"yay-n"+n};
+  }
+  function startSay(intro){
+    state.mode="say";state.locked=false;state.round++;state.sayTries=0;state.counting=false;
+    wrap.classList.add("playing");
+    rotateWorld();
+    setModes("say");
+    var item=currentSay();
+    state.answer=item.label;
+    if(item.kind==="letter"){
+      stage.innerHTML=ribbonHtml()+DINO_SVG+'<div class="letter-pair"><span class="up">'+item.label+'</span><span class="lo">'+item.low+'</span></div>'+
+        '<div class="icon" aria-hidden="true">'+item.icon+'</div>'+
+        '<p class="word">'+item.label+' is for '+item.word+'</p>'+
+        '<p class="prompt">Your turn! Say '+item.label+'!</p>';
+    }else{
+      stage.innerHTML=ribbonHtml()+DINO_SVG+'<div class="letter-pair"><span class="up">'+item.label+'</span></div>'+
+        '<div class="icon" aria-hidden="true">'+item.icon+'</div>'+
+        '<p class="prompt">Your turn! Say '+item.label+'!</p>';
+    }
+    hidePlayBits();
+    sayBox.hidden=false;
+    setSayUi();
+    playClips((intro?[intro]:[]).concat([item.clip]));
+  }
+  function speechSupported(){
+    return !!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  }
+  function setSayUi(){
+    var fallback=parentAssist||!speechSupported();
+    micBtn.hidden=fallback;
+    saidBtn.hidden=!fallback;
+    parentModeBtn.hidden=fallback;
+    micBtn.classList.remove("listening");
+    micBtn.textContent="🎤 Tap and say it!";
+    if(fallback){
+      stage.querySelector(".prompt").textContent="Say it out loud, then tap the dino!";
+    }
+  }
+  function enableParentAssist(reason){
+    parentAssist=true;
+    setSayUi();
+    feedback.textContent=reason||"Say it out loud, then tap the dino!";
+    feedback.className="feedback";
+    playClips(["parent-help"]);
+  }
+  function normalizeSpeech(text){
+    return String(text||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+  }
+  function heardMatch(text,item){
+    var raw=normalizeSpeech(text);
+    if(!raw)return false;
+    var compact=raw.replace(/\s+/g,"");
+    var aliases=item.kind==="letter"?LETTER_SAY[item.low]:NUM_SAY[Number(item.label)];
+    if(aliases.indexOf(raw)!==-1||aliases.indexOf(compact)!==-1)return true;
+    var words=raw.split(" ");
+    for(var i=0;i<words.length;i++){
+      if(aliases.indexOf(words[i])!==-1)return true;
+    }
+    if(item.kind==="letter"&&(raw.indexOf(item.word.toLowerCase())!==-1||compact.indexOf(item.low)!==-1&&compact.length<=3))return true;
+    if(item.kind==="number"&&(raw.indexOf(item.label)!==-1||compact===item.label))return true;
+    return false;
+  }
+  function stopRec(){
+    if(!rec)return;
+    try{rec.onresult=null;rec.onerror=null;rec.onend=null;rec.stop();}catch(e){}
+    rec=null;
+  }
+  function listenOnce(){
+    if(state.locked||state.mode!=="say")return;
+    unlockAudio();
+    if(parentAssist||!speechSupported()){
+      enableParentAssist();
+      return;
+    }
+    var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+    stopRec();
+    rec=new Ctor();
+    rec.lang="en-US";
+    rec.interimResults=false;
+    rec.maxAlternatives=5;
+    rec.continuous=false;
+    micBtn.classList.add("listening");
+    micBtn.textContent="🎤 Listening...";
+    feedback.textContent="I'm listening!";
+    var item=currentSay();
+    var finished=false;
+    function finishListen(){
+      if(finished)return;
+      finished=true;
+      micBtn.classList.remove("listening");
+      micBtn.textContent="🎤 Tap and say it!";
+    }
+    rec.onresult=function(event){
+      finishListen();
+      var texts=[];
+      for(var r=0;r<event.results.length;r++){
+        for(var a=0;a<event.results[r].length;a++)texts.push(event.results[r][a].transcript);
+      }
+      var ok=texts.some(function(text){return heardMatch(text,item);});
+      if(ok)succeedRound();
+      else missSay();
+    };
+    rec.onerror=function(event){
+      finishListen();
+      var err=event&&event.error;
+      if(err==="not-allowed"||err==="service-not-allowed"||err==="audio-capture"){
+        enableParentAssist("Mic is off. Say it out loud, then tap the dino!");
+        return;
+      }
+      missSay();
+    };
+    rec.onend=function(){
+      finishListen();
+    };
+    try{
+      rec.start();
+      recReady=true;
+      playClips(["listen"]);
+    }catch(e){
+      finishListen();
+      enableParentAssist();
+    }
+  }
+  function missSay(){
+    if(state.locked||state.mode!=="say")return;
+    state.sayTries++;
+    boing();
+    var item=currentSay();
+    if(state.sayTries>=2){
+      state.locked=true;
+      feedback.textContent="Great try! Let's say it together: "+item.label+"!";
+      feedback.className="feedback try";
+      playClips([item.together],function(){
+        succeedRound(true);
+      });
+      return;
+    }
+    feedback.textContent="Great try! Let's say it together: "+item.label+"!";
+    feedback.className="feedback try";
+    playClips([item.together,item.clip]);
+  }
+  function succeedRound(gentle){
+    if(state.mode!=="say"&&state.locked)return;
+    state.locked=true;
+    stopRec();
+    state.stars++;
+    if(!gentle)state.streak++;
+    var hatch=state.stars%5===0;
+    if(hatch)state.friends++;
+    if(state.mode==="123"&&state.num>=5&&countMax<10){
+      countMax=10;
+      localStorage.setItem("enzo-count-max","10");
+    }
+    updateScore();
+    if(hatch){hatchChime();roar();}
+    else{chime();stomp();}
+    celebrate(hatch);
+    var praise=state.mode==="abc"
+      ?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!"
+      :state.mode==="123"
+        ?"Yay! "+state.num+"!"
+        :"ROAR! Great job, Enzo!";
+    feedback.textContent=praise;
+    feedback.className="feedback";
+    if(hatch){
+      showParty("A dino friend hatched!","Footprint milestone! ROAR!",true);
+      playClips(["hatch","roar-great-job"]);
+    }else if(state.mode==="abc"){
+      showParty("ROAR! Great job!",world().name);
+      playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);
+    }else if(state.mode==="123"){
+      showParty("ROAR! Great job!",world().name);
+      var extra=countMax===10&&state.num===5?["unlock-ten"]:["yay-n"+state.num,"roar-great-job"];
+      playClips(extra);
+    }else{
+      showParty("ROAR! Great job!",world().name);
+      playClips([currentSay().yay,"roar-great-job"]);
+    }
+    choicesEl.hidden=true;
+    sayBox.hidden=true;
+    nextBtn.classList.add("show");
+  }
+  function onChoice(value,btn){
+    if(state.locked||!state.mode||state.counting)return;
+    unlockAudio();
+    if(String(value)===String(state.answer)){
+      btn.classList.add("good");
+      succeedRound();
+    }else{
+      btn.classList.add("bad");
+      setTimeout(function(){btn.classList.remove("bad");},360);
+      state.streak=0;updateScore();
+      boing();
+      feedback.textContent="Try again!";
+      feedback.className="feedback try";
+      playClips(["try-again"]);
+    }
+  }
+  function goNext(){
+    if(!state.locked)return;
+    party.classList.remove("show");
+    if(state.mode==="abc"){state.abc=(state.abc+1)%ABC.length;startAbc();}
+    else if(state.mode==="123"){
+      state.num=state.num>=maxCount()?1:state.num+1;
+      start123();
+    }else{
+      if(state.sayKind==="letter"){
+        if(state.abc>=ABC.length-1){state.sayKind="number";state.num=1;}
+        else state.abc++;
+      }else{
+        if(state.num>=maxCount()){state.sayKind="letter";state.abc=0;state.num=1;}
+        else state.num++;
+      }
+      startSay();
+    }
+  }
+  applyWorld();
+  setSoundUi();
+  updateScore();
+  soundBtn.addEventListener("click",function(){
+    unlockAudio();
+    soundOn=!soundOn;
+    localStorage.setItem("enzo-sound",soundOn?"on":"off");
+    setSoundUi();
+    if(!soundOn)stopVoice();
+  });
+  worldBtn.addEventListener("click",function(){
+    chooseWorld((state.world+1)%WORLDS.length);
+  });
+  modeAbc.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    stopRec();
+    state.abc=0;
+    startAbc("abc-start");
+  });
+  mode123.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    stopRec();
+    state.num=1;
+    start123("count-start");
+  });
+  modeSay.addEventListener("click",function(){
+    unlockAudio();
+    welcomed=true;
+    stopRec();
+    state.abc=0;
+    state.num=1;
+    state.sayKind="letter";
+    startSay("sayit-start");
+  });
+  micBtn.addEventListener("click",function(){listenOnce();});
+  saidBtn.addEventListener("click",function(){
+    if(state.locked||state.mode!=="say")return;
+    unlockAudio();
+    succeedRound();
+  });
+  parentModeBtn.addEventListener("click",function(){
+    unlockAudio();
+    enableParentAssist();
+  });
+  nextBtn.addEventListener("click",function(){unlockAudio();goNext();});
+  document.addEventListener("pointerdown",function(event){
+    unlockAudio();
+    if(!welcomed&&!state.mode&&!(event.target.closest&&event.target.closest("#mode-abc,#mode-123,#mode-say,#worldbtn,#sound,.world"))){welcomed=true;playClips(["welcome"]);}
+  },{once:true});
+})();
+</script>
+</body>
+</html>
