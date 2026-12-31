@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d6b32">
+<meta name="description" content="Play Enzo's Dinosaur Quest, a friendly dinosaur ABC, 123, and Say It adventure for ages 3 to 4.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dinosaur Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Enzo's Dinosaur Quest">
+<meta property="og:description" content="A prehistoric adventure for little learners: ABC, counting, and Say It, with a warm narrator and six dinosaur lands.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://princess-pout-game-preview.onrender.com/icons/enzo/icon-1024.png">
+<meta property="og:url" content="https://princess-pout-game-preview.onrender.com/enzo.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enzo's Dinosaur Quest">
+<meta name="twitter:description" content="A prehistoric adventure for little learners: ABC, counting, and Say It, with a warm narrator and six dinosaur lands.">
+<meta name="twitter:image" content="https://princess-pout-game-preview.onrender.com/icons/enzo/icon-1024.png">
+<link rel="manifest" href="./enzo.webmanifest">
+<link rel="icon" type="image/png" href="./icons/enzo/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/enzo/apple-touch-icon-180.png">
+<link rel="preload" as="image" href="./images/enzo/worlds/world-jungle.webp">
+<title>Enzo's Dinosaur Quest</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:#3b2a16;font-family:"Arial Black","Trebuchet MS",Impact,Haettenschweiler,sans-serif;background:#1c3a28}
+.land{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transform:translate3d(var(--px,0px),var(--py,0px),0)}
+.scene{position:absolute;inset:-7%;background-color:#1c3a28;background-size:cover;background-position:center bottom;background-repeat:no-repeat;opacity:0;transition:opacity .55s ease;transform:scale(1.08);animation:sceneDrift 20s ease-in-out infinite;will-change:transform,opacity}
+.scene.on{opacity:1}
+body[data-world="night"]{color:#f4ead2}
+.wrap{position:relative;z-index:2;width:100%;max-width:480px;margin:0 auto;min-height:100dvh;padding:10px 10px 92px;display:flex;flex-direction:column}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brandbit,.sound,.place,.cave,.choice,.next,.mic,.said,.mapback{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.brandbit{position:relative;display:flex;align-items:center;gap:8px;min-height:78px;padding:5px 12px 5px 5px;border:0;border-radius:22px;background:linear-gradient(180deg,#7a5a3c 0,#4a3424 48%,#2c2018 100%);color:#ffe08a;text-decoration:none;box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #6d4a22,0 0 18px rgba(255,210,90,.5),0 8px 16px rgba(16,10,4,.42),inset 0 2px 0 rgba(255,236,180,.35);overflow:hidden}
+.brandbit:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-120%);animation:shineSweep 3.6s ease-in-out infinite;pointer-events:none}
+.brand-icon{position:relative;flex:none;width:68px;height:68px;border-radius:16px;animation:badgeBob 2.8s ease-in-out infinite}
+.brand-icon img{display:block;width:68px;height:68px;border-radius:16px;object-fit:cover;border:3px solid #ffe08a;box-shadow:0 0 0 2px #8a6230,0 0 14px rgba(255,220,120,.6),0 4px 0 #5c3d1e,inset 0 1px 0 #fff6c8}
+.brand-name{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;font:800 16px/0.92 "Arial Black",Impact,sans-serif;letter-spacing:.03em;color:#fff4b0;-webkit-text-stroke:1.6px #1a1008;paint-order:stroke fill;text-shadow:0 2px 0 #1a1008,0 0 10px rgba(255,210,80,.4)}
+.brand-name small{font-size:12px;letter-spacing:.04em;color:#fff6df;-webkit-text-stroke:1.2px #1a1008}
+.sound{position:relative;width:68px;height:68px;min-width:68px;min-height:68px;border:0;border-radius:50%;padding:0;background:radial-gradient(circle at 35% 28%,#fff4c4,#ffe08a 42%,#e0a020 78%,#c48418);color:#3b2a16;box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #8a6230,0 7px 0 #6d4a22,0 0 16px rgba(255,210,90,.45),inset 0 3px 0 rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.sound .spk{position:relative;width:28px;height:22px}
+.sound .spk-body{position:absolute;left:2px;top:6px;width:8px;height:10px;background:#3b2a16;border-radius:2px}
+.sound .spk-cone{position:absolute;left:8px;top:3px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:12px solid #3b2a16}
+.sound .spk-wave{position:absolute;right:1px;top:5px;width:8px;height:12px;border:2px solid #3b2a16;border-left:0;border-radius:0 10px 10px 0}
+.sound .spk-slash{display:none;position:absolute;left:2px;top:10px;width:26px;height:3px;background:#8a2010;border-radius:2px;transform:rotate(-38deg);box-shadow:0 0 0 1px #ffe08a}
+.sound[aria-pressed="false"]{background:radial-gradient(circle at 35% 28%,#efe4d2,#c8b8a0 50%,#8a7a62);box-shadow:0 0 0 3px #d8c8a8,0 0 0 6px #6a5a48,0 7px 0 #4a3c2c,inset 0 3px 0 rgba(255,255,255,.35)}
+.sound[aria-pressed="false"] .spk-wave{opacity:.25}
+.sound[aria-pressed="false"] .spk-slash{display:block}
+.sound #sound-label{font:800 9px/1 "Arial Black",Impact,sans-serif;letter-spacing:.04em}
+.sound:active,.cave:active,.choice:active,.place:active,.mic:active,.said:active{transform:translateY(3px)}
+.sound:active{box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #8a6230,0 3px 0 #6d4a22,inset 0 2px 0 rgba(255,255,255,.4)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.places{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 6px}
+.place{min-height:72px;border:0;border-radius:14px;padding:0;background:transparent;color:#fff6df;font:800 9px/1 "Arial Black",Impact,sans-serif;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.7)}
+.place img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:3px solid #f4e2b8;box-shadow:0 4px 0 #6d4a28,0 0 0 1px #8a6230,inset 0 1px 0 #fff,0 6px 10px rgba(16,10,4,.28)}
+.place[aria-pressed="true"]{transform:translateY(-2px)}
+.place[aria-pressed="true"] img{border-color:#ffe08a;box-shadow:0 0 0 3px #ffe08a,0 0 16px #ffd24a,0 4px 0 #6d4a28}
+.place:active img{box-shadow:0 1px 0 #6d4a28,0 0 0 1px #8a6230}
+.friends{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(480px,100%);height:118px;pointer-events:none;z-index:1}
+.pal{position:absolute;bottom:0}
+.pal:after,.cast:after,.hero-stand:after,.guide-stand:after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(24,14,6,.46),rgba(24,14,6,0) 72%);filter:blur(3px);z-index:0}
+.friend{position:relative;z-index:1;display:block;bottom:0;height:78px;width:auto}
+.pal.trike{left:2%}
+.pal.stego{left:40%}
+.pal.stego .friend{height:70px}
+.pal.brachio{right:2%}
+.pal.brachio .friend{height:88px}
+.wrap:not(.playing) .guide picture{display:none}
+.wrap:not(.playing) .guide{min-height:78px}
+.guide{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px;min-height:148px}
+.guide-stand{position:relative;flex:none}
+.guide picture,.guide img.dino{display:block;width:118px;height:142px;object-fit:contain;object-position:bottom center;flex:none;position:relative;z-index:1}
+.wrap:not(.playing) .guide picture,.wrap:not(.playing) .guide-stand{display:none}
+.hero-stand{position:relative;display:block;width:min(168px,46vw);margin:0 auto}
+.hero-rex{display:block;width:100%;height:auto;position:relative;z-index:1}
+.bubble{flex:1;min-height:78px;padding:10px 12px;border-radius:18px 18px 18px 6px;background:rgba(255,246,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#3b2a16;box-shadow:0 4px 0 #8a6230,0 10px 18px rgba(16,10,4,.28);font:800 16px/1.2 "Trebuchet MS",sans-serif}
+.bubble strong{display:block;font-family:"Arial Black",Impact,sans-serif;font-size:28px;line-height:1;margin:2px 0}
+.bubble .pair{font-family:Georgia,serif;font-weight:700}
+.bubble .lo{color:#8a4a18;margin-left:8px}
+.stage{flex:1}
+.caves{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.cave{min-height:118px;border:0;border-radius:58px 58px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(180deg,#d2c2a6,#9a8468 42%,#6a5640);color:#fff6df;font:800 16px/1 "Arial Black",Impact,sans-serif;text-shadow:0 2px 0 #2a1c10;box-shadow:0 10px 0 #3d3024,0 14px 18px rgba(20,12,6,.35),inset 0 0 0 5px #e8d8bc,inset 0 -10px 0 rgba(40,24,8,.22);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 4px 12px}
+.cave .mouth{width:58px;height:52px;border-radius:30px 30px 10px 10px;background:radial-gradient(circle at 50% 18%,#4a3424,#140e0a 72%);margin-bottom:8px;box-shadow:inset 0 12px 16px #000,0 0 0 5px #7a6850,0 0 0 8px #c4b49a}
+.cave[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 30%),linear-gradient(180deg,#f0d090,#c47a32 50%,#8a4a18)}
+.choices{display:flex;justify-content:center;gap:10px;margin:8px 0 0}
+.choices.three .choice{flex:1}
+.choices[hidden],.caves[hidden],.say-box[hidden]{display:none}
+.choice{flex:1;min-height:92px;border:0;border-radius:16px 18px 12px 14px;background:linear-gradient(180deg,#e6d0a4,#b08958);color:#3b2a16;font:800 36px/1 "Arial Black",Impact,sans-serif;box-shadow:0 8px 0 #6d4a28,inset 0 2px 0 #f4e6c4}
+.choice.good{background:linear-gradient(180deg,#d8f0a0,#6aaa3a);animation:stomp .4s ease}
+.choice.bad{animation:wiggle .35s ease}
+.say-box{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.mic,.said{width:100%;min-height:88px;border:0;border-radius:18px;font:800 22px/1.1 "Arial Black",Impact,sans-serif;box-shadow:0 7px 0 #6d4a28}
+.mic{background:linear-gradient(180deg,#ffd27a,#e08928);color:#3b2a16}
+.said{background:linear-gradient(180deg,#d8f0a0,#5a9a32);color:#1d3a14}
+.mic.listening{animation:pulse 1s ease-in-out infinite}
+.listen-help{min-height:44px;border:0;background:transparent;color:#f6e7c4;font:800 14px/1 "Trebuchet MS",sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.feedback{min-height:22px;margin:6px 0 0;font:800 16px/1.2 "Trebuchet MS",sans-serif;color:#fff6df;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.feedback.try{color:#ffe08a}
+.count-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.count-grid span{width:36px;height:36px;display:grid;place-items:center;font-size:26px;opacity:0}
+.count-grid span.pop{opacity:1;animation:popin .35s ease}
+.path{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);height:78px;z-index:4;background:linear-gradient(180deg,rgba(24,14,6,0),rgba(28,18,10,.78) 38%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:18px 14px 10px}
+.trail{display:flex;align-items:center;justify-content:space-between;position:relative;height:28px}
+.trail:before{content:"";position:absolute;left:8px;right:8px;top:12px;height:6px;border-radius:99px;background:#c4a15a}
+.trail b{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:#8a6230;box-shadow:inset 0 0 0 2px #f0d7a0}
+.trail b.on{background:#f0c14d}
+.walker{position:absolute;left:8px;bottom:22px;width:52px;height:62px;transition:left .45s cubic-bezier(.2,1.2,.3,1)}
+.walker img{width:52px;height:62px;object-fit:contain;object-position:bottom center}
+.egg-goal{position:absolute;right:10px;bottom:28px;width:34px;height:42px}
+.egg-goal picture,.egg-goal img{width:34px;height:42px;object-fit:contain;display:block}
+#egg-shell{display:block;width:28px;height:36px;margin:4px auto 0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e7c98a 55%,#c49a58);box-shadow:inset 0 -6px 0 rgba(120,80,30,.18)}
+#egg-shell[hidden],#egg-friend[hidden]{display:none}
+.wrap.playing .hero-stand{display:none}
+.dino-chip{width:28px;height:28px;object-fit:contain;vertical-align:middle}
+.score{display:flex;gap:6px;margin-top:4px}
+.pill{padding:5px 8px;border-radius:10px;background:rgba(32,20,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6e7c4;font:800 13px/1 "Trebuchet MS",sans-serif;box-shadow:0 2px 8px rgba(16,10,4,.28)}
+.next{display:none;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));min-height:64px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe08a,#e0a020);color:#3b2a16;font:800 22px/1 "Arial Black",Impact,sans-serif;box-shadow:0 7px 0 #8a6230;z-index:7}
+.next.show{display:flex;align-items:center;justify-content:center;animation:bouncein .4s ease}
+.wrap.playing .caves{display:none}
+.wrap.playing .places{display:none}
+.mapback{display:none;min-height:44px;margin:4px 0;border:0;border-radius:12px;background:rgba(240,215,160,.92);backdrop-filter:blur(8px);color:#3b2a16;font:800 14px/1 "Arial Black",Impact,sans-serif;box-shadow:0 4px 0 #8a6230}
+.wrap.playing .mapback{display:block}
+.dino{animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.dino.roar{animation:roarPop .55s ease}
+.burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:6}
+.spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:confetti 1.1s ease-out forwards}
+.party{display:none;align-items:center;justify-content:center;background:rgba(20,12,6,.42)}
+.party.show{display:flex}
+.party-card{width:min(320px,86vw);padding:16px;border-radius:18px;background:#f6e7c4;color:#3b2a16;text-align:center;box-shadow:0 8px 0 #6d4a28;opacity:1}
+.party-card img{width:92px;height:92px;object-fit:cover;border-radius:12px;margin:0 auto 6px;display:block}
+.party-card strong{display:block;font-size:26px}
+.party-egg,.party-friend{display:none;margin:0 auto 6px}
+.party-egg{width:54px;height:68px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e7c98a 55%,#c49a58);box-shadow:inset 0 -8px 0 rgba(120,80,30,.18)}
+.party-friend{width:92px;height:92px;object-fit:contain}
+.party.hatch .party-egg,.party.hatch .party-friend{display:block}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
+@keyframes roarPop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes stomp{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes popin{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes bouncein{0%{transform:translateX(-50%) translateY(14px)}100%{transform:translateX(-50%) translateY(0)}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-140px) rotate(200deg)}}
+@keyframes sceneDrift{0%,100%{transform:scale(1.08) translateX(-1.2%)}50%{transform:scale(1.08) translateX(1.2%)}}
+@keyframes badgeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shineSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes idleBlink{0%,88%,100%{transform:scaleY(1)}91%{transform:scaleY(.78)}94%{transform:scaleY(1)}}
+@keyframes idleSwish{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes idleNod{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}}
+@keyframes happyHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.05,.95)}}
+@media(max-width:350px){.cave{min-height:96px}.choice{min-height:84px;font-size:30px}.place{font-size:8px}.brand-icon,.brand-icon img{width:60px;height:60px}.brand-name{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.friends{perspective:700px;transform-style:preserve-3d}
+.friend{animation:friendIn .7s cubic-bezier(.2,1.15,.3,1) both;transform-origin:50% 100%}
+.friend.stego{animation-delay:.08s}
+.friend.brachio{animation-delay:.16s}
+.friends.cheer .friend{animation:friendCheer .7s ease}
+.hero-rex,.guide img.dino{animation:breathe 2.2s ease-in-out infinite;transform-origin:50% 100%;will-change:transform}
+.hero-rex.roar,.guide img.dino.roar,.dino.roar{animation:hopRoar .7s ease}
+.hero-rex.oops,.guide img.dino.oops{animation:headTilt .5s ease}
+.choice,.cave,.mic,.said,.next,.playbtn{transform-style:preserve-3d;position:relative}
+.choice{box-shadow:0 12px 0 #5c3d1e,0 16px 0 #3e2812,inset 0 2px 0 #f4e6c4}
+.choice:active{transform:translateY(8px);box-shadow:0 4px 0 #5c3d1e,0 6px 0 #3e2812}
+.choice.egg{border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 28%,#fff8e4,#efd7a0 52%,#d2ae6c);box-shadow:0 12px 0 #b08958,0 16px 0 #8a6230}
+.choice.good{animation:flipReveal .55s ease}
+.cave{box-shadow:0 10px 0 #3d3024,0 14px 18px rgba(20,12,6,.35),inset 0 0 0 5px #e8d8bc,inset 0 -10px 0 rgba(40,24,8,.22)}
+.cave:active{transform:translateY(6px);box-shadow:0 4px 0 #3d3024,0 8px 12px rgba(20,12,6,.28),inset 0 0 0 5px #e8d8bc}
+.wrap.depth-in,.title-screen.depth-in{animation:depthIn .48s ease}
+.title-screen{position:relative;z-index:3;min-height:100dvh;padding:12px 8px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:4px}
+.title-screen img.emblem{width:min(118px,32vw);height:auto;border-radius:22px;border:4px solid #ffe08a;box-shadow:0 0 0 3px #8a6230,0 0 18px rgba(255,210,90,.45),0 8px 0 rgba(40,24,8,.28)}
+.title-screen h1{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin:2px 0 0;color:#fff4b0;font-size:36px;line-height:.92;font-weight:900;letter-spacing:.02em;-webkit-text-stroke:3px #1a1008;paint-order:stroke fill;text-shadow:0 3px 0 #1a1008,0 5px 0 #3b2410,0 0 2px #1a1008,0 8px 16px rgba(16,10,4,.45)}
+.title-cast{position:relative;width:min(390px,100%);height:368px;margin:0 0 2px;overflow:visible}
+.cast{position:absolute;bottom:0}
+.cast picture,.cast img{display:block;width:100%;height:auto;position:relative;z-index:1}
+.cast-brachio{left:50%;bottom:64px;width:210px;margin-left:-138px;z-index:1}
+.cast-trike{left:-2px;bottom:8px;width:122px;z-index:2}
+.cast-stego{right:-4px;bottom:6px;width:134px;z-index:2}
+.cast-rex{left:50%;width:214px;margin-left:-107px;z-index:3}
+.cast-rex img{animation:idleBob 1.8s ease-in-out infinite;transform-origin:50% 100%}
+.cast-trike img{animation:idleBlink 3.6s ease-in-out infinite;transform-origin:50% 80%}
+.cast-stego img{animation:idleSwish 2.5s ease-in-out infinite;transform-origin:78% 88%}
+.cast-brachio img{animation:idleNod 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.title-screen.hop .cast-rex{animation:happyHop .58s ease}
+.title-screen.hop .cast-trike{animation:happyHop .58s ease .1s}
+.title-screen.hop .cast-stego{animation:happyHop .58s ease .18s}
+.title-screen.hop .cast-brachio{animation:happyHop .58s ease .26s}
+.playbtn{min-width:230px;min-height:72px;border:3px solid #ffe08a;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 34%),linear-gradient(180deg,#e8d2a0,#b08958 46%,#7a5a34);color:#2a1a0c;font:800 24px/1 "Arial Black",Impact,sans-serif;text-shadow:0 1px 0 #ffe7a8;box-shadow:0 0 0 3px #6d4a22,0 8px 0 #5c3d1e,0 12px 0 #3e2812,inset 0 2px 0 #fff6c8,0 0 16px rgba(255,210,90,.35)}
+.playbtn:active{transform:translateY(6px);box-shadow:0 0 0 3px #6d4a22,0 3px 0 #5c3d1e,0 5px 0 #3e2812,inset 0 2px 0 #fff6c8}
+body.screen-title .wrap,body.screen-title .path,body.screen-title .friends{display:none}
+body:not(.screen-title) .title-screen{display:none}
+.party{perspective:800px}
+.party-card{transform-style:preserve-3d;animation:cardIn .45s ease}
+.party-card img.party-friend{display:none;object-fit:contain;border-radius:0}
+.party.hatch .party-egg{display:block;animation:eggWobble .7s ease, eggCrack .4s ease .7s forwards}
+.party.hatch .party-card img.party-friend{display:block;animation:hatchPop .55s ease 1s both}
+.hatch-bits{display:none}
+.party.hatch .hatch-bits{display:block}
+.spark{transform-style:preserve-3d;animation:burst3d 1.15s ease-out forwards}
+.spark.leaf{border-radius:80% 10%;background:#3f8a32}
+.spark.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#ffe08a}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(1.03,.97)}}
+@keyframes hopRoar{0%{transform:translateY(0) scale(1) rotate(0)}28%{transform:translateY(-20px) scale(.92,1.12) rotate(-7deg)}52%{transform:translateY(0) scale(1.1,.88) rotate(6deg)}74%{transform:rotate(-4deg)}100%{transform:rotate(0) scale(1)}}
+@keyframes headTilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-16deg)}}
+@keyframes friendIn{from{opacity:0;transform:translateZ(-180px) translateY(24px) scale(.55)}to{opacity:1;transform:translateZ(0) translateY(0) scale(1)}}
+@keyframes friendCheer{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.06,.94)}}
+@keyframes flipReveal{0%{transform:rotateY(0)}45%{transform:rotateY(88deg) translateY(4px)}100%{transform:rotateY(0)}}
+@keyframes depthIn{from{opacity:0;transform:perspective(800px) rotateY(-14deg) translateZ(-90px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:perspective(700px) rotateX(18deg) translateZ(-80px)}to{opacity:1;transform:none}}
+@keyframes eggWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes eggCrack{to{transform:scale(1.08) rotate(8deg);opacity:.15}}
+@keyframes hatchPop{from{opacity:0;transform:translateZ(-120px) scale(.4)}to{opacity:1;transform:translateZ(40px) scale(1)}}
+@keyframes burst3d{0%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0)}100%{opacity:0;transform:translate3d(var(--dx,0),-150px,90px) rotateX(200deg) rotateY(240deg)}}
+</style>
+</head>
+<body data-world="jungle" class="screen-title">
+<div class="land" aria-hidden="true">
+  <div class="scene scene-a on" id="scene-a" style="background-image:url('./images/enzo/worlds/world-jungle.webp')"></div>
+  <div class="scene scene-b" id="scene-b"></div>
+</div>
+<div class="friends" aria-hidden="true">
+  <span class="pal trike"><picture><source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt=""></picture></span>
+  <span class="pal stego"><picture><source srcset="./images/enzo/stegosaurus.webp?v=7" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png?v=7" width="640" height="550" alt=""></picture></span>
+  <span class="pal brachio"><picture><source srcset="./images/enzo/brachiosaurus.webp?v=7" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png?v=7" width="579" height="640" alt=""></picture></span>
+</div>
+<section class="title-screen depth-in" id="title-screen">
+  <img class="emblem" src="./icons/enzo/icon-512.png" width="512" height="512" alt="Enzo's Dinosaur Quest emblem">
+  <h1>Enzo's<br>Dinosaur Quest</h1>
+  <div class="title-cast" id="title-cast">
+    <div class="cast cast-brachio">
+      <picture>
+        <source srcset="./images/enzo/brachiosaurus.webp?v=7" type="image/webp">
+        <img src="./images/enzo/brachiosaurus.png?v=7" width="579" height="640" alt="Brachiosaurus">
+      </picture>
+    </div>
+    <div class="cast cast-trike">
+      <picture>
+        <source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+        <img src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="Triceratops">
+      </picture>
+    </div>
+    <div class="cast cast-stego">
+      <picture>
+        <source srcset="./images/enzo/stegosaurus.webp?v=7" type="image/webp">
+        <img src="./images/enzo/stegosaurus.png?v=7" width="640" height="550" alt="Stegosaurus">
+      </picture>
+    </div>
+    <div class="cast cast-rex">
+      <picture>
+        <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+        <img class="hero-rex" id="title-rex" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
+      </picture>
+    </div>
+  </div>
+  <button class="playbtn" id="playbtn" type="button">Stomp in!</button>
+</section>
+<div class="wrap" id="wrap">
+  <div class="hud">
+    <a class="brandbit" href="./enzo.html" aria-label="Enzo's Dinosaur Quest home"><span class="brand-icon"><img src="./icons/enzo/apple-touch-icon-180.png" width="180" height="180" alt=""></span><span class="brand-name">Enzo's<small>Dinosaur Quest</small></span></a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><span class="spk" aria-hidden="true"><i class="spk-body"></i><i class="spk-cone"></i><i class="spk-wave"></i><i class="spk-slash"></i></span><span id="sound-label">On</span></button>
+  </div>
+  <h1>Enzo's Dinosaur Quest</h1>
+  <div class="places" id="worlds" role="group" aria-label="Dinosaur lands"></div>
+  <button class="mapback" id="mapback" type="button">Back to the map</button>
+  <div class="score" aria-live="polite">
+    <div class="pill" id="stars">Stars 0</div>
+    <div class="pill" id="streak">Streak 0</div>
+    <div class="pill" id="friends">Friends 0</div>
+  </div>
+  <div class="hero-stand">
+    <picture>
+      <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+      <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
+    </picture>
+  </div>
+  <div class="guide">
+    <div class="guide-stand" id="guide-dino">
+      <picture>
+        <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+        <img class="dino" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
+      </picture>
+    </div>
+    <div class="bubble" id="stage" aria-live="polite">Pick a cave! ABC, 123, or Say It!</div>
+  </div>
+  <div class="caves" id="caves" role="group" aria-label="Choose a game">
+    <button class="cave" id="mode-abc" type="button" aria-pressed="false"><span class="mouth" aria-hidden="true"></span>ABC</button>
+    <button class="cave" id="mode-123" type="button" aria-pressed="false"><span class="mouth" aria-hidden="true"></span>123</button>
+    <button class="cave" id="mode-say" type="button" aria-pressed="false"><span class="mouth" aria-hidden="true"></span>Say It!</button>
+  </div>
+  <div class="choices" id="choices" hidden></div>
+  <div class="say-box" id="say-box" hidden>
+    <button class="mic" id="mic" type="button">Tap and say it!</button>
+    <button class="said" id="said" type="button" hidden>I said it!</button>
+    <button class="listen-help" id="parent-mode" type="button">Grown-up help</button>
+  </div>
+  <p class="feedback" id="feedback" role="status"></p>
+</div>
+<div class="path" aria-label="Quest path">
+  <div class="trail" id="trail"></div>
+  <div class="walker" id="walker">
+    <picture>
+      <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+      <img src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="">
+    </picture>
+  </div>
+  <div class="egg-goal" id="egg-goal" title="Hatching egg">
+    <picture>
+      <source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+      <img id="egg-friend" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="" hidden>
+    </picture>
+    <span id="egg-shell" aria-hidden="true"></span>
+  </div>
+</div>
+<button class="next" id="next" type="button">Next stone</button>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="party" id="party" aria-hidden="true">
+  <div class="party-card">
+    <div class="party-egg" id="party-egg" aria-hidden="true"></div>
+    <div class="hatch-bits" aria-hidden="true"></div>
+    <picture>
+      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="">
+    </picture>
+    <img src="./icons/enzo/icon-512.png" width="512" height="512" alt="">
+    <strong id="party-title">ROARRR! Awesome job!</strong>
+    <span id="party-copy">You're a dinosaur star!</span>
+  </div>
+</div>
+<script>
+(function(){
+  var WORLDS=[
+    {id:"jungle",name:"Jungle"},
+    {id:"volcano",name:"Volcano"},
+    {id:"beach",name:"Beach"},
+    {id:"desert",name:"Desert"},
+    {id:"ice",name:"Ice"},
+    {id:"night",name:"Night"}
+  ];
+  var ABC=[
+    ["A","Apple","🍎"],["B","Brachiosaurus","brachio"],["C","Claw","🦴"],["D","Dinosaur","rex"],
+    ["E","Egg","🥚"],["F","Footprint","🐾"],["G","Grass","🌿"],["H","Horns","🤘"],
+    ["I","Island","🏝️"],["J","Jungle","🌴"],["K","King","👑"],["L","Leaf","🍃"],
+    ["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Pterodactyl","🦅"],
+    ["Q","Quest","🗺️"],["R","Roar","📢"],["S","Stegosaurus","stego"],["T","T-rex","rex"],
+    ["U","Umbrella","☂️"],["V","Volcano","🌋"],["W","Water","💧"],["X","X-ray","🩻"],
+    ["Y","Yolk","🍳"],["Z","Zigzag","⚡"]
+  ];
+  var COUNTS=[
+    {many:"eggs",icon:"🥚",clip:"how-eggs"},
+    {many:"footprints",icon:"🐾",clip:"how-footprints"},
+    {many:"dinosaurs",icon:"rex",clip:"how-dinos"}
+  ];
+  var LETTER_SAY={
+    a:["a","ay","eh","apple"],b:["b","bee","be","brachiosaurus","brachiosaur"],c:["c","see","sea","si","claw"],
+    d:["d","dee","dinosaur"],e:["e","ee","egg"],f:["f","ef","eff","footprint","footprints"],g:["g","gee","grass"],
+    h:["h","aitch","haitch","horns","horn"],i:["i","eye","island"],j:["j","jay","jungle"],k:["k","kay","king"],
+    l:["l","el","ell","leaf"],m:["m","em","moon"],n:["n","en","nest"],o:["o","oh","orange"],
+    p:["p","pee","pea","pterodactyl","terra","dactyl"],q:["q","cue","queue","quest"],r:["r","are","roar"],
+    s:["s","ess","es","stegosaurus","stego"],t:["t","tee","tea","trex","t rex","t-rex","tyrannosaurus"],
+    u:["u","you","yew","ewe","umbrella"],v:["v","vee","volcano"],w:["w","double you","double u","water"],
+    x:["x","ex","xray","x ray","x-ray"],y:["y","why","wye","yolk"],z:["z","zee","zed","zigzag"]
+  };
+  var NUM_SAY={1:["1","one","won"],2:["2","two","to","too"],3:["3","three","tree"],4:["4","four","for","fore"],5:["5","five"],6:["6","six"],7:["7","seven"],8:["8","eight","ate"],9:["9","nine"],10:["10","ten"]};
+  var wrap=document.getElementById("wrap");
+  var stage=document.getElementById("stage");
+  var choicesEl=document.getElementById("choices");
+  var caves=document.getElementById("caves");
+  var sayBox=document.getElementById("say-box");
+  var micBtn=document.getElementById("mic");
+  var saidBtn=document.getElementById("said");
+  var parentModeBtn=document.getElementById("parent-mode");
+  var feedback=document.getElementById("feedback");
+  var nextBtn=document.getElementById("next");
+  var starsEl=document.getElementById("stars");
+  var streakEl=document.getElementById("streak");
+  var friendsEl=document.getElementById("friends");
+  var soundBtn=document.getElementById("sound");
+  var burst=document.getElementById("burst");
+  var party=document.getElementById("party");
+  var partyTitle=document.getElementById("party-title");
+  var partyCopy=document.getElementById("party-copy");
+  var worlds=document.getElementById("worlds");
+  var trail=document.getElementById("trail");
+  var eggGoal=document.getElementById("egg-goal");
+  var walker=document.getElementById("walker");
+  var guideDino=document.getElementById("guide-dino");
+  var modeAbc=document.getElementById("mode-abc");
+  var mode123=document.getElementById("mode-123");
+  var modeSay=document.getElementById("mode-say");
+  var mapBack=document.getElementById("mapback");
+  var state={mode:null,abc:0,num:1,stars:0,streak:0,friends:0,answer:null,locked:false,round:0,world:0,picked:false,sayKind:"letter",sayTries:0,counting:false};
+  var soundOn=localStorage.getItem("enzo-sound")!=="off";
+  var countMax=localStorage.getItem("enzo-count-max")==="10"?10:5;
+  var audioCtx=null, voicePlayer=new Audio(), unlockPlayer=new Audio();
+  var voiceQueue=[], voiceToken=0, voiceUnlocked=false, welcomed=false;
+  var rec=null, parentAssist=false, partyTimer=0;
+  var SILENT_WAV="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  voicePlayer.preload="auto";
+  voicePlayer.setAttribute("playsinline","true");
+  unlockPlayer.setAttribute("playsinline","true");
+
+  var FRIENDS=[
+    {id:"triceratops",file:"triceratops"},
+    {id:"stegosaurus",file:"stegosaurus"},
+    {id:"brachiosaurus",file:"brachiosaurus"}
+  ];
+  var ART={
+    rex:{file:"trex-guide",alt:"T-rex"},
+    trike:{file:"triceratops",alt:"Triceratops"},
+    stego:{file:"stegosaurus",alt:"Stegosaurus"},
+    brachio:{file:"brachiosaurus",alt:"Brachiosaurus"}
+  };
+  function artPicture(kind, cls){
+    var art=ART[kind]||ART.rex;
+    return '<picture><source srcset="./images/enzo/'+art.file+'.webp?v=7" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png?v=7" alt="'+art.alt+'"></picture>';
+  }
+  function iconHtml(icon){
+    if(ART[icon])return artPicture(icon,"dino-chip");
+    return icon;
+  }
+  function setGuide(){
+    var img=guideDino.querySelector("img");
+    if(img){img.classList.remove("roar");void img.offsetWidth;}
+  }
+
+  WORLDS.forEach(function(world,index){
+    var btn=document.createElement("button");
+    btn.className="place "+world.id;
+    btn.type="button";
+    btn.setAttribute("aria-label",world.name+" land");
+    btn.innerHTML='<img src="./images/enzo/worlds/world-'+world.id+'-thumb.webp" width="240" height="240" alt=""><span>'+world.name+"</span>";
+    btn.addEventListener("click",function(){chooseWorld(index);});
+    worlds.appendChild(btn);
+  });
+  for(var t=0;t<5;t++){trail.appendChild(document.createElement("b"));}
+
+  var sceneA=document.getElementById("scene-a");
+  var sceneB=document.getElementById("scene-b");
+  var sceneFront=sceneA;
+  function sceneUrl(id){return "./images/enzo/worlds/world-"+id+".webp";}
+  function world(){return WORLDS[state.world];}
+  function applyWorld(){
+    var id=world().id;
+    document.body.setAttribute("data-world",id);
+    Array.prototype.forEach.call(worlds.children,function(btn,index){
+      btn.setAttribute("aria-pressed",index===state.world?"true":"false");
+    });
+    var next=sceneFront===sceneA?sceneB:sceneA;
+    if(sceneFront.style.backgroundImage.indexOf("world-"+id+".webp")!==-1)return;
+    next.style.backgroundImage="url('"+sceneUrl(id)+"')";
+    next.classList.add("on");
+    sceneFront.classList.remove("on");
+    sceneFront=next;
+  }
+  function preloadWorlds(){
+    WORLDS.forEach(function(item){
+      var scene=new Image();
+      scene.src=sceneUrl(item.id);
+      var thumb=new Image();
+      thumb.src="./images/enzo/worlds/world-"+item.id+"-thumb.webp";
+    });
+  }
+  function chooseWorld(index){
+    unlockAudio();welcomed=true;state.picked=true;state.world=index;applyWorld();
+    playClips(["world-"+world().id]);
+    if(!state.mode)stage.textContent="Welcome to the "+world().name+"! Pick a cave.";
+  }
+  function setSoundUi(){
+    soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
+    soundBtn.setAttribute("aria-label",soundOn?"Sound on":"Sound off");
+    document.getElementById("sound-label").textContent=soundOn?"On":"Off";
+  }
+  function unlockAudio(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }catch(e){}
+    if(voiceUnlocked)return;
+    voiceUnlocked=true;
+    try{
+      unlockPlayer.muted=true;unlockPlayer.src=SILENT_WAV;
+      var primed=unlockPlayer.play();
+      if(primed&&typeof primed.catch==="function")primed.catch(function(){});
+    }catch(e){}
+  }
+  function stopVoice(){
+    voiceToken++;voiceQueue=[];
+    try{voicePlayer.pause();voicePlayer.removeAttribute("src");voicePlayer.load();}catch(e){}
+  }
+  function playNextClip(token,done){
+    if(token!==voiceToken||!soundOn){if(done)done();return;}
+    var name=voiceQueue.shift();
+    if(!name){if(done)done();return;}
+    var advanced=false;
+    function advance(){if(advanced)return;advanced=true;playNextClip(token,done);}
+    voicePlayer.onended=advance;voicePlayer.onerror=advance;
+    voicePlayer.src="./audio/enzo/"+name+".mp3?v=6";
+    var playAttempt=voicePlayer.play();
+    if(playAttempt&&typeof playAttempt.catch==="function")playAttempt.catch(advance);
+    setTimeout(function(){if(token===voiceToken)advance();},14000);
+  }
+  function playClips(names,done){
+    if(!names||!names.length){if(done)done();return;}
+    if(!soundOn){if(done)setTimeout(done,280);return;}
+    stopVoice();
+    var token=voiceToken;
+    voiceQueue=names.slice();
+    playNextClip(token,done);
+  }
+  function tone(freq,start,dur,type,gain){
+    if(!soundOn||!audioCtx)return;
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+start);
+    g.gain.exponentialRampToValueAtTime(gain||0.06,audioCtx.currentTime+start+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+start+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+start);o.stop(audioCtx.currentTime+start+dur+0.02);
+  }
+  function chime(){unlockAudio();tone(523,0,.14);tone(659,.09,.16);tone(784,.18,.2);tone(1046,.28,.26,"triangle",.04);}
+  function hatchChime(){unlockAudio();tone(659,0,.12);tone(784,.08,.14);tone(988,.16,.18);tone(1318,.26,.28,"triangle",.045);}
+  function roar(){unlockAudio();tone(170,0,.2,"sawtooth",.026);tone(120,.08,.26,"sawtooth",.022);tone(90,.16,.2,"triangle",.028);}
+  function stomp(){unlockAudio();tone(92,0,.1,"sine",.05);tone(68,.08,.12,"sine",.035);}
+  function boing(){unlockAudio();tone(220,0,.14,"sine",.045);tone(165,.09,.18,"sine",.035);}
+  function shuffle(list){
+    var a=list.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function choiceCount(){return state.streak>=3?3:2;}
+  function uniqueChoices(correct,pool,count){
+    var set=[correct];
+    shuffle(pool).forEach(function(item){if(set.length<count&&set.indexOf(item)===-1)set.push(item);});
+    return shuffle(set);
+  }
+  function questFill(){
+    if(state.stars===0)return 0;
+    var filled=state.stars%5;
+    return filled===0?5:filled;
+  }
+  function updateScore(){
+    starsEl.textContent="Stars "+state.stars;
+    streakEl.textContent="Streak "+state.streak;
+    friendsEl.textContent="Friends "+state.friends;
+    var filled=questFill();
+    Array.prototype.forEach.call(trail.children,function(mark,index){mark.classList.toggle("on",index<filled);});
+    var eggFriend=document.getElementById("egg-friend");
+    var eggShell=document.getElementById("egg-shell");
+    if(eggFriend&&eggShell){
+      eggFriend.hidden=filled!==5;
+      eggShell.hidden=filled===5;
+    }
+    var pct=state.stars===0?0:((filled-1)/4)*58;
+    walker.style.left="calc(8px + "+pct+"%)";
+  }
+  function showParty(title,copy,hatch){
+    partyTitle.textContent=title;partyCopy.textContent=copy;
+    party.classList.toggle("hatch",!!hatch);party.classList.add("show");
+    clearTimeout(partyTimer);
+    partyTimer=setTimeout(function(){party.classList.remove("show");},hatch?2400:1100);
+  }
+  function celebrate(hatch){
+    burst.innerHTML="";
+    var count=hatch?22:14;
+    for(var i=0;i<count;i++){
+      var s=document.createElement("span");
+      s.className="spark"+(i%3===0?" leaf":i%3===1?" star":"");
+      if(i%3===2)s.style.background=i%2?"#f0c14d":"#6aaa3a";
+      s.style.left=(6+Math.random()*88)+"%";
+      s.style.top=(38+Math.random()*30)+"%";
+      s.style.setProperty("--dx",((Math.random()*80)-40)+"px");
+      burst.appendChild(s);
+    }
+    var friends=document.querySelector(".friends");
+    if(friends){friends.classList.remove("cheer");void friends.offsetWidth;friends.classList.add("cheer");}
+    setTimeout(function(){burst.innerHTML="";},1400);
+  }
+  function roarMascot(){
+    var d=guideDino.querySelector("img");
+    var hero=document.getElementById("hero-rex");
+    if(d){d.classList.remove("roar");void d.offsetWidth;d.classList.add("roar");}
+    if(hero){hero.classList.remove("roar");void hero.offsetWidth;hero.classList.add("roar");}
+  }
+  function hidePlayBits(){
+    choicesEl.hidden=true;sayBox.hidden=true;nextBtn.classList.remove("show");
+    feedback.textContent="";feedback.className="feedback";
+  }
+  function renderChoices(values){
+    sayBox.hidden=true;choicesEl.hidden=false;choicesEl.innerHTML="";
+    choicesEl.classList.toggle("three",values.length===3);
+    values.forEach(function(value){
+      var b=document.createElement("button");
+      b.className="choice"+(state.mode==="123"?" egg":"");b.type="button";b.textContent=value;
+      b.setAttribute("aria-label",String(value));
+      b.addEventListener("click",function(){onChoice(value,b);});
+      choicesEl.appendChild(b);
+    });
+  }
+  function rotateWorld(){
+    if(!state.picked)state.world=state.round%WORLDS.length;
+    applyWorld();
+  }
+  function setModes(mode){
+    modeAbc.setAttribute("aria-pressed",mode==="abc"?"true":"false");
+    mode123.setAttribute("aria-pressed",mode==="123"?"true":"false");
+    modeSay.setAttribute("aria-pressed",mode==="say"?"true":"false");
+  }
+  function goHome(){
+    stopRec();stopVoice();
+    state.mode=null;state.locked=false;state.counting=false;
+    wrap.classList.remove("playing");
+    setModes(null);hidePlayBits();caves.hidden=false;
+    stage.innerHTML="Pick a cave! ABC, 123, or Say It!";
+    setGuide();
+  }
+  function startAbc(intro){
+    state.mode="abc";state.locked=false;state.round++;state.counting=false;
+    wrap.classList.add("playing");rotateWorld();setModes("abc");setGuide();
+    var item=ABC[state.abc], letter=item[0], word=item[1], icon=item[2];
+    var match=state.round%2===0;
+    state.answer=letter;
+    stage.innerHTML='<span class="pair"><strong>'+letter+'</strong><span class="lo">'+letter.toLowerCase()+'</span></span> '+iconHtml(icon)+'<br>'+letter+' is for '+word+'!<br>'+(match?"Find the matching letter!":"Tap the letter "+letter+"!");
+    var pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(ch){return ch!==letter;});
+    hidePlayBits();
+    renderChoices(uniqueChoices(letter,pool,choiceCount()));
+    playClips((intro?[intro]:[]).concat(match?["match"]:["tap-"+letter.toLowerCase()],["isfor-"+letter.toLowerCase()]));
+  }
+  function maxCount(){return countMax;}
+  function start123(intro){
+    state.mode="123";state.locked=true;state.round++;state.counting=true;
+    wrap.classList.add("playing");rotateWorld();setModes("123");setGuide();
+    var n=state.num; if(n>maxCount())n=state.num=1;
+    var pack=COUNTS[(n-1)%COUNTS.length];
+    state.answer=String(n);
+    stage.innerHTML='Count with me!<div class="count-grid" id="count-grid" aria-hidden="true"></div>';
+    hidePlayBits();
+    playClips(intro?[intro]:[],function(){countAloud(n,pack,document.getElementById("count-grid"));});
+  }
+  function countAloud(n,pack,grid){
+    var i=1;
+    function step(){
+      if(state.mode!=="123"||!grid)return;
+      if(i>n){
+        state.counting=false;state.locked=false;
+        stage.insertAdjacentHTML("beforeend","<br>How many "+pack.many+"?");
+        var pool=[]; for(var k=1;k<=maxCount();k++)if(k!==n)pool.push(String(k));
+        renderChoices(uniqueChoices(String(n),pool,choiceCount()));
+        playClips([pack.clip]);
+        return;
+      }
+      var span=document.createElement("span");
+      span.className="pop";
+      if(ART[pack.icon])span.innerHTML=artPicture(pack.icon,"dino-chip");
+      else span.textContent=pack.icon;
+      grid.appendChild(span);stomp();
+      var current=i;i++;
+      playClips(["count-"+current],function(){setTimeout(step,soundOn?70:240);});
+    }
+    step();
+  }
+  function currentSay(){
+    if(state.sayKind==="letter"){
+      var item=ABC[state.abc];
+      return {kind:"letter",label:item[0],low:item[0].toLowerCase(),word:item[1],icon:item[2],clip:"say-"+item[0].toLowerCase(),together:"together-"+item[0].toLowerCase(),yay:"yay-"+item[0].toLowerCase()};
+    }
+    var n=state.num;
+    return {kind:"number",label:String(n),low:String(n),word:String(n),icon:COUNTS[(n-1)%COUNTS.length].icon,clip:"say-n"+n,together:"together-n"+n,yay:"yay-n"+n};
+  }
+  function startSay(intro){
+    state.mode="say";state.locked=false;state.round++;state.sayTries=0;state.counting=false;
+    wrap.classList.add("playing");rotateWorld();setModes("say");setGuide();
+    var item=currentSay(); state.answer=item.label;
+    if(item.kind==="letter"){
+      stage.innerHTML='<span class="pair"><strong>'+item.label+'</strong><span class="lo">'+item.low+'</span></span> '+iconHtml(item.icon)+'<br>'+item.label+' is for '+item.word+'!<br>Your turn! Say '+item.label+'!';
+    }else{
+      stage.innerHTML='<strong>'+item.label+'</strong> '+iconHtml(item.icon)+'<br>Your turn! Say '+item.label+'!';
+    }
+    hidePlayBits();sayBox.hidden=false;setSayUi();
+    playClips((intro?[intro]:[]).concat([item.clip]));
+  }
+  function speechSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+  function setSayUi(){
+    var fallback=parentAssist||!speechSupported();
+    micBtn.hidden=fallback;saidBtn.hidden=!fallback;parentModeBtn.hidden=fallback;
+    micBtn.classList.remove("listening");micBtn.textContent="Tap and say it!";
+    if(fallback)stage.insertAdjacentHTML("beforeend","<br>Say it out loud, then tap I said it!");
+  }
+  function enableParentAssist(reason){
+    parentAssist=true;setSayUi();
+    feedback.textContent=reason||"Say it out loud, then tap I said it!";
+    feedback.className="feedback";
+    playClips(["parent-help"]);
+  }
+  function normalizeSpeech(text){return String(text||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();}
+  function heardMatch(text,item){
+    var raw=normalizeSpeech(text); if(!raw)return false;
+    var compact=raw.replace(/\s+/g,"");
+    var aliases=item.kind==="letter"?LETTER_SAY[item.low]:NUM_SAY[Number(item.label)];
+    if(aliases.indexOf(raw)!==-1||aliases.indexOf(compact)!==-1)return true;
+    var words=raw.split(" ");
+    for(var i=0;i<words.length;i++)if(aliases.indexOf(words[i])!==-1)return true;
+    if(item.kind==="letter"&&(raw.indexOf(item.word.toLowerCase())!==-1||(compact.indexOf(item.low)!==-1&&compact.length<=3)))return true;
+    if(item.kind==="number"&&(raw.indexOf(item.label)!==-1||compact===item.label))return true;
+    return false;
+  }
+  function stopRec(){
+    if(!rec)return;
+    try{rec.onresult=null;rec.onerror=null;rec.onend=null;rec.stop();}catch(e){}
+    rec=null;
+  }
+  function listenOnce(){
+    if(state.locked||state.mode!=="say")return;
+    unlockAudio();
+    if(parentAssist||!speechSupported()){enableParentAssist();return;}
+    var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+    stopRec();rec=new Ctor();
+    rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
+    micBtn.classList.add("listening");micBtn.textContent="Listening...";
+    feedback.textContent="I'm listening!";
+    var item=currentSay(), finished=false, settled=false;
+    function finishListen(){if(finished)return;finished=true;micBtn.classList.remove("listening");micBtn.textContent="Tap and say it!";}
+    rec.onresult=function(event){
+      settled=true;finishListen();
+      var texts=[];
+      for(var r=0;r<event.results.length;r++)for(var a=0;a<event.results[r].length;a++)texts.push(event.results[r][a].transcript);
+      if(texts.some(function(text){return heardMatch(text,item);}))succeedRound();
+      else missSay();
+    };
+    rec.onerror=function(event){
+      settled=true;finishListen();
+      var err=event&&event.error;
+      if(err==="not-allowed"||err==="service-not-allowed"||err==="audio-capture"){
+        enableParentAssist("Mic is off. Say it out loud, then tap I said it!");
+        return;
+      }
+      missSay();
+    };
+    rec.onend=function(){finishListen();if(!settled&&!state.locked&&state.mode==="say"){settled=true;missSay();}};
+    try{rec.start();playClips(["listen"]);}
+    catch(e){finishListen();enableParentAssist();}
+  }
+  function missSay(){
+    if(state.locked||state.mode!=="say")return;
+    state.sayTries++;boing();
+    var item=currentSay();
+    if(state.sayTries>=2){
+      state.locked=true;
+      feedback.textContent="Great try! Let's say it together: "+item.label+"!";
+      feedback.className="feedback try";
+      playClips([item.together],function(){succeedRound(true);});
+      return;
+    }
+    feedback.textContent="Great try! Let's say it together: "+item.label+"!";
+    feedback.className="feedback try";
+    playClips([item.together,item.clip]);
+  }
+  function succeedRound(gentle){
+    if(state.mode!=="say"&&state.locked)return;
+    state.locked=true;stopRec();
+    state.stars++; if(!gentle)state.streak++;
+    var hatch=state.stars%5===0;
+    if(hatch)state.friends++;
+    if(state.mode==="123"&&state.num>=5&&countMax<10){countMax=10;localStorage.setItem("enzo-count-max","10");}
+    updateScore();roarMascot();
+    if(hatch){hatchChime();roar();} else {chime();roar();stomp();}
+    celebrate(hatch);
+    feedback.textContent=state.mode==="abc"?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!":state.mode==="123"?"Yay! "+state.num+"!":"ROARRR! Awesome job!";
+    feedback.className="feedback";
+    if(hatch){
+      var friend=FRIENDS[(state.friends-1)%FRIENDS.length];
+      var partyFriend=document.getElementById("party-friend");
+      var partyWebp=document.getElementById("party-friend-webp");
+      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png?v=7";partyFriend.alt=friend.id;}
+      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp?v=7";
+      showParty("A dinosaur friend hatched!","Stomp stomp! Let's go!",true);playClips(["hatch","roar-great-job"]);
+    }
+    else if(state.mode==="abc"){showParty("ROARRR! Awesome job!",world().name);playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);}
+    else if(state.mode==="123"){showParty("ROARRR! Awesome job!",world().name);playClips(countMax===10&&state.num===5?["unlock-ten"]:["yay-n"+state.num,"roar-great-job"]);}
+    else{showParty("ROARRR! Awesome job!",world().name);playClips([currentSay().yay,"roar-great-job"]);}
+    choicesEl.hidden=true;sayBox.hidden=true;nextBtn.classList.add("show");
+  }
+  function onChoice(value,btn){
+    if(state.locked||!state.mode||state.counting)return;
+    unlockAudio();
+    if(String(value)===String(state.answer)){btn.classList.add("good");succeedRound();}
+    else{
+      btn.classList.add("bad");setTimeout(function(){btn.classList.remove("bad");},360);
+      tiltHead();
+      state.streak=0;updateScore();boing();
+      feedback.textContent="Try again!";feedback.className="feedback try";
+      playClips(["try-again"]);
+    }
+  }
+  function goNext(){
+    if(!state.locked)return;
+    clearTimeout(partyTimer);party.classList.remove("show");
+    if(state.mode==="abc"){state.abc=(state.abc+1)%ABC.length;startAbc();}
+    else if(state.mode==="123"){state.num=state.num>=maxCount()?1:state.num+1;start123();}
+    else{
+      if(state.sayKind==="letter"){
+        if(state.abc>=ABC.length-1){state.sayKind="number";state.num=1;} else state.abc++;
+      }else{
+        if(state.num>=maxCount()){state.sayKind="letter";state.abc=0;state.num=1;} else state.num++;
+      }
+      startSay();
+    }
+  }
+  function tiltHead(){
+    var nodes=[document.getElementById("hero-rex"),document.getElementById("title-rex"),guideDino.querySelector("img")];
+    nodes.forEach(function(node){
+      if(!node)return;
+      node.classList.remove("oops");void node.offsetWidth;node.classList.add("oops");
+    });
+  }
+  var entering=false;
+  function enterMap(){
+    if(entering)return;
+    entering=true;
+    unlockAudio();
+    var title=document.getElementById("title-screen");
+    title.classList.add("hop");
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function(){
+      document.body.classList.remove("screen-title");
+      wrap.classList.remove("depth-in");void wrap.offsetWidth;wrap.classList.add("depth-in");
+      welcomed=true;playClips(["welcome"]);
+    },reduce?0:980);
+  }
+  function bindTilt(){
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var land=document.querySelector(".land");
+    window.addEventListener("deviceorientation",function(event){
+      if(event.beta==null||event.gamma==null||!land)return;
+      var x=Math.max(-10,Math.min(10,event.gamma/4));
+      var y=Math.max(-8,Math.min(8,(event.beta-45)/6));
+      land.style.setProperty("--px",x.toFixed(2)+"px");
+      land.style.setProperty("--py",y.toFixed(2)+"px");
+    });
+  }
+  applyWorld();setSoundUi();updateScore();setGuide();bindTilt();
+  if(window.requestIdleCallback)requestIdleCallback(preloadWorlds);else setTimeout(preloadWorlds,400);
+  document.getElementById("playbtn").addEventListener("click",enterMap);
+  soundBtn.addEventListener("click",function(){
+    unlockAudio();soundOn=!soundOn;localStorage.setItem("enzo-sound",soundOn?"on":"off");setSoundUi();
+    if(!soundOn)stopVoice();
+  });
+  mapBack.addEventListener("click",function(){unlockAudio();goHome();});
+  modeAbc.addEventListener("click",function(){unlockAudio();welcomed=true;stopRec();state.abc=0;startAbc("abc-start");});
+  mode123.addEventListener("click",function(){unlockAudio();welcomed=true;stopRec();state.num=1;start123("count-start");});
+  modeSay.addEventListener("click",function(){unlockAudio();welcomed=true;stopRec();state.abc=0;state.num=1;state.sayKind="letter";startSay("sayit-start");});
+  micBtn.addEventListener("click",function(){listenOnce();});
+  saidBtn.addEventListener("click",function(){if(state.locked||state.mode!=="say")return;unlockAudio();succeedRound();});
+  parentModeBtn.addEventListener("click",function(){unlockAudio();enableParentAssist();});
+  nextBtn.addEventListener("click",function(){unlockAudio();goNext();});
+  document.addEventListener("pointerdown",function(event){
+    unlockAudio();
+    if(!welcomed&&!state.mode&&!(event.target.closest&&event.target.closest("#mode-abc,#mode-123,#mode-say,#sound,.place"))){welcomed=true;playClips(["welcome"]);}
+  },{once:true});
+})();
+</script>
+</body>
+</html>

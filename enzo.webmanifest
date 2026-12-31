@@ -1,0 +1,22 @@
+{
+  "name": "Enzo's Dinosaur Quest",
+  "short_name": "Dinosaur Quest",
+  "start_url": "./enzo.html",
+  "display": "standalone",
+  "background_color": "#7ec8e8",
+  "theme_color": "#3d6b32",
+  "icons": [
+    {
+      "src": "./icons/enzo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/enzo/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
