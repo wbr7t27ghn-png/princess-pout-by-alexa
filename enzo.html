@@ -61,8 +61,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .place:active img{box-shadow:0 1px 0 #6d4a28,0 0 0 1px #8a6230}
 .friends{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(480px,100%);height:118px;pointer-events:none;z-index:1}
 .pal{position:absolute;bottom:0}
-.pal:after{content:"";position:absolute;left:16%;right:16%;bottom:1px;height:12px;border-radius:50%;background:rgba(24,14,6,.34);filter:blur(4px);z-index:0}
-.friend{position:relative;z-index:1;display:block;bottom:0;height:78px;width:auto;filter:drop-shadow(0 8px 6px rgba(20,12,6,.28))}
+.pal:after,.cast:after,.hero-stand:after,.guide-stand:after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(24,14,6,.46),rgba(24,14,6,0) 72%);filter:blur(3px);z-index:0}
+.friend{position:relative;z-index:1;display:block;bottom:0;height:78px;width:auto}
 .pal.trike{left:2%}
 .pal.stego{left:40%}
 .pal.stego .friend{height:70px}
@@ -72,12 +72,10 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap:not(.playing) .guide{min-height:78px}
 .guide{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px;min-height:148px}
 .guide-stand{position:relative;flex:none}
-.guide-stand:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:12px;border-radius:50%;background:rgba(24,14,6,.34);filter:blur(4px)}
 .guide picture,.guide img.dino{display:block;width:118px;height:142px;object-fit:contain;object-position:bottom center;flex:none;position:relative;z-index:1}
 .wrap:not(.playing) .guide picture,.wrap:not(.playing) .guide-stand{display:none}
 .hero-stand{position:relative;display:block;width:min(168px,46vw);margin:0 auto}
-.hero-stand:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:rgba(24,14,6,.36);filter:blur(5px)}
-.hero-rex{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(20,12,6,.28))}
+.hero-rex{display:block;width:100%;height:auto;position:relative;z-index:1}
 .bubble{flex:1;min-height:78px;padding:10px 12px;border-radius:18px 18px 18px 6px;background:rgba(255,246,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#3b2a16;box-shadow:0 4px 0 #8a6230,0 10px 18px rgba(16,10,4,.28);font:800 16px/1.2 "Trebuchet MS",sans-serif}
 .bubble strong{display:block;font-family:"Arial Black",Impact,sans-serif;font-size:28px;line-height:1;margin:2px 0}
 .bubble .pair{font-family:Georgia,serif;font-weight:700}
@@ -151,6 +149,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
 @keyframes sceneDrift{0%,100%{transform:scale(1.08) translateX(-1.2%)}50%{transform:scale(1.08) translateX(1.2%)}}
 @keyframes badgeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes shineSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes idleBlink{0%,88%,100%{transform:scaleY(1)}91%{transform:scaleY(.78)}94%{transform:scaleY(1)}}
+@keyframes idleSwish{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes idleNod{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}}
+@keyframes happyHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.05,.95)}}
 @media(max-width:350px){.cave{min-height:96px}.choice{min-height:84px;font-size:30px}.place{font-size:8px}.brand-icon,.brand-icon img{width:60px;height:60px}.brand-name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .friends{perspective:700px;transform-style:preserve-3d}
@@ -169,13 +172,26 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
 .cave{box-shadow:0 10px 0 #3d3024,0 14px 18px rgba(20,12,6,.35),inset 0 0 0 5px #e8d8bc,inset 0 -10px 0 rgba(40,24,8,.22)}
 .cave:active{transform:translateY(6px);box-shadow:0 4px 0 #3d3024,0 8px 12px rgba(20,12,6,.28),inset 0 0 0 5px #e8d8bc}
 .wrap.depth-in,.title-screen.depth-in{animation:depthIn .48s ease}
-.title-screen{position:relative;z-index:3;min-height:100dvh;padding:18px 16px 28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:8px}
-.title-screen img.emblem{width:min(200px,56vw);height:auto;border-radius:28px;border:4px solid #ffe08a;box-shadow:0 0 0 3px #8a6230,0 0 18px rgba(255,210,90,.45),0 12px 0 rgba(40,24,8,.28)}
-.title-screen h1{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin:4px 0 0;color:#fff4b0;font-size:40px;line-height:.92;font-weight:900;letter-spacing:.02em;-webkit-text-stroke:3px #1a1008;paint-order:stroke fill;text-shadow:0 3px 0 #1a1008,0 5px 0 #3b2410,0 0 2px #1a1008,0 8px 16px rgba(16,10,4,.45)}
-.title-screen .hero-stand{width:min(230px,64vw)}
-.title-screen .hero-rex{width:100%}
-.playbtn{min-width:220px;min-height:68px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffe08a,#e0a020);color:#3b2a16;font:800 24px/1 "Arial Black",Impact,sans-serif;box-shadow:0 8px 0 #8a6230,0 12px 0 #5c3d1e}
-.playbtn:active{transform:translateY(6px);box-shadow:0 3px 0 #8a6230}
+.title-screen{position:relative;z-index:3;min-height:100dvh;padding:12px 8px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:4px}
+.title-screen img.emblem{width:min(118px,32vw);height:auto;border-radius:22px;border:4px solid #ffe08a;box-shadow:0 0 0 3px #8a6230,0 0 18px rgba(255,210,90,.45),0 8px 0 rgba(40,24,8,.28)}
+.title-screen h1{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin:2px 0 0;color:#fff4b0;font-size:36px;line-height:.92;font-weight:900;letter-spacing:.02em;-webkit-text-stroke:3px #1a1008;paint-order:stroke fill;text-shadow:0 3px 0 #1a1008,0 5px 0 #3b2410,0 0 2px #1a1008,0 8px 16px rgba(16,10,4,.45)}
+.title-cast{position:relative;width:min(390px,100%);height:368px;margin:0 0 2px;overflow:visible}
+.cast{position:absolute;bottom:0}
+.cast picture,.cast img{display:block;width:100%;height:auto;position:relative;z-index:1}
+.cast-brachio{left:50%;bottom:64px;width:210px;margin-left:-138px;z-index:1}
+.cast-trike{left:-2px;bottom:8px;width:122px;z-index:2}
+.cast-stego{right:-4px;bottom:6px;width:134px;z-index:2}
+.cast-rex{left:50%;width:214px;margin-left:-107px;z-index:3}
+.cast-rex img{animation:idleBob 1.8s ease-in-out infinite;transform-origin:50% 100%}
+.cast-trike img{animation:idleBlink 3.6s ease-in-out infinite;transform-origin:50% 80%}
+.cast-stego img{animation:idleSwish 2.5s ease-in-out infinite;transform-origin:78% 88%}
+.cast-brachio img{animation:idleNod 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.title-screen.hop .cast-rex{animation:happyHop .58s ease}
+.title-screen.hop .cast-trike{animation:happyHop .58s ease .1s}
+.title-screen.hop .cast-stego{animation:happyHop .58s ease .18s}
+.title-screen.hop .cast-brachio{animation:happyHop .58s ease .26s}
+.playbtn{min-width:230px;min-height:72px;border:3px solid #ffe08a;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 34%),linear-gradient(180deg,#e8d2a0,#b08958 46%,#7a5a34);color:#2a1a0c;font:800 24px/1 "Arial Black",Impact,sans-serif;text-shadow:0 1px 0 #ffe7a8;box-shadow:0 0 0 3px #6d4a22,0 8px 0 #5c3d1e,0 12px 0 #3e2812,inset 0 2px 0 #fff6c8,0 0 16px rgba(255,210,90,.35)}
+.playbtn:active{transform:translateY(6px);box-shadow:0 0 0 3px #6d4a22,0 3px 0 #5c3d1e,0 5px 0 #3e2812,inset 0 2px 0 #fff6c8}
 body.screen-title .wrap,body.screen-title .path,body.screen-title .friends{display:none}
 body:not(.screen-title) .title-screen{display:none}
 .party{perspective:800px}
@@ -208,18 +224,38 @@ body:not(.screen-title) .title-screen{display:none}
   <div class="scene scene-b" id="scene-b"></div>
 </div>
 <div class="friends" aria-hidden="true">
-  <span class="pal trike"><picture><source srcset="./images/enzo/triceratops.webp?v=6" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt=""></picture></span>
-  <span class="pal stego"><picture><source srcset="./images/enzo/stegosaurus.webp?v=6" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png?v=6" width="372" height="320" alt=""></picture></span>
-  <span class="pal brachio"><picture><source srcset="./images/enzo/brachiosaurus.webp?v=6" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png?v=6" width="362" height="400" alt=""></picture></span>
+  <span class="pal trike"><picture><source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt=""></picture></span>
+  <span class="pal stego"><picture><source srcset="./images/enzo/stegosaurus.webp?v=7" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png?v=7" width="640" height="550" alt=""></picture></span>
+  <span class="pal brachio"><picture><source srcset="./images/enzo/brachiosaurus.webp?v=7" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png?v=7" width="579" height="640" alt=""></picture></span>
 </div>
 <section class="title-screen depth-in" id="title-screen">
   <img class="emblem" src="./icons/enzo/icon-512.png" width="512" height="512" alt="Enzo's Dinosaur Quest emblem">
   <h1>Enzo's<br>Dinosaur Quest</h1>
-  <div class="hero-stand">
-    <picture>
-      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
-      <img class="hero-rex dino" id="title-rex" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
-    </picture>
+  <div class="title-cast" id="title-cast">
+    <div class="cast cast-brachio">
+      <picture>
+        <source srcset="./images/enzo/brachiosaurus.webp?v=7" type="image/webp">
+        <img src="./images/enzo/brachiosaurus.png?v=7" width="579" height="640" alt="Brachiosaurus">
+      </picture>
+    </div>
+    <div class="cast cast-trike">
+      <picture>
+        <source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+        <img src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="Triceratops">
+      </picture>
+    </div>
+    <div class="cast cast-stego">
+      <picture>
+        <source srcset="./images/enzo/stegosaurus.webp?v=7" type="image/webp">
+        <img src="./images/enzo/stegosaurus.png?v=7" width="640" height="550" alt="Stegosaurus">
+      </picture>
+    </div>
+    <div class="cast cast-rex">
+      <picture>
+        <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+        <img class="hero-rex" id="title-rex" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
+      </picture>
+    </div>
   </div>
   <button class="playbtn" id="playbtn" type="button">Stomp in!</button>
 </section>
@@ -238,18 +274,18 @@ body:not(.screen-title) .title-screen{display:none}
   </div>
   <div class="hero-stand">
     <picture>
-      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
-      <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
+      <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+      <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
     </picture>
   </div>
   <div class="guide">
     <div class="guide-stand" id="guide-dino">
       <picture>
-        <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
-        <img class="dino" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
+        <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+        <img class="dino" src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="T-rex guide">
       </picture>
     </div>
-    <div class="bubble" id="stage" aria-live="polite">Pick a cave, Enzo! ABC, 123, or Say It!</div>
+    <div class="bubble" id="stage" aria-live="polite">Pick a cave! ABC, 123, or Say It!</div>
   </div>
   <div class="caves" id="caves" role="group" aria-label="Choose a game">
     <button class="cave" id="mode-abc" type="button" aria-pressed="false"><span class="mouth" aria-hidden="true"></span>ABC</button>
@@ -268,14 +304,14 @@ body:not(.screen-title) .title-screen{display:none}
   <div class="trail" id="trail"></div>
   <div class="walker" id="walker">
     <picture>
-      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
-      <img src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="">
+      <source srcset="./images/enzo/trex-guide.webp?v=7" type="image/webp">
+      <img src="./images/enzo/trex-guide.png?v=7" width="532" height="640" alt="">
     </picture>
   </div>
   <div class="egg-goal" id="egg-goal" title="Hatching egg">
     <picture>
-      <source srcset="./images/enzo/triceratops.webp?v=6" type="image/webp">
-      <img id="egg-friend" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt="" hidden>
+      <source srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+      <img id="egg-friend" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="" hidden>
     </picture>
     <span id="egg-shell" aria-hidden="true"></span>
   </div>
@@ -287,11 +323,11 @@ body:not(.screen-title) .title-screen{display:none}
     <div class="party-egg" id="party-egg" aria-hidden="true"></div>
     <div class="hatch-bits" aria-hidden="true"></div>
     <picture>
-      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp?v=6" type="image/webp">
-      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt="">
+      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp?v=7" type="image/webp">
+      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png?v=7" width="584" height="640" alt="">
     </picture>
     <img src="./icons/enzo/icon-512.png" width="512" height="512" alt="">
-    <strong id="party-title">ROARRR! Awesome job, Enzo!</strong>
+    <strong id="party-title">ROARRR! Awesome job!</strong>
     <span id="party-copy">You're a dinosaur star!</span>
   </div>
 </div>
@@ -381,7 +417,7 @@ body:not(.screen-title) .title-screen{display:none}
   };
   function artPicture(kind, cls){
     var art=ART[kind]||ART.rex;
-    return '<picture><source srcset="./images/enzo/'+art.file+'.webp?v=6" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png?v=6" alt="'+art.alt+'"></picture>';
+    return '<picture><source srcset="./images/enzo/'+art.file+'.webp?v=7" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png?v=7" alt="'+art.alt+'"></picture>';
   }
   function iconHtml(icon){
     if(ART[icon])return artPicture(icon,"dino-chip");
@@ -463,7 +499,7 @@ body:not(.screen-title) .title-screen{display:none}
     var advanced=false;
     function advance(){if(advanced)return;advanced=true;playNextClip(token,done);}
     voicePlayer.onended=advance;voicePlayer.onerror=advance;
-    voicePlayer.src="./audio/enzo/"+name+".mp3?v=5";
+    voicePlayer.src="./audio/enzo/"+name+".mp3?v=6";
     var playAttempt=voicePlayer.play();
     if(playAttempt&&typeof playAttempt.catch==="function")playAttempt.catch(advance);
     setTimeout(function(){if(token===voiceToken)advance();},14000);
@@ -579,7 +615,7 @@ body:not(.screen-title) .title-screen{display:none}
     state.mode=null;state.locked=false;state.counting=false;
     wrap.classList.remove("playing");
     setModes(null);hidePlayBits();caves.hidden=false;
-    stage.innerHTML="Pick a cave, Enzo! ABC, 123, or Say It!";
+    stage.innerHTML="Pick a cave! ABC, 123, or Say It!";
     setGuide();
   }
   function startAbc(intro){
@@ -733,19 +769,19 @@ body:not(.screen-title) .title-screen{display:none}
     updateScore();roarMascot();
     if(hatch){hatchChime();roar();} else {chime();roar();stomp();}
     celebrate(hatch);
-    feedback.textContent=state.mode==="abc"?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!":state.mode==="123"?"Yay! "+state.num+"!":"ROARRR! Awesome job, Enzo!";
+    feedback.textContent=state.mode==="abc"?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!":state.mode==="123"?"Yay! "+state.num+"!":"ROARRR! Awesome job!";
     feedback.className="feedback";
     if(hatch){
       var friend=FRIENDS[(state.friends-1)%FRIENDS.length];
       var partyFriend=document.getElementById("party-friend");
       var partyWebp=document.getElementById("party-friend-webp");
-      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png?v=6";partyFriend.alt=friend.id;}
-      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp?v=6";
+      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png?v=7";partyFriend.alt=friend.id;}
+      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp?v=7";
       showParty("A dinosaur friend hatched!","Stomp stomp! Let's go!",true);playClips(["hatch","roar-great-job"]);
     }
-    else if(state.mode==="abc"){showParty("ROARRR! Awesome job, Enzo!",world().name);playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);}
-    else if(state.mode==="123"){showParty("ROARRR! Awesome job, Enzo!",world().name);playClips(countMax===10&&state.num===5?["unlock-ten"]:["yay-n"+state.num,"roar-great-job"]);}
-    else{showParty("ROARRR! Awesome job, Enzo!",world().name);playClips([currentSay().yay,"roar-great-job"]);}
+    else if(state.mode==="abc"){showParty("ROARRR! Awesome job!",world().name);playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);}
+    else if(state.mode==="123"){showParty("ROARRR! Awesome job!",world().name);playClips(countMax===10&&state.num===5?["unlock-ten"]:["yay-n"+state.num,"roar-great-job"]);}
+    else{showParty("ROARRR! Awesome job!",world().name);playClips([currentSay().yay,"roar-great-job"]);}
     choicesEl.hidden=true;sayBox.hidden=true;nextBtn.classList.add("show");
   }
   function onChoice(value,btn){
@@ -781,10 +817,19 @@ body:not(.screen-title) .title-screen{display:none}
       node.classList.remove("oops");void node.offsetWidth;node.classList.add("oops");
     });
   }
+  var entering=false;
   function enterMap(){
-    document.body.classList.remove("screen-title");
-    wrap.classList.remove("depth-in");void wrap.offsetWidth;wrap.classList.add("depth-in");
-    unlockAudio();welcomed=true;playClips(["welcome"]);
+    if(entering)return;
+    entering=true;
+    unlockAudio();
+    var title=document.getElementById("title-screen");
+    title.classList.add("hop");
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function(){
+      document.body.classList.remove("screen-title");
+      wrap.classList.remove("depth-in");void wrap.offsetWidth;wrap.classList.add("depth-in");
+      welcomed=true;playClips(["welcome"]);
+    },reduce?0:980);
   }
   function bindTilt(){
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
