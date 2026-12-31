@@ -20,91 +20,73 @@
 <link rel="manifest" href="./enzo.webmanifest">
 <link rel="icon" type="image/png" href="./icons/enzo/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/enzo/apple-touch-icon-180.png">
+<link rel="preload" as="image" href="./images/enzo/worlds/world-jungle.webp">
 <title>Enzo's Dinosaur Quest</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh;color:#3b2a16;font-family:"Arial Black","Trebuchet MS",Impact,Haettenschweiler,sans-serif;background:#6eb4d8}
-.land{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,#7ec8ef 0,#b7e3a4 46%,#d7c07a 100%)}
-.sun{position:absolute;right:18px;top:54px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,#ffd24a 55%,#f0a020 100%);box-shadow:0 0 28px rgba(255,210,74,.7)}
-.hill{position:absolute;left:-10%;right:-10%;bottom:168px;height:150px;background:#4f8a3a;border-radius:50% 50% 0 0}
-.hill.far{bottom:210px;height:120px;background:#6aa24a;opacity:.9}
-.peak{position:absolute;right:8%;bottom:188px;width:120px;height:110px;background:linear-gradient(180deg,#6a5340,#3d2c20);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.peak:after{content:"";position:absolute;left:42%;top:8px;width:18px;height:28px;background:#ff7a2a;border-radius:40%;box-shadow:0 -10px 16px #ffb347;animation:smoke 2.4s ease-in-out infinite}
-body[data-world="beach"] .peak,body[data-world="desert"] .peak,body[data-world="ice"] .peak{display:none}
-body[data-world="volcano"] .peak{width:150px;height:140px;right:18%;background:linear-gradient(180deg,#8a4030,#4a2018)}
-.palm{position:absolute;bottom:176px;width:18px;height:78px;background:#7a4a22;border-radius:8px}
-.palm:before,.palm:after{content:"";position:absolute;top:-8px;width:46px;height:16px;background:#2f7a32;border-radius:80% 10%}
-.palm:before{left:-28px;transform:rotate(-28deg)}
-.palm:after{right:-28px;transform:rotate(28deg)}
-.palm.a{left:8%}
-.palm.b{left:22%;height:64px;bottom:182px}
-.ground{position:absolute;left:0;right:0;bottom:0;height:176px;background:linear-gradient(180deg,#c4a15a 0,#8d6a32 38%,#6b4e24 100%);box-shadow:inset 0 10px 0 rgba(255,230,160,.25)}
-.sea{display:none;position:absolute;left:0;right:0;bottom:176px;height:70px;background:linear-gradient(180deg,#4aa3d8,#2d78b0)}
-.snow{display:none;position:absolute;left:0;right:0;bottom:168px;height:40px;background:linear-gradient(180deg,#f4fbff,#d5e8f2)}
-.stars{display:none;position:absolute;inset:0}
-.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
-body[data-world="volcano"] .sky{background:linear-gradient(180deg,#f0a060 0,#e07838 40%,#c45a28 100%)}
-body[data-world="volcano"] .hill,body[data-world="volcano"] .hill.far{background:#8a4a28}
-body[data-world="volcano"] .ground{background:linear-gradient(180deg,#a85a32,#6a3018)}
-body[data-world="beach"] .sky{background:linear-gradient(180deg,#6ec4ef,#f0e0a8)}
-body[data-world="beach"] .sea{display:block}
-body[data-world="beach"] .hill{background:#e2c878}
-body[data-world="beach"] .ground{background:linear-gradient(180deg,#f0d898,#d2b06a)}
-body[data-world="desert"] .sky{background:linear-gradient(180deg,#f2d48a,#e8b85a)}
-body[data-world="desert"] .hill,body[data-world="desert"] .hill.far{background:#d2a24a}
-body[data-world="desert"] .palm{display:none}
-body[data-world="desert"] .ground{background:linear-gradient(180deg,#e0b45a,#b88838)}
-body[data-world="ice"] .sky{background:linear-gradient(180deg,#d8eef8,#b7d4e4)}
-body[data-world="ice"] .hill,body[data-world="ice"] .hill.far{background:#e8f4fa}
-body[data-world="ice"] .snow{display:block}
-body[data-world="ice"] .palm{display:none}
-body[data-world="ice"] .ground{background:linear-gradient(180deg,#d5e6ee,#9bb8c6)}
-body[data-world="night"] .sky{background:linear-gradient(180deg,#12182e,#2a3358 55%,#3d4a3a)}
-body[data-world="night"] .sun{background:radial-gradient(circle,#fff 0,#dfe7ff 60%,#9aa8d8 100%);box-shadow:0 0 24px rgba(220,230,255,.55)}
-body[data-world="night"] .stars{display:block}
-body[data-world="night"] .hill{background:#243024}
-body[data-world="night"] .ground{background:linear-gradient(180deg,#3a3428,#221e18)}
+body{min-height:100vh;min-height:100dvh;color:#3b2a16;font-family:"Arial Black","Trebuchet MS",Impact,Haettenschweiler,sans-serif;background:#1c3a28}
+.land{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transform:translate3d(var(--px,0px),var(--py,0px),0)}
+.scene{position:absolute;inset:-7%;background-color:#1c3a28;background-size:cover;background-position:center bottom;background-repeat:no-repeat;opacity:0;transition:opacity .55s ease;transform:scale(1.08);animation:sceneDrift 20s ease-in-out infinite;will-change:transform,opacity}
+.scene.on{opacity:1}
 body[data-world="night"]{color:#f4ead2}
 .wrap{position:relative;z-index:2;width:100%;max-width:480px;margin:0 auto;min-height:100dvh;padding:10px 10px 92px;display:flex;flex-direction:column}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brandbit,.sound,.place,.cave,.choice,.next,.mic,.said,.mapback{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
-.brandbit{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 10px 4px 4px;border:0;border-radius:14px;background:rgba(59,42,22,.72);color:#f6e7c4;text-decoration:none;font:800 13px/1.05 "Arial Black",Impact,sans-serif;letter-spacing:.02em}
-.brandbit img{width:44px;height:44px;border-radius:10px;object-fit:cover}
-.sound{min-width:92px;min-height:52px;border:0;border-radius:14px;background:#f0d7a0;color:#3b2a16;font:800 14px/1 "Arial Black",Impact,sans-serif;box-shadow:0 4px 0 #8a6230}
+.brandbit{position:relative;display:flex;align-items:center;gap:8px;min-height:78px;padding:5px 12px 5px 5px;border:0;border-radius:22px;background:linear-gradient(180deg,#7a5a3c 0,#4a3424 48%,#2c2018 100%);color:#ffe08a;text-decoration:none;box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #6d4a22,0 0 18px rgba(255,210,90,.5),0 8px 16px rgba(16,10,4,.42),inset 0 2px 0 rgba(255,236,180,.35);overflow:hidden}
+.brandbit:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-120%);animation:shineSweep 3.6s ease-in-out infinite;pointer-events:none}
+.brand-icon{position:relative;flex:none;width:68px;height:68px;border-radius:16px;animation:badgeBob 2.8s ease-in-out infinite}
+.brand-icon img{display:block;width:68px;height:68px;border-radius:16px;object-fit:cover;border:3px solid #ffe08a;box-shadow:0 0 0 2px #8a6230,0 0 14px rgba(255,220,120,.6),0 4px 0 #5c3d1e,inset 0 1px 0 #fff6c8}
+.brand-name{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;font:800 16px/0.92 "Arial Black",Impact,sans-serif;letter-spacing:.03em;color:#fff4b0;-webkit-text-stroke:1.6px #1a1008;paint-order:stroke fill;text-shadow:0 2px 0 #1a1008,0 0 10px rgba(255,210,80,.4)}
+.brand-name small{font-size:12px;letter-spacing:.04em;color:#fff6df;-webkit-text-stroke:1.2px #1a1008}
+.sound{position:relative;width:68px;height:68px;min-width:68px;min-height:68px;border:0;border-radius:50%;padding:0;background:radial-gradient(circle at 35% 28%,#fff4c4,#ffe08a 42%,#e0a020 78%,#c48418);color:#3b2a16;box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #8a6230,0 7px 0 #6d4a22,0 0 16px rgba(255,210,90,.45),inset 0 3px 0 rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.sound .spk{position:relative;width:28px;height:22px}
+.sound .spk-body{position:absolute;left:2px;top:6px;width:8px;height:10px;background:#3b2a16;border-radius:2px}
+.sound .spk-cone{position:absolute;left:8px;top:3px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:12px solid #3b2a16}
+.sound .spk-wave{position:absolute;right:1px;top:5px;width:8px;height:12px;border:2px solid #3b2a16;border-left:0;border-radius:0 10px 10px 0}
+.sound .spk-slash{display:none;position:absolute;left:2px;top:10px;width:26px;height:3px;background:#8a2010;border-radius:2px;transform:rotate(-38deg);box-shadow:0 0 0 1px #ffe08a}
+.sound[aria-pressed="false"]{background:radial-gradient(circle at 35% 28%,#efe4d2,#c8b8a0 50%,#8a7a62);box-shadow:0 0 0 3px #d8c8a8,0 0 0 6px #6a5a48,0 7px 0 #4a3c2c,inset 0 3px 0 rgba(255,255,255,.35)}
+.sound[aria-pressed="false"] .spk-wave{opacity:.25}
+.sound[aria-pressed="false"] .spk-slash{display:block}
+.sound #sound-label{font:800 9px/1 "Arial Black",Impact,sans-serif;letter-spacing:.04em}
 .sound:active,.cave:active,.choice:active,.place:active,.mic:active,.said:active{transform:translateY(3px)}
+.sound:active{box-shadow:0 0 0 3px #f0c14d,0 0 0 6px #8a6230,0 3px 0 #6d4a22,inset 0 2px 0 rgba(255,255,255,.4)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .places{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 6px}
-.place{min-height:58px;border:0;border-radius:12px;padding:4px 2px;color:#3b2a16;font:800 9px/1 "Arial Black",Impact,sans-serif;box-shadow:0 3px 0 rgba(40,24,8,.35);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
-.place i{display:block;width:28px;height:22px;border-radius:8px 8px 4px 4px}
-.place.jungle{background:#d7efb0}.place.jungle i{background:linear-gradient(#3f8a32,#245820)}
-.place.volcano{background:#f0c09a}.place.volcano i{background:linear-gradient(#ff7a2a,#8a3010);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
-.place.beach{background:#f3e2a8}.place.beach i{background:linear-gradient(#4aa3d8,#e2c878)}
-.place.desert{background:#f0d090}.place.desert i{background:linear-gradient(#e0b45a,#b88838);border-radius:50% 50% 8px 8px}
-.place.ice{background:#e4f3fa}.place.ice i{background:linear-gradient(#fff,#9ec4d6)}
-.place.night{background:#c9c4e8}.place.night i{background:linear-gradient(#1a2040,#4a5080)}
-.place[aria-pressed="true"]{outline:3px solid #f6e7c4;transform:translateY(-2px)}
-.friends{position:fixed;left:50%;bottom:168px;transform:translateX(-50%);width:min(480px,100%);height:92px;pointer-events:none;z-index:0}
-.friend{position:absolute;bottom:0;height:72px;width:auto;filter:drop-shadow(0 6px 0 rgba(40,24,8,.18))}
-.friend.trike{left:0}
-.friend.stego{left:42%;height:64px}
-.friend.brachio{right:0;height:80px}
+.place{min-height:72px;border:0;border-radius:14px;padding:0;background:transparent;color:#fff6df;font:800 9px/1 "Arial Black",Impact,sans-serif;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.7)}
+.place img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:3px solid #f4e2b8;box-shadow:0 4px 0 #6d4a28,0 0 0 1px #8a6230,inset 0 1px 0 #fff,0 6px 10px rgba(16,10,4,.28)}
+.place[aria-pressed="true"]{transform:translateY(-2px)}
+.place[aria-pressed="true"] img{border-color:#ffe08a;box-shadow:0 0 0 3px #ffe08a,0 0 16px #ffd24a,0 4px 0 #6d4a28}
+.place:active img{box-shadow:0 1px 0 #6d4a28,0 0 0 1px #8a6230}
+.friends{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(480px,100%);height:118px;pointer-events:none;z-index:1}
+.pal{position:absolute;bottom:0}
+.pal:after{content:"";position:absolute;left:16%;right:16%;bottom:1px;height:12px;border-radius:50%;background:rgba(24,14,6,.34);filter:blur(4px);z-index:0}
+.friend{position:relative;z-index:1;display:block;bottom:0;height:78px;width:auto;filter:drop-shadow(0 8px 6px rgba(20,12,6,.28))}
+.pal.trike{left:2%}
+.pal.stego{left:40%}
+.pal.stego .friend{height:70px}
+.pal.brachio{right:2%}
+.pal.brachio .friend{height:88px}
 .wrap:not(.playing) .guide picture{display:none}
 .wrap:not(.playing) .guide{min-height:78px}
 .guide{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px;min-height:148px}
-.guide picture,.guide img.dino{display:block;width:118px;height:142px;object-fit:contain;object-position:bottom center;flex:none}
-.hero-rex{display:block;width:min(168px,46vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 0 rgba(40,24,8,.16))}
-.bubble{flex:1;min-height:78px;padding:10px 12px;border-radius:18px 18px 18px 6px;background:#fff6df;color:#3b2a16;box-shadow:0 4px 0 #8a6230;font:800 16px/1.2 "Trebuchet MS",sans-serif}
+.guide-stand{position:relative;flex:none}
+.guide-stand:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:12px;border-radius:50%;background:rgba(24,14,6,.34);filter:blur(4px)}
+.guide picture,.guide img.dino{display:block;width:118px;height:142px;object-fit:contain;object-position:bottom center;flex:none;position:relative;z-index:1}
+.wrap:not(.playing) .guide picture,.wrap:not(.playing) .guide-stand{display:none}
+.hero-stand{position:relative;display:block;width:min(168px,46vw);margin:0 auto}
+.hero-stand:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:rgba(24,14,6,.36);filter:blur(5px)}
+.hero-rex{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(20,12,6,.28))}
+.bubble{flex:1;min-height:78px;padding:10px 12px;border-radius:18px 18px 18px 6px;background:rgba(255,246,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#3b2a16;box-shadow:0 4px 0 #8a6230,0 10px 18px rgba(16,10,4,.28);font:800 16px/1.2 "Trebuchet MS",sans-serif}
 .bubble strong{display:block;font-family:"Arial Black",Impact,sans-serif;font-size:28px;line-height:1;margin:2px 0}
 .bubble .pair{font-family:Georgia,serif;font-weight:700}
 .bubble .lo{color:#8a4a18;margin-left:8px}
 .stage{flex:1}
 .caves{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
-.cave{min-height:108px;border:0;border-radius:54px 54px 16px 16px;background:linear-gradient(180deg,#5a4030,#2c2018);color:#f6e7c4;font:800 16px/1 "Arial Black",Impact,sans-serif;box-shadow:0 6px 0 #1a120c,inset 0 10px 0 rgba(255,220,150,.08);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px 4px 12px}
-.cave .mouth{width:54px;height:46px;border-radius:28px 28px 8px 8px;background:#120c08;margin-bottom:8px;box-shadow:inset 0 8px 12px #000}
-.cave[aria-pressed="true"]{background:linear-gradient(180deg,#c47a32,#7a3e14)}
+.cave{min-height:118px;border:0;border-radius:58px 58px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(180deg,#d2c2a6,#9a8468 42%,#6a5640);color:#fff6df;font:800 16px/1 "Arial Black",Impact,sans-serif;text-shadow:0 2px 0 #2a1c10;box-shadow:0 10px 0 #3d3024,0 14px 18px rgba(20,12,6,.35),inset 0 0 0 5px #e8d8bc,inset 0 -10px 0 rgba(40,24,8,.22);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 4px 12px}
+.cave .mouth{width:58px;height:52px;border-radius:30px 30px 10px 10px;background:radial-gradient(circle at 50% 18%,#4a3424,#140e0a 72%);margin-bottom:8px;box-shadow:inset 0 12px 16px #000,0 0 0 5px #7a6850,0 0 0 8px #c4b49a}
+.cave[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 30%),linear-gradient(180deg,#f0d090,#c47a32 50%,#8a4a18)}
 .choices{display:flex;justify-content:center;gap:10px;margin:8px 0 0}
 .choices.three .choice{flex:1}
 .choices[hidden],.caves[hidden],.say-box[hidden]{display:none}
@@ -122,7 +104,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .count-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .count-grid span{width:36px;height:36px;display:grid;place-items:center;font-size:26px;opacity:0}
 .count-grid span.pop{opacity:1;animation:popin .35s ease}
-.path{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);height:78px;z-index:4;background:linear-gradient(180deg,transparent,#5a3e1c 28%);padding:18px 14px 10px}
+.path{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);height:78px;z-index:4;background:linear-gradient(180deg,rgba(24,14,6,0),rgba(28,18,10,.78) 38%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:18px 14px 10px}
 .trail{display:flex;align-items:center;justify-content:space-between;position:relative;height:28px}
 .trail:before{content:"";position:absolute;left:8px;right:8px;top:12px;height:6px;border-radius:99px;background:#c4a15a}
 .trail b{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:#8a6230;box-shadow:inset 0 0 0 2px #f0d7a0}
@@ -133,15 +115,15 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .egg-goal picture,.egg-goal img{width:34px;height:42px;object-fit:contain;display:block}
 #egg-shell{display:block;width:28px;height:36px;margin:4px auto 0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e7c98a 55%,#c49a58);box-shadow:inset 0 -6px 0 rgba(120,80,30,.18)}
 #egg-shell[hidden],#egg-friend[hidden]{display:none}
-.wrap.playing .hero-rex,.wrap.playing picture:has(.hero-rex){display:none}
+.wrap.playing .hero-stand{display:none}
 .dino-chip{width:28px;height:28px;object-fit:contain;vertical-align:middle}
 .score{display:flex;gap:6px;margin-top:4px}
-.pill{padding:4px 8px;border-radius:10px;background:rgba(59,42,22,.7);color:#f6e7c4;font:800 13px/1 "Trebuchet MS",sans-serif}
+.pill{padding:5px 8px;border-radius:10px;background:rgba(32,20,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6e7c4;font:800 13px/1 "Trebuchet MS",sans-serif;box-shadow:0 2px 8px rgba(16,10,4,.28)}
 .next{display:none;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));min-height:64px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe08a,#e0a020);color:#3b2a16;font:800 22px/1 "Arial Black",Impact,sans-serif;box-shadow:0 7px 0 #8a6230;z-index:7}
 .next.show{display:flex;align-items:center;justify-content:center;animation:bouncein .4s ease}
 .wrap.playing .caves{display:none}
 .wrap.playing .places{display:none}
-.mapback{display:none;min-height:44px;margin:4px 0;border:0;border-radius:12px;background:#f0d7a0;color:#3b2a16;font:800 14px/1 "Arial Black",Impact,sans-serif}
+.mapback{display:none;min-height:44px;margin:4px 0;border:0;border-radius:12px;background:rgba(240,215,160,.92);backdrop-filter:blur(8px);color:#3b2a16;font:800 14px/1 "Arial Black",Impact,sans-serif;box-shadow:0 4px 0 #8a6230}
 .wrap.playing .mapback{display:block}
 .dino{animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
 .dino.roar{animation:roarPop .55s ease}
@@ -166,19 +148,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 @keyframes bouncein{0%{transform:translateX(-50%) translateY(14px)}100%{transform:translateX(-50%) translateY(0)}}
 @keyframes confetti{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-140px) rotate(200deg)}}
-@keyframes smoke{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-8px);opacity:1}}
-@media(max-width:350px){.cave{min-height:96px}.choice{min-height:84px;font-size:30px}.place{font-size:8px}}
+@keyframes sceneDrift{0%,100%{transform:scale(1.08) translateX(-1.2%)}50%{transform:scale(1.08) translateX(1.2%)}}
+@keyframes badgeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shineSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@media(max-width:350px){.cave{min-height:96px}.choice{min-height:84px;font-size:30px}.place{font-size:8px}.brand-icon,.brand-icon img{width:60px;height:60px}.brand-name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.land{perspective:900px;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
-.land .sky,.land .sun,.land .hill,.land .peak,.land .palm,.land .ground,.land .sea,.land .snow,.land .stars{transform-style:preserve-3d;will-change:transform}
-.land .sky{transform:translateZ(-220px) scale(1.42)}
-.land .stars,.land .sun{transform:translateZ(-160px)}
-.land .hill.far{transform:translateZ(-110px) scale(1.18);animation:driftFar 16s ease-in-out infinite}
-.land .hill{transform:translateZ(-60px) scale(1.1);animation:driftNear 12s ease-in-out infinite}
-.land .peak{transform:translateZ(-70px)}
-.land .palm{transform:translateZ(-20px)}
-.land .sea,.land .snow{transform:translateZ(-8px)}
-.land .ground{transform:translateZ(28px) scale(1.04)}
 .friends{perspective:700px;transform-style:preserve-3d}
 .friend{animation:friendIn .7s cubic-bezier(.2,1.15,.3,1) both;transform-origin:50% 100%}
 .friend.stego{animation-delay:.08s}
@@ -192,13 +166,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
 .choice:active{transform:translateY(8px);box-shadow:0 4px 0 #5c3d1e,0 6px 0 #3e2812}
 .choice.egg{border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 28%,#fff8e4,#efd7a0 52%,#d2ae6c);box-shadow:0 12px 0 #b08958,0 16px 0 #8a6230}
 .choice.good{animation:flipReveal .55s ease}
-.cave{box-shadow:0 10px 0 #1a120c,0 14px 0 #0d0906}
-.cave:active{transform:translateY(6px)}
+.cave{box-shadow:0 10px 0 #3d3024,0 14px 18px rgba(20,12,6,.35),inset 0 0 0 5px #e8d8bc,inset 0 -10px 0 rgba(40,24,8,.22)}
+.cave:active{transform:translateY(6px);box-shadow:0 4px 0 #3d3024,0 8px 12px rgba(20,12,6,.28),inset 0 0 0 5px #e8d8bc}
 .wrap.depth-in,.title-screen.depth-in{animation:depthIn .48s ease}
-.title-screen{position:relative;z-index:3;min-height:100dvh;padding:18px 16px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
-.title-screen img.emblem{width:min(220px,62vw);height:auto;border-radius:28px;box-shadow:0 12px 0 rgba(40,24,8,.28)}
-.title-screen h1{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin:4px 0 0;color:#fff6df;font-size:34px;line-height:.95;text-shadow:0 3px 0 #3b2a16}
-.title-screen .hero-rex{width:min(230px,64vw)}
+.title-screen{position:relative;z-index:3;min-height:100dvh;padding:18px 16px 28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:8px}
+.title-screen img.emblem{width:min(200px,56vw);height:auto;border-radius:28px;border:4px solid #ffe08a;box-shadow:0 0 0 3px #8a6230,0 0 18px rgba(255,210,90,.45),0 12px 0 rgba(40,24,8,.28)}
+.title-screen h1{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin:4px 0 0;color:#fff4b0;font-size:40px;line-height:.92;font-weight:900;letter-spacing:.02em;-webkit-text-stroke:3px #1a1008;paint-order:stroke fill;text-shadow:0 3px 0 #1a1008,0 5px 0 #3b2410,0 0 2px #1a1008,0 8px 16px rgba(16,10,4,.45)}
+.title-screen .hero-stand{width:min(230px,64vw)}
+.title-screen .hero-rex{width:100%}
 .playbtn{min-width:220px;min-height:68px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffe08a,#e0a020);color:#3b2a16;font:800 24px/1 "Arial Black",Impact,sans-serif;box-shadow:0 8px 0 #8a6230,0 12px 0 #5c3d1e}
 .playbtn:active{transform:translateY(6px);box-shadow:0 3px 0 #8a6230}
 body.screen-title .wrap,body.screen-title .path,body.screen-title .friends{display:none}
@@ -213,8 +188,6 @@ body:not(.screen-title) .title-screen{display:none}
 .spark{transform-style:preserve-3d;animation:burst3d 1.15s ease-out forwards}
 .spark.leaf{border-radius:80% 10%;background:#3f8a32}
 .spark.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#ffe08a}
-@keyframes driftFar{0%,100%{transform:translateZ(-110px) scale(1.18) translateX(-1.5%)}50%{transform:translateZ(-110px) scale(1.18) translateX(1.5%)}}
-@keyframes driftNear{0%,100%{transform:translateZ(-60px) scale(1.1) translateX(1.2%)}50%{transform:translateZ(-60px) scale(1.1) translateX(-1.2%)}}
 @keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(1.03,.97)}}
 @keyframes hopRoar{0%{transform:translateY(0) scale(1) rotate(0)}28%{transform:translateY(-20px) scale(.92,1.12) rotate(-7deg)}52%{transform:translateY(0) scale(1.1,.88) rotate(6deg)}74%{transform:rotate(-4deg)}100%{transform:rotate(0) scale(1)}}
 @keyframes headTilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-16deg)}}
@@ -231,36 +204,29 @@ body:not(.screen-title) .title-screen{display:none}
 </head>
 <body data-world="jungle" class="screen-title">
 <div class="land" aria-hidden="true">
-  <div class="sky"></div>
-  <div class="stars"><i style="left:12%;top:10%"></i><i style="left:28%;top:18%"></i><i style="left:62%;top:8%"></i><i style="left:80%;top:16%"></i><i style="left:46%;top:22%"></i></div>
-  <div class="sun"></div>
-  <div class="hill far"></div>
-  <div class="hill"></div>
-  <div class="peak"></div>
-  <div class="palm a"></div>
-  <div class="palm b"></div>
-  <div class="sea"></div>
-  <div class="snow"></div>
-  <div class="ground"></div>
+  <div class="scene scene-a on" id="scene-a" style="background-image:url('./images/enzo/worlds/world-jungle.webp')"></div>
+  <div class="scene scene-b" id="scene-b"></div>
 </div>
 <div class="friends" aria-hidden="true">
-  <picture><source srcset="./images/enzo/triceratops.webp" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png" width="328" height="360" alt=""></picture>
-  <picture><source srcset="./images/enzo/stegosaurus.webp" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png" width="372" height="320" alt=""></picture>
-  <picture><source srcset="./images/enzo/brachiosaurus.webp" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png" width="362" height="400" alt=""></picture>
+  <span class="pal trike"><picture><source srcset="./images/enzo/triceratops.webp?v=6" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt=""></picture></span>
+  <span class="pal stego"><picture><source srcset="./images/enzo/stegosaurus.webp?v=6" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png?v=6" width="372" height="320" alt=""></picture></span>
+  <span class="pal brachio"><picture><source srcset="./images/enzo/brachiosaurus.webp?v=6" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png?v=6" width="362" height="400" alt=""></picture></span>
 </div>
 <section class="title-screen depth-in" id="title-screen">
   <img class="emblem" src="./icons/enzo/icon-512.png" width="512" height="512" alt="Enzo's Dinosaur Quest emblem">
   <h1>Enzo's<br>Dinosaur Quest</h1>
-  <picture>
-    <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
-    <img class="hero-rex dino" id="title-rex" src="./images/enzo/trex-guide.png" width="432" height="520" alt="T-rex guide">
-  </picture>
+  <div class="hero-stand">
+    <picture>
+      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
+      <img class="hero-rex dino" id="title-rex" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
+    </picture>
+  </div>
   <button class="playbtn" id="playbtn" type="button">Stomp in!</button>
 </section>
 <div class="wrap" id="wrap">
   <div class="hud">
-    <a class="brandbit" href="./enzo.html" aria-label="Enzo's Dinosaur Quest home"><img src="./icons/enzo/apple-touch-icon-180.png" width="180" height="180" alt="">Enzo's<br>Dinosaur Quest</a>
-    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><span id="sound-label">Sound</span></button>
+    <a class="brandbit" href="./enzo.html" aria-label="Enzo's Dinosaur Quest home"><span class="brand-icon"><img src="./icons/enzo/apple-touch-icon-180.png" width="180" height="180" alt=""></span><span class="brand-name">Enzo's<small>Dinosaur Quest</small></span></a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><span class="spk" aria-hidden="true"><i class="spk-body"></i><i class="spk-cone"></i><i class="spk-wave"></i><i class="spk-slash"></i></span><span id="sound-label">On</span></button>
   </div>
   <h1>Enzo's Dinosaur Quest</h1>
   <div class="places" id="worlds" role="group" aria-label="Dinosaur lands"></div>
@@ -270,15 +236,17 @@ body:not(.screen-title) .title-screen{display:none}
     <div class="pill" id="streak">Streak 0</div>
     <div class="pill" id="friends">Friends 0</div>
   </div>
-  <picture>
-    <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
-    <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png" width="432" height="520" alt="T-rex guide">
-  </picture>
+  <div class="hero-stand">
+    <picture>
+      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
+      <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
+    </picture>
+  </div>
   <div class="guide">
-    <div id="guide-dino">
+    <div class="guide-stand" id="guide-dino">
       <picture>
-        <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
-        <img class="dino" src="./images/enzo/trex-guide.png" width="432" height="520" alt="T-rex guide">
+        <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
+        <img class="dino" src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="T-rex guide">
       </picture>
     </div>
     <div class="bubble" id="stage" aria-live="polite">Pick a cave, Enzo! ABC, 123, or Say It!</div>
@@ -300,14 +268,14 @@ body:not(.screen-title) .title-screen{display:none}
   <div class="trail" id="trail"></div>
   <div class="walker" id="walker">
     <picture>
-      <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
-      <img src="./images/enzo/trex-guide.png" width="432" height="520" alt="">
+      <source srcset="./images/enzo/trex-guide.webp?v=6" type="image/webp">
+      <img src="./images/enzo/trex-guide.png?v=6" width="432" height="520" alt="">
     </picture>
   </div>
   <div class="egg-goal" id="egg-goal" title="Hatching egg">
     <picture>
-      <source srcset="./images/enzo/triceratops.webp" type="image/webp">
-      <img id="egg-friend" src="./images/enzo/triceratops.png" width="328" height="360" alt="" hidden>
+      <source srcset="./images/enzo/triceratops.webp?v=6" type="image/webp">
+      <img id="egg-friend" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt="" hidden>
     </picture>
     <span id="egg-shell" aria-hidden="true"></span>
   </div>
@@ -319,8 +287,8 @@ body:not(.screen-title) .title-screen{display:none}
     <div class="party-egg" id="party-egg" aria-hidden="true"></div>
     <div class="hatch-bits" aria-hidden="true"></div>
     <picture>
-      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp" type="image/webp">
-      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png" width="328" height="360" alt="">
+      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp?v=6" type="image/webp">
+      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png?v=6" width="328" height="360" alt="">
     </picture>
     <img src="./icons/enzo/icon-512.png" width="512" height="512" alt="">
     <strong id="party-title">ROARRR! Awesome job, Enzo!</strong>
@@ -413,7 +381,7 @@ body:not(.screen-title) .title-screen{display:none}
   };
   function artPicture(kind, cls){
     var art=ART[kind]||ART.rex;
-    return '<picture><source srcset="./images/enzo/'+art.file+'.webp" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png" alt="'+art.alt+'"></picture>';
+    return '<picture><source srcset="./images/enzo/'+art.file+'.webp?v=6" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png?v=6" alt="'+art.alt+'"></picture>';
   }
   function iconHtml(icon){
     if(ART[icon])return artPicture(icon,"dino-chip");
@@ -429,17 +397,36 @@ body:not(.screen-title) .title-screen{display:none}
     btn.className="place "+world.id;
     btn.type="button";
     btn.setAttribute("aria-label",world.name+" land");
-    btn.innerHTML="<i></i><span>"+world.name+"</span>";
+    btn.innerHTML='<img src="./images/enzo/worlds/world-'+world.id+'-thumb.webp" width="240" height="240" alt=""><span>'+world.name+"</span>";
     btn.addEventListener("click",function(){chooseWorld(index);});
     worlds.appendChild(btn);
   });
   for(var t=0;t<5;t++){trail.appendChild(document.createElement("b"));}
 
+  var sceneA=document.getElementById("scene-a");
+  var sceneB=document.getElementById("scene-b");
+  var sceneFront=sceneA;
+  function sceneUrl(id){return "./images/enzo/worlds/world-"+id+".webp";}
   function world(){return WORLDS[state.world];}
   function applyWorld(){
-    document.body.setAttribute("data-world",world().id);
+    var id=world().id;
+    document.body.setAttribute("data-world",id);
     Array.prototype.forEach.call(worlds.children,function(btn,index){
       btn.setAttribute("aria-pressed",index===state.world?"true":"false");
+    });
+    var next=sceneFront===sceneA?sceneB:sceneA;
+    if(sceneFront.style.backgroundImage.indexOf("world-"+id+".webp")!==-1)return;
+    next.style.backgroundImage="url('"+sceneUrl(id)+"')";
+    next.classList.add("on");
+    sceneFront.classList.remove("on");
+    sceneFront=next;
+  }
+  function preloadWorlds(){
+    WORLDS.forEach(function(item){
+      var scene=new Image();
+      scene.src=sceneUrl(item.id);
+      var thumb=new Image();
+      thumb.src="./images/enzo/worlds/world-"+item.id+"-thumb.webp";
     });
   }
   function chooseWorld(index){
@@ -450,7 +437,7 @@ body:not(.screen-title) .title-screen{display:none}
   function setSoundUi(){
     soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
     soundBtn.setAttribute("aria-label",soundOn?"Sound on":"Sound off");
-    document.getElementById("sound-label").textContent=soundOn?"Sound":"Muted";
+    document.getElementById("sound-label").textContent=soundOn?"On":"Off";
   }
   function unlockAudio(){
     try{
@@ -752,8 +739,8 @@ body:not(.screen-title) .title-screen{display:none}
       var friend=FRIENDS[(state.friends-1)%FRIENDS.length];
       var partyFriend=document.getElementById("party-friend");
       var partyWebp=document.getElementById("party-friend-webp");
-      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png";partyFriend.alt=friend.id;}
-      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp";
+      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png?v=6";partyFriend.alt=friend.id;}
+      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp?v=6";
       showParty("A dinosaur friend hatched!","Stomp stomp! Let's go!",true);playClips(["hatch","roar-great-job"]);
     }
     else if(state.mode==="abc"){showParty("ROARRR! Awesome job, Enzo!",world().name);playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);}
@@ -804,13 +791,14 @@ body:not(.screen-title) .title-screen{display:none}
     var land=document.querySelector(".land");
     window.addEventListener("deviceorientation",function(event){
       if(event.beta==null||event.gamma==null||!land)return;
-      var x=Math.max(-8,Math.min(8,event.gamma/6));
-      var y=Math.max(-6,Math.min(6,(event.beta-45)/8));
-      land.style.setProperty("--tilt-y",x.toFixed(2)+"deg");
-      land.style.setProperty("--tilt-x",(-y).toFixed(2)+"deg");
+      var x=Math.max(-10,Math.min(10,event.gamma/4));
+      var y=Math.max(-8,Math.min(8,(event.beta-45)/6));
+      land.style.setProperty("--px",x.toFixed(2)+"px");
+      land.style.setProperty("--py",y.toFixed(2)+"px");
     });
   }
   applyWorld();setSoundUi();updateScore();setGuide();bindTilt();
+  if(window.requestIdleCallback)requestIdleCallback(preloadWorlds);else setTimeout(preloadWorlds,400);
   document.getElementById("playbtn").addEventListener("click",enterMap);
   soundBtn.addEventListener("click",function(){
     unlockAudio();soundOn=!soundOn;localStorage.setItem("enzo-sound",soundOn?"on":"off");setSoundUi();
