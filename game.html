@@ -26,7 +26,7 @@
 html,body{margin:0;max-width:100%;overflow-x:hidden}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;color:#572e45;background:radial-gradient(ellipse at top,var(--sky-top,#fffaf0) 0,var(--sky-mid,#f8e6dc) 46%,var(--sky-bot,#f1d4d3) 100%);font-family:"Trebuchet MS","Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35;-webkit-font-smoothing:antialiased;transition:background .4s ease}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png");background-size:105px 105px;opacity:.07;z-index:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png?v=4");background-size:105px 105px;opacity:.07;z-index:0}
 .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .sky i{position:absolute;display:block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe9a8 42%,transparent 70%);opacity:.55;animation:twinkle 3.6s ease-in-out infinite}
 .sky i:nth-child(1){left:8%;top:12%;animation-delay:0s}
@@ -79,7 +79,7 @@ h1{margin:2px auto 0;max-width:100%;font-family:"Iowan Old Style","Palatino Lino
 .mode:active{transform:translateY(4px);box-shadow:0 2px 0 #d7b08d,0 4px 8px rgba(130,75,78,.1),inset 0 2px 0 #fff}
 .mode[aria-pressed="true"]{background:linear-gradient(180deg,var(--flavor-btn,#f4b8c8),var(--flavor-deep,#954f5c));color:#fffaf2;box-shadow:0 6px 0 var(--flavor-ink,#6d2d59),0 10px 16px rgba(111,52,72,.22),inset 0 2px 0 rgba(255,255,255,.35)}
 .stage{position:relative;min-height:168px;padding:12px 10px 8px;border:0;border-radius:24px;background:linear-gradient(180deg,var(--flavor-card,#fffdf7),#fffdf7);text-align:center;overflow:hidden;box-shadow:inset 0 0 0 2px var(--flavor-line,#e8d3bf),0 8px 18px rgba(123,67,77,.08)}
-.stage:before{content:"";position:absolute;right:-8px;top:-8px;width:64px;height:64px;background:url("./wax-seal.png") center/contain no-repeat;opacity:.16;pointer-events:none}
+.stage:before{content:"";position:absolute;right:-8px;top:-8px;width:64px;height:64px;background:url("./wax-seal.png?v=4") center/contain no-repeat;opacity:.16;pointer-events:none}
 .ribbon{display:inline-flex;align-items:center;gap:6px;margin:0 auto 6px;padding:4px 10px;border-radius:999px;background:var(--flavor-wash,#f8e6dc);color:var(--flavor-ink,#6d2d59);font-size:12px;font-weight:800}
 .hint{margin:16px 8px;font-size:17px;font-weight:700;color:#765464}
 .letter-pair{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:2px 0}
@@ -125,7 +125,7 @@ h1{margin:2px auto 0;max-width:100%;font-family:"Iowan Old Style","Palatino Lino
 .wrap.playing .choice{min-height:66px}
 .burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5}
 .spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:confetti 1.15s ease-out forwards}
-.spark.seal{width:28px;height:28px;border-radius:0;background:url("./wax-seal.png") center/contain no-repeat}
+.spark.seal{width:28px;height:28px;border-radius:0;background:url("./wax-seal.png?v=4") center/contain no-repeat}
 .spark.crown{width:26px;height:26px;border-radius:0;background:none;font-size:22px;line-height:26px;text-align:center}
 .party{display:none;align-items:center;justify-content:center;background:rgba(87,46,69,.32);z-index:6}
 .party.show{display:flex}
@@ -152,21 +152,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap" id="wrap">
   <div class="top">
-    <a class="back" href="./index.html" aria-label="Back to Princess Pout by Alexa"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">Princess Pout by Alexa</a>
-    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt=""><span id="sound-label">Sound</span></button>
+    <a class="back" href="./index.html" aria-label="Back to Princess Pout by Alexa"><img class="seal-mini" src="./wax-seal.png?v=4" width="512" height="512" alt="">Princess Pout by Alexa</a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound on"><img class="seal-mini" src="./wax-seal.png?v=4" width="512" height="512" alt=""><span id="sound-label">Sound</span></button>
   </div>
   <header class="brand">
     <div class="hero-slot" id="hero-slot">
       <img class="hero-logo" id="hero-logo" src="./icons/icon-512.png" width="512" height="512" alt="Alexa's ABC 123 Quest emblem">
     </div>
-    <img class="hero-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
+    <img class="hero-seal" src="./wax-seal.png?v=4" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
     <p class="eyebrow">Princess Pout by Alexa</p>
     <h1>Alexa's ABC 123 Quest</h1>
     <p class="tag">A magical quest for little stars</p>
   </header>
   <div class="worlds" id="worlds" role="group" aria-label="Princess Pout flavor worlds"></div>
   <button class="flavor" id="flavor" type="button" aria-label="Cycle Princess Pout flavor">
-    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <img src="./wax-seal.png?v=4" width="512" height="512" alt="">
     <span id="flavor-name">Strawberry Sweetheart</span>
   </button>
   <div class="quest" id="quest" aria-label="Quest progress trail">
@@ -180,21 +180,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     <div class="pill" id="crowns">👑 0</div>
   </div>
   <div class="modes" role="group" aria-label="Choose a game">
-    <button class="mode" id="mode-abc" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🍎</span>ABC<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
-    <button class="mode" id="mode-123" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">👑</span>123<img class="stamp" src="./wax-seal.png" width="512" height="512" alt=""></button>
+    <button class="mode" id="mode-abc" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">🍎</span>ABC<img class="stamp" src="./wax-seal.png?v=4" width="512" height="512" alt=""></button>
+    <button class="mode" id="mode-123" type="button" aria-pressed="false"><span class="emo" aria-hidden="true">👑</span>123<img class="stamp" src="./wax-seal.png?v=4" width="512" height="512" alt=""></button>
   </div>
   <section class="stage" id="stage" aria-live="polite">
     <p class="hint">Tap ABC or 123 to play!</p>
   </section>
   <div class="choices" id="choices" hidden></div>
   <p class="feedback" id="feedback" role="status"></p>
-  <button class="next" id="next" type="button"><img src="./wax-seal.png" width="512" height="512" alt="">Next ✨</button>
+  <button class="next" id="next" type="button"><img src="./wax-seal.png?v=4" width="512" height="512" alt="">Next ✨</button>
 </div>
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="party" id="party" aria-hidden="true">
   <div class="party-card">
     <div class="party-crown" aria-hidden="true">👑</div>
-    <img src="./wax-seal.png" width="512" height="512" alt="">
+    <img src="./wax-seal.png?v=4" width="512" height="512" alt="">
     <p class="party-brand">Princess Pout by Alexa</p>
     <strong id="party-title">Alexa says Yay!</strong>
     <span id="party-copy">You're a little star!</span>
@@ -427,7 +427,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
       b.appendChild(document.createTextNode(value));
       var stamp=document.createElement("img");
       stamp.className="stamp";
-      stamp.src="./wax-seal.png";
+      stamp.src="./wax-seal.png?v=4";
       stamp.alt="";
       stamp.width=512;stamp.height=512;
       b.appendChild(stamp);
@@ -438,7 +438,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9b5d35;outline-offset:3p
     });
   }
   function ribbonHtml(){
-    return '<div class="ribbon"><img class="seal-mini" src="./wax-seal.png" width="512" height="512" alt="">'+flavor().name+"</div>";
+    return '<div class="ribbon"><img class="seal-mini" src="./wax-seal.png?v=4" width="512" height="512" alt="">'+flavor().name+"</div>";
   }
   function rotateFlavor(){
     if(!state.picked)state.flavor=state.round%FLAVORS.length;

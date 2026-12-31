@@ -8,14 +8,14 @@
 <meta property="og:title" content="Princess Pout by Alexa">
 <meta property="og:description" content="A little story from Alexa. Discover her nourishing lip balm.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="./wax-seal.png">
-<link rel="apple-touch-icon" href="./wax-seal.png">
+<link rel="icon" type="image/png" href="./wax-seal.png?v=4">
+<link rel="apple-touch-icon" href="./wax-seal.png?v=4">
 <title>Princess Pout by Alexa</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:#572e45;background:radial-gradient(ellipse at top,#fffaf0 0,#f8e6dc 45%,#f1d4d3 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png");background-size:105px 105px;opacity:.07;z-index:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("./wax-seal.png?v=4");background-size:105px 105px;opacity:.07;z-index:0}
 main{position:relative;z-index:1;width:calc(100% - 24px);max-width:640px;margin:12px auto 24px;padding:24px 18px 0;background:linear-gradient(180deg,rgba(255,253,247,.96),rgba(255,247,239,.96));border:1px solid #d9b296;border-radius:32px;box-shadow:0 18px 50px rgba(123,67,77,.14),inset 0 0 0 6px #fffaf3,inset 0 0 0 7px #ecd6bd}
 h1,h2,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;font-weight:600}
 h1,h2,p{margin:0}
@@ -112,7 +112,7 @@ a{color:inherit}
 <main>
 <header class="hero">
 <h1>Princess Pout by Alexa</h1>
-<img class="hero-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal" fetchpriority="high">
+<img class="hero-seal" src="./wax-seal.png?v=4" width="512" height="512" alt="Princess Pout sculpted rose wax seal" fetchpriority="high">
 <p class="intro">Made with love, from a daddy to his daughter.</p>
 </header>
 
@@ -175,7 +175,7 @@ a{color:inherit}
 
 <section class="game-card" aria-labelledby="game-title">
 <img class="game-logo" src="./icons/icon-512.png" width="512" height="512" alt="Alexa's ABC 123 Quest emblem">
-<img class="game-seal" src="./wax-seal.png" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
+<img class="game-seal" src="./wax-seal.png?v=4" width="512" height="512" alt="Princess Pout sculpted rose wax seal">
 <h2 id="game-title">Alexa's ABC 123 Quest</h2>
 <p class="subtitle">by Princess Pout by Alexa — letters, numbers, and flavor worlds</p>
 <div class="flavor-dots" aria-hidden="true">
@@ -186,11 +186,11 @@ a{color:inherit}
 <i style="background:#8ea4dc" title="Blueberry Bliss"></i>
 <i style="background:#e6d3b0" title="Gentle"></i>
 </div>
-<a class="game-link" href="./game.html"><img src="./wax-seal.png" width="512" height="512" alt="">Play Alexa's ABC 123 Quest</a>
+<a class="game-link" href="./game.html"><img src="./wax-seal.png?v=4" width="512" height="512" alt="">Play Alexa's ABC 123 Quest</a>
 </section>
 
 <footer>
-<img src="./wax-seal.png" width="512" height="512" alt="" >
+<img src="./wax-seal.png?v=4" width="512" height="512" alt="" >
 <p>Keep one and share one!</p>
 <div class="copyright">Princess Pout by Alexa</div>
 <div class="copyright"><a href="./privacy.html">Privacy Policy</a></div>
@@ -245,7 +245,7 @@ a{color:inherit}
      seal.addEventListener("error",function(){resolve();},{once:true});
    });
  }
- seal.src="./wax-seal.png";
+ seal.src="./wax-seal.png?v=4";
 
  function updateCount(){
    var n=states.filter(function(s){return s.revealed;}).length;
