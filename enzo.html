@@ -68,7 +68,7 @@ body[data-world="night"] .stars{display:block}
 body[data-world="night"] .hill{background:#243024}
 body[data-world="night"] .ground{background:linear-gradient(180deg,#3a3428,#221e18)}
 body[data-world="night"]{color:#f4ead2}
-.wrap{position:relative;z-index:1;width:100%;max-width:480px;margin:0 auto;min-height:100dvh;padding:10px 10px 92px;display:flex;flex-direction:column}
+.wrap{position:relative;z-index:2;width:100%;max-width:480px;margin:0 auto;min-height:100dvh;padding:10px 10px 92px;display:flex;flex-direction:column}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brandbit,.sound,.place,.cave,.choice,.next,.mic,.said,.mapback{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .brandbit{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 10px 4px 4px;border:0;border-radius:14px;background:rgba(59,42,22,.72);color:#f6e7c4;text-decoration:none;font:800 13px/1.05 "Arial Black",Impact,sans-serif;letter-spacing:.02em}
@@ -86,8 +86,16 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .place.ice{background:#e4f3fa}.place.ice i{background:linear-gradient(#fff,#9ec4d6)}
 .place.night{background:#c9c4e8}.place.night i{background:linear-gradient(#1a2040,#4a5080)}
 .place[aria-pressed="true"]{outline:3px solid #f6e7c4;transform:translateY(-2px)}
-.guide{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px;min-height:118px}
-.guide .dino{width:118px;height:100px;flex:none}
+.friends{position:fixed;left:50%;bottom:168px;transform:translateX(-50%);width:min(480px,100%);height:92px;pointer-events:none;z-index:0}
+.friend{position:absolute;bottom:0;height:72px;width:auto;filter:drop-shadow(0 6px 0 rgba(40,24,8,.18))}
+.friend.trike{left:0}
+.friend.stego{left:42%;height:64px}
+.friend.brachio{right:0;height:80px}
+.wrap:not(.playing) .guide picture{display:none}
+.wrap:not(.playing) .guide{min-height:78px}
+.guide{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px;min-height:148px}
+.guide picture,.guide img.dino{display:block;width:118px;height:142px;object-fit:contain;object-position:bottom center;flex:none}
+.hero-rex{display:block;width:min(168px,46vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 0 rgba(40,24,8,.16))}
 .bubble{flex:1;min-height:78px;padding:10px 12px;border-radius:18px 18px 18px 6px;background:#fff6df;color:#3b2a16;box-shadow:0 4px 0 #8a6230;font:800 16px/1.2 "Trebuchet MS",sans-serif}
 .bubble strong{display:block;font-family:"Arial Black",Impact,sans-serif;font-size:28px;line-height:1;margin:2px 0}
 .bubble .pair{font-family:Georgia,serif;font-weight:700}
@@ -119,9 +127,14 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .trail:before{content:"";position:absolute;left:8px;right:8px;top:12px;height:6px;border-radius:99px;background:#c4a15a}
 .trail b{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:#8a6230;box-shadow:inset 0 0 0 2px #f0d7a0}
 .trail b.on{background:#f0c14d}
-.walker{position:absolute;left:8px;bottom:28px;width:54px;height:40px;transition:left .45s cubic-bezier(.2,1.2,.3,1)}
-.walker .dino{width:54px;height:40px}
-.egg-goal{position:absolute;right:10px;bottom:30px;font-size:26px}
+.walker{position:absolute;left:8px;bottom:22px;width:52px;height:62px;transition:left .45s cubic-bezier(.2,1.2,.3,1)}
+.walker img{width:52px;height:62px;object-fit:contain;object-position:bottom center}
+.egg-goal{position:absolute;right:10px;bottom:28px;width:34px;height:42px}
+.egg-goal img{width:34px;height:42px;object-fit:contain}
+#egg-shell{display:block;width:28px;height:36px;margin:4px auto 0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e7c98a 55%,#c49a58);box-shadow:inset 0 -6px 0 rgba(120,80,30,.18)}
+#egg-shell[hidden],#egg-friend[hidden]{display:none}
+.wrap.playing .hero-rex,.wrap.playing picture:has(.hero-rex){display:none}
+.dino-chip{width:28px;height:28px;object-fit:contain;vertical-align:middle}
 .score{display:flex;gap:6px;margin-top:4px}
 .pill{padding:4px 8px;border-radius:10px;background:rgba(59,42,22,.7);color:#f6e7c4;font:800 13px/1 "Trebuchet MS",sans-serif}
 .next{display:none;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));min-height:64px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe08a,#e0a020);color:#3b2a16;font:800 22px/1 "Arial Black",Impact,sans-serif;box-shadow:0 7px 0 #8a6230;z-index:7}
@@ -130,12 +143,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap.playing .places{display:none}
 .mapback{display:none;min-height:44px;margin:4px 0;border:0;border-radius:12px;background:#f0d7a0;color:#3b2a16;font:800 14px/1 "Arial Black",Impact,sans-serif}
 .wrap.playing .mapback{display:block}
-.dino .bob{animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
-.dino .lid{transform-origin:center;animation:blink 4.2s infinite}
-.dino .mouth-roar{opacity:0}
-.dino.roar .bob{animation:roarPop .55s ease}
-.dino.roar .mouth-smile{opacity:0}
-.dino.roar .mouth-roar{opacity:1}
+.dino{animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.dino.roar{animation:roarPop .55s ease}
 .burst,.party{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:6}
 .spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:confetti 1.1s ease-out forwards}
 .party{display:none;align-items:center;justify-content:center;background:rgba(20,12,6,.42)}
@@ -143,8 +152,10 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .party-card{width:min(320px,86vw);padding:16px;border-radius:18px;background:#f6e7c4;color:#3b2a16;text-align:center;box-shadow:0 8px 0 #6d4a28}
 .party-card img{width:92px;height:92px;object-fit:cover;border-radius:12px;margin:0 auto 6px;display:block}
 .party-card strong{display:block;font-size:26px}
-.party-egg{display:none;font-size:40px}
-.party.hatch .party-egg{display:block}
+.party-egg,.party-friend{display:none;margin:0 auto 6px}
+.party-egg{width:54px;height:68px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e7c98a 55%,#c49a58);box-shadow:inset 0 -8px 0 rgba(120,80,30,.18)}
+.party-friend{width:92px;height:92px;object-fit:contain}
+.party.hatch .party-egg,.party.hatch .party-friend{display:block}
 button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
@@ -174,6 +185,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
   <div class="snow"></div>
   <div class="ground"></div>
 </div>
+<div class="friends" aria-hidden="true">
+  <picture><source srcset="./images/enzo/triceratops.webp" type="image/webp"><img class="friend trike" src="./images/enzo/triceratops.png" width="328" height="360" alt=""></picture>
+  <picture><source srcset="./images/enzo/stegosaurus.webp" type="image/webp"><img class="friend stego" src="./images/enzo/stegosaurus.png" width="372" height="320" alt=""></picture>
+  <picture><source srcset="./images/enzo/brachiosaurus.webp" type="image/webp"><img class="friend brachio" src="./images/enzo/brachiosaurus.png" width="362" height="400" alt=""></picture>
+</div>
 <div class="wrap" id="wrap">
   <div class="hud">
     <a class="brandbit" href="./enzo.html" aria-label="Enzo's Dinosaur Quest home"><img src="./icons/enzo/apple-touch-icon-180.png" width="180" height="180" alt="">Enzo's<br>Dinosaur Quest</a>
@@ -187,8 +203,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     <div class="pill" id="streak">Streak 0</div>
     <div class="pill" id="friends">Friends 0</div>
   </div>
+  <picture>
+    <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
+    <img class="hero-rex dino" id="hero-rex" src="./images/enzo/trex-guide.png" width="432" height="520" alt="T-rex guide">
+  </picture>
   <div class="guide">
-    <div id="guide-dino"></div>
+    <div id="guide-dino">
+      <picture>
+        <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
+        <img class="dino" src="./images/enzo/trex-guide.png" width="432" height="520" alt="T-rex guide">
+      </picture>
+    </div>
     <div class="bubble" id="stage" aria-live="polite">Pick a cave, Enzo! ABC, 123, or Say It!</div>
   </div>
   <div class="caves" id="caves" role="group" aria-label="Choose a game">
@@ -206,14 +231,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
 </div>
 <div class="path" aria-label="Quest path">
   <div class="trail" id="trail"></div>
-  <div class="walker" id="walker"></div>
-  <div class="egg-goal" id="egg-goal" title="Hatching egg">🥚</div>
+  <div class="walker" id="walker">
+    <picture>
+      <source srcset="./images/enzo/trex-guide.webp" type="image/webp">
+      <img src="./images/enzo/trex-guide.png" width="432" height="520" alt="">
+    </picture>
+  </div>
+  <div class="egg-goal" id="egg-goal" title="Hatching egg">
+    <picture>
+      <source srcset="./images/enzo/triceratops.webp" type="image/webp">
+      <img id="egg-friend" src="./images/enzo/triceratops.png" width="328" height="360" alt="" hidden>
+    </picture>
+    <span id="egg-shell" aria-hidden="true"></span>
+  </div>
 </div>
 <button class="next" id="next" type="button">Next stone</button>
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="party" id="party" aria-hidden="true">
   <div class="party-card">
-    <div class="party-egg" aria-hidden="true">🦕</div>
+    <div class="party-egg" id="party-egg" aria-hidden="true"></div>
+    <picture>
+      <source id="party-friend-webp" srcset="./images/enzo/triceratops.webp" type="image/webp">
+      <img class="party-friend" id="party-friend" src="./images/enzo/triceratops.png" width="328" height="360" alt="">
+    </picture>
     <img src="./icons/enzo/icon-512.png" width="512" height="512" alt="">
     <strong id="party-title">ROARRR! Awesome job, Enzo!</strong>
     <span id="party-copy">You're a dinosaur star!</span>
@@ -230,18 +270,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     {id:"night",name:"Night"}
   ];
   var ABC=[
-    ["A","Apple","🍎"],["B","Brachiosaurus","🦕"],["C","Claw","🦴"],["D","Dinosaur","🦖"],
+    ["A","Apple","🍎"],["B","Brachiosaurus","brachio"],["C","Claw","🦴"],["D","Dinosaur","rex"],
     ["E","Egg","🥚"],["F","Footprint","🐾"],["G","Grass","🌿"],["H","Horns","🤘"],
     ["I","Island","🏝️"],["J","Jungle","🌴"],["K","King","👑"],["L","Leaf","🍃"],
     ["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Pterodactyl","🦅"],
-    ["Q","Quest","🗺️"],["R","Roar","📢"],["S","Stegosaurus","🦕"],["T","T-rex","🦖"],
+    ["Q","Quest","🗺️"],["R","Roar","📢"],["S","Stegosaurus","stego"],["T","T-rex","rex"],
     ["U","Umbrella","☂️"],["V","Volcano","🌋"],["W","Water","💧"],["X","X-ray","🩻"],
     ["Y","Yolk","🍳"],["Z","Zigzag","⚡"]
   ];
   var COUNTS=[
     {many:"eggs",icon:"🥚",clip:"how-eggs"},
     {many:"footprints",icon:"🐾",clip:"how-footprints"},
-    {many:"dinosaurs",icon:"🦕",clip:"how-dinos"}
+    {many:"dinosaurs",icon:"rex",clip:"how-dinos"}
   ];
   var LETTER_SAY={
     a:["a","ay","eh","apple"],b:["b","bee","be","brachiosaurus","brachiosaur"],c:["c","see","sea","si","claw"],
@@ -292,35 +332,28 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
   voicePlayer.setAttribute("playsinline","true");
   unlockPlayer.setAttribute("playsinline","true");
 
-  function dinoSvg(kind, extra){
-    var pal={
-      rex:{body:"#d4a017",belly:"#f0d78a",dark:"#8a6410",cheek:"#ff8a80"},
-      trike:{body:"#e08928",belly:"#ffe0a8",dark:"#a85a10",cheek:"#ff8a80"},
-      stego:{body:"#3f8f4a",belly:"#d7efb0",dark:"#246030",cheek:"#ffb4a8"},
-      brachio:{body:"#c4a15a",belly:"#f0e0b0",dark:"#8a6a28",cheek:"#ff9d90"},
-      ptero:{body:"#c46a3a",belly:"#f0d0b0",dark:"#8a3e18",cheek:"#ff9eb0"},
-      baby:{body:"#e0b84a",belly:"#fff0c0",dark:"#a07820",cheek:"#ff8a80"}
-    }[kind]||{body:"#d4a017",belly:"#f0d78a",dark:"#8a6410",cheek:"#ff8a80"};
-    var cls="dino"+(extra?" "+extra:"");
-    if(kind==="brachio"){
-      return '<svg class="'+cls+'" viewBox="0 0 160 140" aria-hidden="true"><g class="bob"><ellipse cx="78" cy="108" rx="40" ry="18" fill="'+pal.body+'"/><rect x="86" y="38" width="18" height="62" rx="9" fill="'+pal.body+'"/><ellipse cx="108" cy="34" rx="22" ry="16" fill="'+pal.body+'"/><ellipse cx="78" cy="112" rx="22" ry="10" fill="'+pal.belly+'"/><g class="lid"><circle cx="114" cy="32" r="6" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#1b3d22"/></g><circle cx="104" cy="40" r="3.2" fill="'+pal.cheek+'"/><path class="mouth-smile" d="M118 42c6 3 12 2 14-2" stroke="#1b3d22" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse class="mouth-roar" cx="124" cy="44" rx="7" ry="5" fill="#7a2430"/><rect x="58" y="112" width="10" height="18" rx="5" fill="'+pal.dark+'"/><rect x="86" y="112" width="10" height="18" rx="5" fill="'+pal.dark+'"/></g></svg>';
-    }
-    if(kind==="ptero"){
-      return '<svg class="'+cls+'" viewBox="0 0 160 140" aria-hidden="true"><g class="bob"><path d="M20 78c22-28 40-18 52-8 8-22 28-34 52-18-18 8-24 22-22 36-20-8-40-6-54 8-10-16-20-18-28-18z" fill="'+pal.body+'"/><ellipse cx="96" cy="70" rx="20" ry="16" fill="'+pal.body+'"/><g class="lid"><circle cx="104" cy="66" r="5.5" fill="#fff"/><circle cx="106" cy="67" r="2.6" fill="#1b3d22"/></g><path class="mouth-smile" d="M108 76c6 2 10 1 12-2" stroke="#1b3d22" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse class="mouth-roar" cx="114" cy="78" rx="6" ry="4" fill="#7a2430"/></g></svg>';
-    }
-    if(kind==="trike"){
-      return '<svg class="'+cls+'" viewBox="0 0 160 140" aria-hidden="true"><g class="bob"><ellipse cx="78" cy="86" rx="42" ry="28" fill="'+pal.body+'"/><ellipse cx="108" cy="70" rx="26" ry="22" fill="'+pal.body+'"/><path d="M86 50c8-18 28-22 40-8-10 2-18 10-20 20z" fill="'+pal.dark+'"/><path d="M124 58l16-8-6 16z" fill="#f4e2b0"/><path d="M118 50l8-16 6 16z" fill="#f4e2b0"/><ellipse cx="80" cy="96" rx="22" ry="12" fill="'+pal.belly+'"/><g class="lid"><circle cx="114" cy="68" r="6" fill="#fff"/><circle cx="116" cy="69" r="3" fill="#1b3d22"/></g><circle cx="104" cy="76" r="3.4" fill="'+pal.cheek+'"/><path class="mouth-smile" d="M118 80c7 3 12 2 15-2" stroke="#1b3d22" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse class="mouth-roar" cx="124" cy="82" rx="7" ry="5" fill="#7a2430"/><rect x="54" y="104" width="12" height="20" rx="6" fill="'+pal.dark+'"/><rect x="86" y="106" width="12" height="18" rx="6" fill="'+pal.dark+'"/></g></svg>';
-    }
-    if(kind==="stego"){
-      return '<svg class="'+cls+'" viewBox="0 0 160 140" aria-hidden="true"><g class="bob"><ellipse cx="76" cy="88" rx="44" ry="26" fill="'+pal.body+'"/><path d="M48 70l8-18 8 18 8-20 8 20 8-16 8 16" fill="'+pal.dark+'"/><ellipse cx="112" cy="74" rx="22" ry="18" fill="'+pal.body+'"/><ellipse cx="76" cy="98" rx="22" ry="11" fill="'+pal.belly+'"/><g class="lid"><circle cx="118" cy="72" r="6" fill="#fff"/><circle cx="120" cy="73" r="3" fill="#1b3d22"/></g><circle cx="108" cy="80" r="3.2" fill="'+pal.cheek+'"/><path class="mouth-smile" d="M122 84c6 3 11 2 14-2" stroke="#1b3d22" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse class="mouth-roar" cx="128" cy="86" rx="7" ry="5" fill="#7a2430"/><rect x="52" y="104" width="12" height="20" rx="6" fill="'+pal.dark+'"/><rect x="84" y="106" width="12" height="18" rx="6" fill="'+pal.dark+'"/></g></svg>';
-    }
-    var spikes=kind==="baby"?"":'<path d="M58 48l6-12 6 12 6-14 6 14 6-10 6 12" fill="'+pal.dark+'"/>';
-    return '<svg class="'+cls+'" viewBox="0 0 160 140" aria-hidden="true"><g class="bob"><ellipse cx="74" cy="86" rx="40" ry="28" fill="'+pal.body+'"/>'+spikes+'<ellipse cx="108" cy="62" rx="26" ry="22" fill="'+pal.body+'"/><ellipse cx="78" cy="96" rx="20" ry="12" fill="'+pal.belly+'"/><path d="M36 86c-16 4-24 16-18 24" stroke="'+pal.dark+'" stroke-width="10" fill="none" stroke-linecap="round"/><g class="lid"><circle cx="116" cy="58" r="7" fill="#fff"/><circle cx="118" cy="59" r="3.3" fill="#1b3d22"/><circle cx="119.4" cy="57.4" r="1.2" fill="#fff"/></g><circle cx="104" cy="68" r="3.6" fill="'+pal.cheek+'"/><path class="mouth-smile" d="M118 72c8 4 14 2 18-3" stroke="#1b3d22" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="mouth-roar" cx="126" cy="74" rx="8" ry="6" fill="#7a2430"/><rect x="52" y="104" width="12" height="22" rx="6" fill="'+pal.dark+'"/><rect x="84" y="106" width="12" height="20" rx="6" fill="'+pal.dark+'"/></g></svg>';
+  var FRIENDS=[
+    {id:"triceratops",file:"triceratops"},
+    {id:"stegosaurus",file:"stegosaurus"},
+    {id:"brachiosaurus",file:"brachiosaurus"}
+  ];
+  var ART={
+    rex:{file:"trex-guide",alt:"T-rex"},
+    trike:{file:"triceratops",alt:"Triceratops"},
+    stego:{file:"stegosaurus",alt:"Stegosaurus"},
+    brachio:{file:"brachiosaurus",alt:"Brachiosaurus"}
+  };
+  function artPicture(kind, cls){
+    var art=ART[kind]||ART.rex;
+    return '<picture><source srcset="./images/enzo/'+art.file+'.webp" type="image/webp"><img class="'+(cls||"dino-chip")+'" src="./images/enzo/'+art.file+'.png" alt="'+art.alt+'"></picture>';
   }
-  var CAST=["rex","trike","stego","brachio","ptero","baby"];
+  function iconHtml(icon){
+    if(ART[icon])return artPicture(icon,"dino-chip");
+    return icon;
+  }
   function setGuide(){
-    guideDino.innerHTML=dinoSvg(CAST[state.round%CAST.length]);
-    walker.innerHTML=dinoSvg("baby");
+    var img=guideDino.querySelector("img");
+    if(img){img.classList.remove("roar");void img.offsetWidth;}
   }
 
   WORLDS.forEach(function(world,index){
@@ -425,7 +458,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     friendsEl.textContent="Friends "+state.friends;
     var filled=questFill();
     Array.prototype.forEach.call(trail.children,function(mark,index){mark.classList.toggle("on",index<filled);});
-    eggGoal.textContent=filled===5?"🦕":"🥚";
+    var eggFriend=document.getElementById("egg-friend");
+    var eggShell=document.getElementById("egg-shell");
+    if(eggFriend&&eggShell){
+      eggFriend.hidden=filled!==5;
+      eggShell.hidden=filled===5;
+    }
     var pct=state.stars===0?0:((filled-1)/4)*72;
     walker.style.left="calc(8px + "+pct+"%)";
   }
@@ -448,9 +486,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     setTimeout(function(){burst.innerHTML="";},1400);
   }
   function roarMascot(){
-    var d=guideDino.querySelector(".dino");
-    if(!d)return;
-    d.classList.remove("roar");void d.offsetWidth;d.classList.add("roar");
+    var d=guideDino.querySelector("img");
+    var hero=document.getElementById("hero-rex");
+    if(d){d.classList.remove("roar");void d.offsetWidth;d.classList.add("roar");}
+    if(hero){hero.classList.remove("roar");void hero.offsetWidth;hero.classList.add("roar");}
   }
   function hidePlayBits(){
     choicesEl.hidden=true;sayBox.hidden=true;nextBtn.classList.remove("show");
@@ -490,7 +529,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     var item=ABC[state.abc], letter=item[0], word=item[1], icon=item[2];
     var match=state.round%2===0;
     state.answer=letter;
-    stage.innerHTML='<span class="pair"><strong>'+letter+'</strong><span class="lo">'+letter.toLowerCase()+'</span></span> '+icon+'<br>'+letter+' is for '+word+'!<br>'+(match?"Find the matching letter!":"Tap the letter "+letter+"!");
+    stage.innerHTML='<span class="pair"><strong>'+letter+'</strong><span class="lo">'+letter.toLowerCase()+'</span></span> '+iconHtml(icon)+'<br>'+letter+' is for '+word+'!<br>'+(match?"Find the matching letter!":"Tap the letter "+letter+"!");
     var pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(ch){return ch!==letter;});
     hidePlayBits();
     renderChoices(uniqueChoices(letter,pool,choiceCount()));
@@ -520,7 +559,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
         return;
       }
       var span=document.createElement("span");
-      span.className="pop";span.textContent=pack.icon;
+      span.className="pop";
+      if(ART[pack.icon])span.innerHTML=artPicture(pack.icon,"dino-chip");
+      else span.textContent=pack.icon;
       grid.appendChild(span);stomp();
       var current=i;i++;
       playClips(["count-"+current],function(){setTimeout(step,soundOn?70:240);});
@@ -540,9 +581,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     wrap.classList.add("playing");rotateWorld();setModes("say");setGuide();
     var item=currentSay(); state.answer=item.label;
     if(item.kind==="letter"){
-      stage.innerHTML='<span class="pair"><strong>'+item.label+'</strong><span class="lo">'+item.low+'</span></span> '+item.icon+'<br>'+item.label+' is for '+item.word+'!<br>Your turn! Say '+item.label+'!';
+      stage.innerHTML='<span class="pair"><strong>'+item.label+'</strong><span class="lo">'+item.low+'</span></span> '+iconHtml(item.icon)+'<br>'+item.label+' is for '+item.word+'!<br>Your turn! Say '+item.label+'!';
     }else{
-      stage.innerHTML='<strong>'+item.label+'</strong> '+item.icon+'<br>Your turn! Say '+item.label+'!';
+      stage.innerHTML='<strong>'+item.label+'</strong> '+iconHtml(item.icon)+'<br>Your turn! Say '+item.label+'!';
     }
     hidePlayBits();sayBox.hidden=false;setSayUi();
     playClips((intro?[intro]:[]).concat([item.clip]));
@@ -635,7 +676,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     celebrate(hatch);
     feedback.textContent=state.mode==="abc"?"Yay! "+ABC[state.abc][0]+" is for "+ABC[state.abc][1]+"!":state.mode==="123"?"Yay! "+state.num+"!":"ROARRR! Awesome job, Enzo!";
     feedback.className="feedback";
-    if(hatch){showParty("A dinosaur friend hatched!","Stomp stomp! Let's go!",true);playClips(["hatch","roar-great-job"]);}
+    if(hatch){
+      var friend=FRIENDS[(state.friends-1)%FRIENDS.length];
+      var partyFriend=document.getElementById("party-friend");
+      var partyWebp=document.getElementById("party-friend-webp");
+      if(partyFriend){partyFriend.src="./images/enzo/"+friend.file+".png";partyFriend.alt=friend.id;}
+      if(partyWebp)partyWebp.srcset="./images/enzo/"+friend.file+".webp";
+      showParty("A dinosaur friend hatched!","Stomp stomp! Let's go!",true);playClips(["hatch","roar-great-job"]);
+    }
     else if(state.mode==="abc"){showParty("ROARRR! Awesome job, Enzo!",world().name);playClips(["yay-"+ABC[state.abc][0].toLowerCase(),"roar-great-job"]);}
     else if(state.mode==="123"){showParty("ROARRR! Awesome job, Enzo!",world().name);playClips(countMax===10&&state.num===5?["unlock-ten"]:["yay-n"+state.num,"roar-great-job"]);}
     else{showParty("ROARRR! Awesome job, Enzo!",world().name);playClips([currentSay().yay,"roar-great-job"]);}
