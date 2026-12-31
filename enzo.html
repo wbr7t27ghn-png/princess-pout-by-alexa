@@ -375,7 +375,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe08a;outline-offset:3p
     var advanced=false;
     function advance(){if(advanced)return;advanced=true;playNextClip(token,done);}
     voicePlayer.onended=advance;voicePlayer.onerror=advance;
-    voicePlayer.src="./audio/enzo/"+name+".mp3?v=4";
+    voicePlayer.src="./audio/enzo/"+name+".mp3?v=5";
     var playAttempt=voicePlayer.play();
     if(playAttempt&&typeof playAttempt.catch==="function")playAttempt.catch(advance);
     setTimeout(function(){if(token===voiceToken)advance();},14000);
